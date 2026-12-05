@@ -144,6 +144,8 @@ export type CrmEvent = {
   occurred_at: string;
   provider: 'stripe';
   test?: true;
+  /** Sent by scripts/backfill-subscriptions.mjs: the CRM records it but sends no notifications. */
+  backfill?: true;
   customer: CrmCustomer;
   subscription: CrmSubscription;
   payment?: { amount_cents: number; paid_at?: string; failure_reason?: string };
@@ -229,6 +231,8 @@ export async function crmEventsFor(event: StripeEvent): Promise<{ events: CrmEve
     occurred_at: new Date(event.created * 1000).toISOString(),
     provider: 'stripe' as const,
     ...(event.livemode ? {} : { test: true as const }),
+    // The backfill script's ids; Stripe's own never start this way, and the event is signed.
+    ...(event.id.startsWith('evt_backfill_') ? { backfill: true as const } : {}),
   };
   const objectId = event.data.object.id;
 

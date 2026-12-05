@@ -852,3 +852,4 @@ The CRM shows website subscribers under Opportunities → Website subscriptions 
 - **Stripe test mode → `"test": true`,** so the CRM validates test checkouts but stores nothing.
 - **Company name (2026-12-06):** from the Stripe customer's `business_name`, or else from the checkout that created the subscription (`collected_information.business_name`, or a "company"/"business" custom field). Phone gets the same fallback.
 - **Backfill (2026-12-06):** `scripts/backfill-subscriptions.mjs` sends existing subscriptions, their paid invoices, cancellations and paid one-time checkouts as signed events through the site's own webhook route, so there is one mapping, not two. Dry run by default; stable event ids make reruns safe.
+- **Backfill flag (2026-12-06, CRM owner):** backfilled events carry `"backfill": true` so the CRM skips bell notifications for past subscribers. The route sets it for event ids starting `evt_backfill_`, which only the signed backfill script produces.

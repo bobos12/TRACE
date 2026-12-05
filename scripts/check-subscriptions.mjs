@@ -114,7 +114,7 @@ try {
     check('subscription.created forwarded', r.status === 200 && crmReceived.length === 1 && e.type === 'subscription.created'
       && e.customer.email === customer.email && e.subscription.id === 'sub_1' && e.subscription.plan === 'TRACE Bail'
       && e.subscription.amount_cents === 4900 && e.subscription.interval === 'month' && e.subscription.status === 'active'
-      && e.occurred_at === '2025-12-05T14:46:40.000Z' && !('test' in e)
+      && e.occurred_at === '2025-12-05T14:46:40.000Z' && !('test' in e) && !('backfill' in e)
       && e.customer.company_name === 'Owner Bail Bonds', { r, e });
   });
   await run('test mode', async () => {
@@ -177,7 +177,7 @@ try {
     const types = crmReceived.map((e) => `${e.type}:${e.subscription.id}`);
     check('backfill sends history through the route', out.code === 0 && JSON.stringify(types) === JSON.stringify([
       'subscription.created:sub_1', 'payment.succeeded:sub_1', 'subscription.created:cs_once', 'payment.succeeded:cs_once',
-    ]) && crmReceived.every((e) => e.event_id.startsWith('evt_backfill_')), { types, out });
+    ]) && crmReceived.every((e) => e.event_id.startsWith('evt_backfill_') && e.backfill === true), { types, out });
   });
 } finally {
   app.kill();

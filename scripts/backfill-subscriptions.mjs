@@ -6,7 +6,8 @@
 //   --url=<webhook>   default https://trace-studio.tech/api/stripe/webhook
 //
 // Each item goes through the site's own /api/stripe/webhook as a signed Stripe
-// event, so it is mapped exactly like a live one. Needs STRIPE_SECRET_KEY and
+// event, so it is mapped exactly like a live one, plus `backfill: true` so the
+// CRM records it without sending notifications. Needs STRIPE_SECRET_KEY and
 // STRIPE_WEBHOOK_SECRET (read from .env.local if present), and the deployed
 // site needs the four variables in docs/subscriptions-webhook.md. Event ids are
 // stable, so running it again sends nothing twice. Test-mode keys send test

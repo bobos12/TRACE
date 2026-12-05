@@ -13,7 +13,7 @@ Code: `src/app/api/stripe/webhook/route.ts` and `src/lib/subscriptions.ts`. Test
 |---|---|
 | `STRIPE_WEBHOOK_SECRET` | Stripe → Developers → Webhooks → **Add endpoint** `https://trace-studio.tech/api/stripe/webhook`, with the events below. Copy its signing secret (`whsec_…`). |
 | `STRIPE_SECRET_KEY` | Stripe → Developers → API keys → **Create restricted key**, *Read* on Customers, Subscriptions, Invoices, PaymentIntents, Checkout Sessions, Products and Prices. |
-| `SUBSCRIPTION_WEBHOOK_URL` | From the CRM: Opportunities → Website subscriptions → **Connect website** (`https://<crm-api-host>/api/subscriptions/webhook`). |
+| `SUBSCRIPTION_WEBHOOK_URL` | `https://trace-crm-api.vercel.app/api/subscriptions/webhook` (shown in the CRM under Opportunities → Website subscriptions → **Connect website**). |
 | `SUBSCRIPTION_WEBHOOK_SECRET` | The same random value in the website and the CRM API, at least 32 characters (`openssl rand -hex 32`). |
 
 Stripe events to select on the endpoint:
@@ -46,8 +46,11 @@ node scripts/backfill-subscriptions.mjs --send
 It needs `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET` locally (env or `.env.local`). It sends every subscription
 (any status), its paid invoices and its cancellation, and every paid one-time checkout, oldest first, as signed
 events through `/api/stripe/webhook`, so they are mapped exactly like live ones. Event ids are stable, so a second run
-sends nothing twice. Backfilled subscribers trigger the CRM's usual effects: marked *Won*, taken out of campaigns,
-notifications.
+sends nothing twice. Every backfilled event carries `"backfill": true`: the CRM marks the person *Won*, takes them
+out of campaigns and saves the history, but sends no bell notifications.
+
+The $1 end-to-end test purchase: the CRM has no refund event, so after refunding it in Stripe, an admin removes that
+subscription in the CRM (Remove on its panel; the person stays).
 
 ## The CRM's contract
 
@@ -77,6 +80,7 @@ Payment events add `"payment": { "amount_cents": 4900, "paid_at": "…", "failur
 | `type` | yes | One of the five types above. |
 | `occurred_at` | yes | ISO 8601. The CRM ignores stale events that arrive out of order. |
 | `provider`, `test` | no | |
+| `backfill` | no | `true` on events from the backfill script: stored as usual, no notifications. |
 | `customer.email` | yes | How the CRM matches the person. Events for a customer with no email are skipped. |
 | `customer.id`, `first_name`, `last_name` (or `name`), `phone`, `company_name`, `website` | no | Empty CRM fields are filled in; existing ones are never overwritten. |
 | `subscription.id` | yes | Same on every event for that subscription. |
