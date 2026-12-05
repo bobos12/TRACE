@@ -283,11 +283,9 @@ const siteSchema = z.object({
       text: z.string().min(1),
       items: z.array(z.object({ amount: z.string().min(1), label: z.string().min(1) })).min(1),
     }),
-    help: z.object({
+    disclosure: z.object({
       title: z.string().min(1),
       text: z.string().min(1),
-      cta: z.string().min(1),
-      email: z.string().min(1),
     }),
     homeMore: z.string().min(1),
     /** The founding-customer offer — shown on /pricing. No counter, no spots-left figure. */

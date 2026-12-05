@@ -4,8 +4,6 @@ import { SectionHead } from '@/components/ui/SectionHead';
 import { Icon } from '@/components/ui/Icon';
 import { Nuqta, StopText } from '@/components/brand/Nuqta';
 import { SoftwareGrid } from '@/components/pricing/SoftwarePlans';
-import { BookingLink } from '@/components/contact/BookingLink';
-import { EmailLink } from '@/components/pricing/EmailLink';
 import { OfferBanner } from '@/components/pricing/OfferBanner';
 import { PlanGrid } from '@/components/pricing/PlanGrid';
 import { cn } from '@/lib/cn';
@@ -148,31 +146,25 @@ export function Pricing({ site, variant = 'home' }: { site: Site; variant?: 'hom
         </div>
         {home ? <SoftwareTeaser copy={copy} /> : null}
 
-        {/* Still deciding: the call, then email. */}
-        <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
-          <div className="flex max-w-[52ch] flex-col gap-2">
-            <h3 className="heading-2 m-0">{copy.help.title}</h3>
-            <p className="body text-ink-muted">{copy.help.text}</p>
+        {/* The billing terms, in plain view under the plans. */}
+        <div className="flex flex-col gap-6 border-t border-line pt-8 md:flex-row md:items-start md:justify-between md:gap-12">
+          <div className="flex max-w-[72ch] flex-col gap-2">
+            <h3 className="heading-3 m-0">{copy.disclosure.title}</h3>
+            <p className="body-sm text-ink-muted">{copy.disclosure.text}</p>
           </div>
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
-            <BookingLink placement="landing:pricing-help">{copy.help.cta}</BookingLink>
-            <EmailLink placement="landing:pricing-help" subject={copy.help.title}>
-              {copy.help.email}
-            </EmailLink>
-            {home ? (
-              <Link
-                href="/pricing"
-                className="group/cta inline-flex items-center gap-2 text-[15px] font-medium text-ink underline decoration-line-strong underline-offset-[5px] hover:decoration-nuqta"
-              >
-                {copy.homeMore}
-                <Icon
-                  name="arrow-right"
-                  size={14}
-                  className="transition-transform duration-[160ms] ease-mark group-hover/cta:translate-x-1"
-                />
-              </Link>
-            ) : null}
-          </div>
+          {home ? (
+            <Link
+              href="/pricing"
+              className="group/cta inline-flex flex-none items-center gap-2 text-[15px] font-medium text-ink underline decoration-line-strong underline-offset-[5px] hover:decoration-nuqta"
+            >
+              {copy.homeMore}
+              <Icon
+                name="arrow-right"
+                size={14}
+                className="transition-transform duration-[160ms] ease-mark group-hover/cta:translate-x-1"
+              />
+            </Link>
+          ) : null}
         </div>
       </Container>
     </section>

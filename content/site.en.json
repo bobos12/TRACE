@@ -623,7 +623,7 @@
       "reviewBadge": "Draft — pending legal review",
       "privacy": {
         "title": "Privacy",
-        "updated": "Last updated: 2026",
+        "updated": "Last updated: December 2026",
         "sections": [
           {
             "heading": "What we collect",
@@ -658,6 +658,10 @@
           {
             "heading": "Project work",
             "body": "Every project runs under a written agreement signed by both sides, covering scope, price, timing, ownership, confidentiality and support."
+          },
+          {
+            "heading": "Subscription plans",
+            "body": "Launch, Growth, and Scale plans are billed monthly in advance and have a 4-month minimum term. After the first 4 months, you may cancel anytime, effective at the end of the current billing period. Yearly plans are billed annually in advance. Software-only plans (TRACE Sign, TRACE Bail, TRACE Bail + Sign) have no minimum term and may be canceled anytime, effective at the end of the current billing period. Payments are non-refundable except where required by law. If you cancel a website plan before the 4-month minimum, the remaining months of the minimum term are due."
           },
           {
             "heading": "Ownership",
@@ -1000,11 +1004,9 @@
         "text": "Live in as little as 14 days"
       }
     ],
-    "help": {
-      "title": "Not sure which plan fits?",
-      "text": "Book a free 30-minute call. We look at your agency and tell you honestly which plan pays for itself.",
-      "cta": "Book a free call",
-      "email": "Email us"
+    "disclosure": {
+      "title": "Subscription plans",
+      "text": "Launch, Growth, and Scale plans are billed monthly in advance and have a 4-month minimum term. After the first 4 months, you may cancel anytime, effective at the end of the current billing period. Yearly plans are billed annually in advance. Software-only plans (TRACE Sign, TRACE Bail, TRACE Bail + Sign) have no minimum term and may be canceled anytime, effective at the end of the current billing period. Payments are non-refundable except where required by law. If you cancel a website plan before the 4-month minimum, the remaining months of the minimum term are due."
     },
     "homeMore": "Compare every feature",
     "page": {
