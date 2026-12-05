@@ -4,7 +4,6 @@ import { useState, type CSSProperties } from 'react';
 import { cn } from '@/lib/cn';
 import { Icon } from '@/components/ui/Icon';
 import { buttonClasses } from '@/components/ui/buttonStyles';
-import { Link } from '@/i18n/navigation';
 import { bookingHref, bookingLinkProps, track, trackContact } from '@/lib/contact';
 import type { Site } from '@/lib/content';
 
@@ -261,13 +260,15 @@ function PlanCard({
 
         <BonusTicket bonus={plan.bonus} copy={copy} featured={featured} />
 
-        {/* The action: the contact form with the plan already filled in — they add
-            their name and details. Booking a call is the quiet second way. */}
+        {/* The action: Stripe checkout for the chosen billing period. Booking a
+            call is the quiet second way. */}
         <div className="mt-6 flex flex-col items-center gap-3">
-          <Link
-            href={`/contact?plan=${plan.id}&billing=${billing}#contact-form`}
+          <a
+            href={plan.checkout[billing]}
+            target="_blank"
+            rel="noopener"
             onClick={() => {
-              trackContact('form', placement);
+              trackContact('checkout', placement);
               track('plan_select', { plan: plan.id, billing });
             }}
             className={buttonClasses({
@@ -285,7 +286,7 @@ function PlanCard({
               size={20}
               className="transition-transform duration-[160ms] ease-mark group-hover/plan:translate-x-1"
             />
-          </Link>
+          </a>
           <a
             href={bookingHref()}
             {...bookingLinkProps}

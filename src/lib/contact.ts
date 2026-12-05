@@ -10,7 +10,7 @@ import { contact } from '@/lib/contact-data';
 
 export { contact };
 
-export type ContactChannel = 'booking' | 'email' | 'phone' | 'form';
+export type ContactChannel = 'booking' | 'email' | 'phone' | 'form' | 'checkout';
 
 /** Placement values, per docs/06-conversion.md. */
 export type Placement =

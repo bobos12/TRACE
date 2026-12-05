@@ -923,6 +923,10 @@
         "tagline": "A website that brings in calls — and answers them, day and night.",
         "price": 299,
         "cta": "Start with Launch",
+        "checkout": {
+          "monthly": "https://buy.stripe.com/3cI28k4kE1Vx7Bl97p5Ne03",
+          "yearly": "https://buy.stripe.com/aFa5kw2cw57J4p9dnF5Ne04"
+        },
         "includesTitle": "What’s included",
         "features": [
           "A custom website designed for your agency",
@@ -951,6 +955,10 @@
         "price": 450,
         "featured": true,
         "cta": "Start with Growth",
+        "checkout": {
+          "monthly": "https://buy.stripe.com/dRm8wI5oI0Rtg7R3N55Ne05",
+          "yearly": "https://buy.stripe.com/bJeaEQeZicAb8Fp97p5Ne06"
+        },
         "includesTitle": "Everything in Launch, plus",
         "features": [
           "TRACE Bail — the CRM for every bond",
@@ -978,6 +986,10 @@
         "tagline": "Everything in Growth, plus software built around how you work.",
         "price": 799,
         "cta": "Start with Scale",
+        "checkout": {
+          "monthly": "https://buy.stripe.com/00w14g04obw7cVF2J15Ne07",
+          "yearly": "https://buy.stripe.com/00w3co4kE9nZ3l5fvN5Ne08"
+        },
         "includesTitle": "Everything in Growth, plus",
         "features": [
           "Custom features built for your agency",
@@ -1272,8 +1284,8 @@
       "homeCta": "See software plans",
       "firstMonth": "First month $1",
       "perMonth": "/mo",
-      "yearlyLine": "or {total}/yr — 2 months free",
       "cta": "Start for $1",
+      "codeLine": "First month $1 with code {code}",
       "callCta": "or book a free walkthrough first",
       "includesTitle": "What’s included",
       "terms": [
@@ -1298,6 +1310,8 @@
           "audience": "For any business",
           "tagline": "Documents signed from any phone, with a full audit trail.",
           "price": 25,
+          "checkout": "https://buy.stripe.com/5kQ8wI9EYeIj3l597p5Ne01",
+          "code": "SIGN1",
           "features": [
             "Unlimited e-signatures — no envelope limits",
             "Up to 3 users",
@@ -1316,6 +1330,8 @@
           "audience": "For bail bond agencies",
           "tagline": "Every bond, court date and payment on one record.",
           "price": 49,
+          "checkout": "https://buy.stripe.com/00w6oA18s57J08T83l5Ne02",
+          "code": "BAIL1",
           "features": [
             "Unlimited bonds, defendants and indemnitors",
             "2 users included — extra users $15/mo each",
@@ -1332,6 +1348,8 @@
           "audience": "For bail bond agencies",
           "tagline": "Both products together, for less.",
           "price": 65,
+          "checkout": "https://buy.stripe.com/dRmdR26sM6bN3l50AT5Ne00",
+          "code": "BAILSIGN1",
           "featured": true,
           "badge": "Save $9/mo",
           "features": [

@@ -269,6 +269,8 @@ const siteSchema = z.object({
           price: z.number().int().positive(),
           featured: z.boolean().optional(),
           cta: z.string().min(1),
+          /** Stripe payment links, one per billing period. */
+          checkout: z.object({ monthly: z.url(), yearly: z.url() }),
           includesTitle: z.string().min(1),
           features: z.array(z.string().min(1)).min(1),
           bonus: z.object({ label: z.string().min(1), tag: z.string().min(1) }),
@@ -299,9 +301,9 @@ const siteSchema = z.object({
       homeCta: z.string().min(1),
       firstMonth: z.string().min(1),
       perMonth: z.string().min(1),
-      /** {total} */
-      yearlyLine: z.string().min(1),
       cta: z.string().min(1),
+      /** Under the start button — {code}. */
+      codeLine: z.string().min(1),
       callCta: z.string().min(1),
       includesTitle: z.string().min(1),
       terms: z.array(z.object({ icon: z.string().min(1), text: z.string().min(1) })).min(1),
@@ -321,6 +323,9 @@ const siteSchema = z.object({
             tagline: z.string().min(1),
             /** USD per month; a year is billing.yearlyMonths of these. */
             price: z.number().int().positive(),
+            /** Stripe payment link, and the promo code customers type there for the $1 first month. */
+            checkout: z.url(),
+            code: z.string().min(1),
             featured: z.boolean().optional(),
             badge: z.string().min(1).optional(),
             features: z.array(z.string().min(1)).min(1),
