@@ -29,6 +29,26 @@ Stripe events to select on the endpoint:
 
 Test-mode Stripe events are sent with `"test": true`: the CRM checks them and stores nothing.
 
+**Company and phone:** turn on *Collect business name* and *Collect phone number* on each payment link. The company
+comes from the customer's business name, or else from the checkout that created the subscription (Stripe's business
+name, or a custom field whose key contains "company" or "business").
+
+## Backfill existing subscribers
+
+Only events from go-live on reach the CRM by themselves. To send everyone who subscribed before, once the site is
+deployed with the four variables:
+
+```bash
+node scripts/backfill-subscriptions.mjs          # dry run: lists what would be sent
+node scripts/backfill-subscriptions.mjs --send
+```
+
+It needs `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET` locally (env or `.env.local`). It sends every subscription
+(any status), its paid invoices and its cancellation, and every paid one-time checkout, oldest first, as signed
+events through `/api/stripe/webhook`, so they are mapped exactly like live ones. Event ids are stable, so a second run
+sends nothing twice. Backfilled subscribers trigger the CRM's usual effects: marked *Won*, taken out of campaigns,
+notifications.
+
 ## The CRM's contract
 
 * `POST`, `Content-Type: application/json`, `Authorization: Bearer <SUBSCRIPTION_WEBHOOK_SECRET>`. Server to

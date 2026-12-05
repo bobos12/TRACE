@@ -16,16 +16,16 @@ const product = { id: 'prod_1', name: 'TRACE Bail' };
 const price = { unit_amount: 4900, currency: 'usd', recurring: { interval: 'month' }, product };
 const customer = { id: 'cus_1', email: 'pat.owner@example.com', name: 'Pat Owner', phone: '+17015552368' };
 const subscription = {
-  id: 'sub_1', customer, status: 'active', currency: 'usd', start_date: 1764946000,
+  id: 'sub_1', created: 1764946000, livemode: true, customer, status: 'active', currency: 'usd', start_date: 1764946000,
   current_period_end: 1767624400, cancel_at_period_end: false, canceled_at: null,
   items: { data: [{ price, quantity: 1 }] },
 };
 const stripe = {
   '/v1/subscriptions/sub_1': subscription,
-  '/v1/invoices/in_paid': { id: 'in_paid', subscription: 'sub_1', amount_paid: 100, amount_due: 100, status_transitions: { paid_at: 1764946100 }, payment_intent: { last_payment_error: null } },
+  '/v1/invoices/in_paid': { id: 'in_paid', created: 1764946100, livemode: true, subscription: 'sub_1', amount_paid: 100, amount_due: 100, status_transitions: { paid_at: 1764946100 }, payment_intent: { last_payment_error: null } },
   '/v1/invoices/in_failed': { id: 'in_failed', subscription: 'sub_1', amount_paid: 0, amount_due: 4900, status_transitions: { paid_at: null }, payment_intent: { last_payment_error: { code: 'card_declined', decline_code: 'insufficient_funds' } } },
-  '/v1/checkout/sessions/cs_once': { id: 'cs_once', mode: 'payment', payment_status: 'paid', amount_total: 50000, currency: 'usd', created: 1764946000, customer: null, customer_details: { email: 'buyer@example.com', name: 'Buyer', phone: null, business_name: 'Buyer Bail' }, line_items: { data: [{ description: 'Setup', price: { ...price, recurring: null, product: { name: 'Website setup' } } }] } },
-  '/v1/checkout/sessions/cs_sub': { id: 'cs_sub', mode: 'subscription', payment_status: 'paid' },
+  '/v1/checkout/sessions/cs_once': { id: 'cs_once', livemode: true, mode: 'payment', payment_status: 'paid', amount_total: 50000, currency: 'usd', created: 1764946000, customer: null, customer_details: { email: 'buyer@example.com', name: 'Buyer', phone: null }, collected_information: { business_name: 'Buyer Bail' }, line_items: { data: [{ description: 'Setup', price: { ...price, recurring: null, product: { name: 'Website setup' } } }] } },
+  '/v1/checkout/sessions/cs_sub': { id: 'cs_sub', created: 1764946000, livemode: true, mode: 'subscription', payment_status: 'paid', customer_details: { phone: null }, collected_information: { business_name: 'Owner Bail Bonds' } },
 };
 
 let crmReceived = [];
@@ -41,7 +41,15 @@ const mock = createServer((req, res) => {
       return res.writeHead(crmStatus, { 'content-type': 'application/json' }).end('{"ok":true}');
     }
     if (req.headers['stripe-version'] !== '2024-06-20') return res.writeHead(400).end('version');
-    const obj = stripe[path];
+    const query = new URLSearchParams(req.url.split('?')[1] ?? '');
+    const lists = {
+      '/v1/subscriptions': [subscription],
+      '/v1/invoices': query.get('subscription') === 'sub_1' ? [stripe['/v1/invoices/in_paid']] : [],
+      '/v1/checkout/sessions': query.get('subscription') === 'sub_1'
+        ? [stripe['/v1/checkout/sessions/cs_sub']]
+        : [stripe['/v1/checkout/sessions/cs_once'], stripe['/v1/checkout/sessions/cs_sub']],
+    };
+    const obj = lists[path] ? { data: lists[path], has_more: false } : stripe[path];
     res.writeHead(obj ? 200 : 404, { 'content-type': 'application/json' }).end(JSON.stringify(obj ?? {}));
   });
 });
@@ -106,7 +114,8 @@ try {
     check('subscription.created forwarded', r.status === 200 && crmReceived.length === 1 && e.type === 'subscription.created'
       && e.customer.email === customer.email && e.subscription.id === 'sub_1' && e.subscription.plan === 'TRACE Bail'
       && e.subscription.amount_cents === 4900 && e.subscription.interval === 'month' && e.subscription.status === 'active'
-      && e.occurred_at === '2025-12-05T14:46:40.000Z' && !('test' in e), { r, e });
+      && e.occurred_at === '2025-12-05T14:46:40.000Z' && !('test' in e)
+      && e.customer.company_name === 'Owner Bail Bonds', { r, e });
   });
   await run('test mode', async () => {
     await send('customer.subscription.updated', 'sub_1', { livemode: false });
@@ -154,6 +163,21 @@ try {
   await run('stripe 404', async () => {
     const r = await send('customer.subscription.updated', 'sub_missing');
     check('missing Stripe object → 200, no retry', r.status === 200 && crmReceived.length === 0, r);
+  });
+  await run('backfill', async () => {
+    const out = await new Promise((resolve) => {
+      const p = spawn(process.execPath, ['scripts/backfill-subscriptions.mjs', '--send', `--url=http://localhost:${APP_PORT}/api/stripe/webhook`], {
+        env: { ...process.env, STRIPE_API_BASE: `http://localhost:${MOCK_PORT}`, STRIPE_SECRET_KEY: 'rk_test_check', STRIPE_WEBHOOK_SECRET: WHSEC },
+      });
+      let o = '';
+      p.stdout.on('data', (d) => (o += d));
+      p.stderr.on('data', (d) => (o += d));
+      p.on('close', (code) => resolve({ code, o }));
+    });
+    const types = crmReceived.map((e) => `${e.type}:${e.subscription.id}`);
+    check('backfill sends history through the route', out.code === 0 && JSON.stringify(types) === JSON.stringify([
+      'subscription.created:sub_1', 'payment.succeeded:sub_1', 'subscription.created:cs_once', 'payment.succeeded:cs_once',
+    ]) && crmReceived.every((e) => e.event_id.startsWith('evt_backfill_')), { types, out });
   });
 } finally {
   app.kill();

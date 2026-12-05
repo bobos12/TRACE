@@ -46,7 +46,7 @@ export class StripeApiError extends Error {
 
 async function stripeGet<T>(path: string, expand: string[] = []): Promise<T> {
   const query = expand.map((e) => `expand[]=${encodeURIComponent(e)}`).join('&');
-  const res = await fetch(`${STRIPE_API}/v1/${path}${query ? `?${query}` : ''}`, {
+  const res = await fetch(`${STRIPE_API}/v1/${path}${query ? `${path.includes('?') ? '&' : '?'}${query}` : ''}`, {
     headers: { Authorization: `Bearer ${process.env.STRIPE_SECRET_KEY}`, 'Stripe-Version': STRIPE_VERSION },
     signal: AbortSignal.timeout(8000),
     cache: 'no-store',
@@ -70,6 +70,8 @@ type StripeCustomer = {
   deleted?: boolean;
   email?: string | null;
   name?: string | null;
+  individual_name?: string | null;
+  business_name?: string | null;
   phone?: string | null;
 };
 
@@ -104,6 +106,8 @@ type StripeSession = {
   created: number;
   customer: string | null;
   customer_details: { email?: string | null; name?: string | null; phone?: string | null; business_name?: string | null } | null;
+  collected_information?: { business_name?: string | null; individual_name?: string | null } | null;
+  custom_fields?: { key: string; text?: { value?: string | null } | null }[];
   line_items?: { data: { description?: string | null; price?: StripePrice | null }[] };
 };
 
@@ -153,7 +157,35 @@ const productName = (price?: StripePrice | null) =>
 
 function customerFrom(c: StripeCustomer | string): CrmCustomer | null {
   if (typeof c === 'string' || c.deleted || !text(c.email)) return null;
-  return { id: c.id, email: text(c.email)!, name: text(c.name), phone: text(c.phone) };
+  return {
+    id: c.id,
+    email: text(c.email)!,
+    name: text(c.individual_name) ?? text(c.name),
+    phone: text(c.phone),
+    company_name: text(c.business_name),
+  };
+}
+
+/** Stripe's business-name collection, or a "Company"/"Business" custom field on the payment link. */
+const companyFrom = (s: StripeSession) =>
+  text(s.collected_information?.business_name) ??
+  text(s.customer_details?.business_name) ??
+  text(s.custom_fields?.find((f) => /company|business/i.test(f.key))?.text?.value);
+
+/** A new subscriber's company and phone from the checkout that created the subscription, when the customer lacks them. */
+async function fillFromCheckout(customer: CrmCustomer, subscriptionId: string) {
+  if (customer.company_name && customer.phone) return;
+  try {
+    const list = await stripeGet<{ data: StripeSession[] }>(
+      `checkout/sessions?subscription=${encodeURIComponent(subscriptionId)}&limit=1`,
+    );
+    const session = list.data[0];
+    if (!session) return;
+    customer.company_name ??= companyFrom(session);
+    customer.phone ??= text(session.customer_details?.phone);
+  } catch (error) {
+    console.warn('[stripe-webhook] checkout lookup failed', subscriptionId, error);
+  }
 }
 
 function subscriptionFrom(sub: StripeSubscription): CrmSubscription {
@@ -205,6 +237,7 @@ export async function crmEventsFor(event: StripeEvent): Promise<{ events: CrmEve
     const sub = await getSubscription(objectId);
     const customer = customerFrom(sub.customer);
     if (!customer) return { skip: 'customer has no email' };
+    if (subType === 'subscription.created') await fillFromCheckout(customer, sub.id);
     return { events: [{ ...base, event_id: event.id, type: subType, customer, subscription: subscriptionFrom(sub) }] };
   }
 
@@ -252,9 +285,9 @@ export async function crmEventsFor(event: StripeEvent): Promise<{ events: CrmEve
     const customer: CrmCustomer = {
       id: session.customer ?? undefined,
       email,
-      name: text(session.customer_details?.name),
+      name: text(session.collected_information?.individual_name) ?? text(session.customer_details?.name),
       phone: text(session.customer_details?.phone),
-      company_name: text(session.customer_details?.business_name),
+      company_name: companyFrom(session),
     };
     const subscription: CrmSubscription = {
       id: session.id,
