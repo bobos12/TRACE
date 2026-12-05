@@ -183,7 +183,7 @@ const siteSchema = z.object({
           order: z.string().min(1),
           /** The price line, e.g. "From $49/mo". */
           price: z.string().min(1),
-          /** The software plan the start button opens the form with (pricing.software.plans[].id). */
+          /** The software plan whose checkout the start button opens (pricing.software.plans[].id). */
           plan: z.string().min(1),
           /** Who it is for — the tag beside the lockup. */
           audience: z.string().min(1),

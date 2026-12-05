@@ -649,7 +649,7 @@
       },
       "terms": {
         "title": "Terms",
-        "updated": "Last updated: 2026",
+        "updated": "Last updated: December 2026",
         "sections": [
           {
             "heading": "About this site",
@@ -662,6 +662,10 @@
           {
             "heading": "Subscription plans",
             "body": "Launch, Growth, and Scale plans are billed monthly in advance and have a 4-month minimum term. After the first 4 months, you may cancel anytime, effective at the end of the current billing period. Yearly plans are billed annually in advance. Software-only plans (TRACE Sign, TRACE Bail, TRACE Bail + Sign) have no minimum term and may be canceled anytime, effective at the end of the current billing period. Payments are non-refundable except where required by law. If you cancel a website plan before the 4-month minimum, the remaining months of the minimum term are due."
+          },
+          {
+            "heading": "Billing disputes and chargebacks",
+            "body": "If a charge looks wrong, contact us first at info@trace-studio.tech. We reply within one business day and correct any billing error promptly. Filing a chargeback or payment dispute with your bank does not cancel your plan or the 4-month minimum term on website plans. While a dispute is open, we may pause your website and software. If the dispute is decided in our favor, the disputed amount remains due, together with any dispute fee our payment processor charges us. Charges you authorized at checkout are not grounds for a chargeback; to stop future charges, cancel your plan as described above."
           },
           {
             "heading": "Ownership",

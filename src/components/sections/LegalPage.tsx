@@ -10,10 +10,10 @@ export interface LegalCopy {
 }
 
 /**
- * Privacy and Terms share one layout. The copy is a draft: the badge says so
- * until a lawyer has signed it off.
+ * Privacy and Terms share one layout. A page still in draft passes the review
+ * badge; a signed-off page leaves it out.
  */
-export function LegalPage({ copy, reviewBadge }: { copy: LegalCopy; reviewBadge: string }) {
+export function LegalPage({ copy, reviewBadge }: { copy: LegalCopy; reviewBadge?: string }) {
   return (
     <section className="bg-surface pt-32 pb-[var(--section-y)]">
       <Container className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-8">
@@ -23,10 +23,11 @@ export function LegalPage({ copy, reviewBadge }: { copy: LegalCopy; reviewBadge:
             <StopText>{copy.title}</StopText>
           </h1>
           <p className="body-sm text-ink-faint">{copy.updated}</p>
-          {/* TODO: remove once the copy has been through legal review. */}
-          <Badge tone="warning" dot>
-            {reviewBadge}
-          </Badge>
+          {reviewBadge ? (
+            <Badge tone="warning" dot>
+              {reviewBadge}
+            </Badge>
+          ) : null}
         </div>
 
         <div className="flex flex-col lg:col-span-7 lg:col-start-6">

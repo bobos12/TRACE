@@ -33,7 +33,7 @@ export default async function TermsPage({ params }: { params: Promise<{ locale: 
 
   return (
     <>
-      <LegalPage copy={site.pages.legal.terms} reviewBadge={site.pages.legal.reviewBadge} />
+      <LegalPage copy={site.pages.legal.terms} />
       <ContactBand site={site} locale={locale} context={site.pages.legal.terms.title} />
     </>
   );

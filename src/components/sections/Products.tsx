@@ -15,6 +15,7 @@ import { SignDesktop, SignPhone } from '@/components/products/SignMock';
 import type { Site } from '@/lib/content';
 
 type Product = Site['products']['items'][number];
+type Software = Site['pricing']['software'];
 
 /** The rhombus lattice of the brand's showcase slides, as a stage. */
 export const LATTICE =
@@ -82,7 +83,8 @@ function ProductArt({ name }: { name: string }) {
  * it is in a line, the price block, one full-width Order button, and what the
  * order includes.
  */
-function Panel({ product, copy }: { product: Product; copy: Site['products'] }) {
+function Panel({ product, copy, software }: { product: Product; copy: Site['products']; software: Software }) {
+  const plan = software.plans.find((p) => p.id === product.plan);
 
   return (
     <article
@@ -120,9 +122,24 @@ function Panel({ product, copy }: { product: Product; copy: Site['products'] }) 
       </div>
 
       <div className="mt-auto flex flex-col gap-3">
-        <StartLink plan={product.plan} placement={`landing:product-${product.name.toLowerCase()}`}>
-          {product.order}
-        </StartLink>
+        {plan ? (
+          <>
+            <StartLink
+              plan={plan.id}
+              href={plan.checkout}
+              placement={`landing:product-${product.name.toLowerCase()}`}
+            >
+              {product.order}
+            </StartLink>
+            <p className="body-sm m-0 text-center text-ink-muted">
+              {software.codeLine.split('{code}')[0]}
+              <code className="select-all rounded-sm bg-surface-sunken px-1.5 py-0.5 font-mono text-[13px] font-medium text-ink">
+                {plan.code}
+              </code>
+              {software.codeLine.split('{code}')[1]}
+            </p>
+          </>
+        ) : null}
         <Disclosure more={copy.detailsShow} less={copy.detailsHide}>
           <ul className="grid grid-cols-1 gap-x-4 gap-y-2.5 sm:grid-cols-2">
             {product.includes.map((item) => (
@@ -167,7 +184,7 @@ export function Products({ site }: { site: Site }) {
         <ul className="-mx-6 flex snap-x snap-mandatory scroll-px-6 gap-4 overflow-x-auto px-6 pb-2 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-2 md:gap-5 md:overflow-visible md:px-0 md:pb-0 lg:gap-6 [&::-webkit-scrollbar]:hidden">
           {copy.items.map((product) => (
             <li key={product.name} className="w-[88%] flex-none snap-start md:w-auto">
-              <Panel product={product} copy={copy} />
+              <Panel product={product} copy={copy} software={site.pricing.software} />
             </li>
           ))}
         </ul>
