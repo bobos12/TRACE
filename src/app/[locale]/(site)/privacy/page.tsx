@@ -33,7 +33,7 @@ export default async function PrivacyPage({ params }: { params: Promise<{ locale
 
   return (
     <>
-      <LegalPage copy={site.pages.legal.privacy} reviewBadge={site.pages.legal.reviewBadge} />
+      <LegalPage copy={site.pages.legal.privacy} />
       <ContactBand site={site} locale={locale} context={site.pages.legal.privacy.title} />
     </>
   );

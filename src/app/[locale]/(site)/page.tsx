@@ -53,8 +53,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <Journey copy={bail} />
       <Showcase site={site} project={demo} estimator={bail.details.estimator} />
       <AiSection site={site} />
-      <Products site={site} />
       <Pricing site={site} />
+      <Products site={site} />
       <Process site={site} compact />
       <WhyTrace site={site} />
       <Faq id="home-faq-title" title={site.faq.title} items={bail.faq.items} />
