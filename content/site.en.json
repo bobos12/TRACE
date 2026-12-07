@@ -450,6 +450,57 @@
       "callbackDone": "Thanks — we will call you shortly from (701) 518-9640.",
       "callbackError": "That did not go through. Call or text us at (701) 518-9640 instead."
     },
+    "demoVideoTravis": {
+      "seo": {
+        "title": "See the Travis Bail Bonds website demo",
+        "description": "A 50-second video of a complete bail agency website — online bail, the price in writing, payments, check-ins, court reminders and a wanted board — then try the live demo yourself."
+      },
+      "eyebrow": "Demo · 50 seconds",
+      "title": "More bonds. Fewer missed calls.",
+      "lead": "Watch how a family finds you at 2 a.m., sees the price in writing, starts bail from a phone and pays — on a site that works all night. Then try it yourself.",
+      "videoId": "kUIiMP0BSz4",
+      "videoTitle": "Travis Bail Bonds — bail agency website demo",
+      "videoCta": "Watch the 50-second demo",
+      "tryTitle": "Now try it yourself.",
+      "tryLead": "Every page works, on your phone too. Travis Bail Bonds is a demo agency — yours would carry your name, your counties and your rates.",
+      "demoCta": "Open the live demo",
+      "demoHref": "https://travis-bail-bonds.vercel.app/",
+      "tasks": [
+        {
+          "label": "Start bail online",
+          "text": "Four short steps and a signature, from a phone.",
+          "href": "https://travis-bail-bonds.vercel.app/start/"
+        },
+        {
+          "label": "Pay in thirty seconds",
+          "text": "Card or wallet, with the payment plan in writing.",
+          "href": "https://travis-bail-bonds.vercel.app/pay/"
+        },
+        {
+          "label": "Weekly check-in",
+          "text": "Defendants check in and choose their court reminders.",
+          "href": "https://travis-bail-bonds.vercel.app/checkin/"
+        },
+        {
+          "label": "Open the wanted board",
+          "text": "Skip posters with rewards and anonymous tips.",
+          "href": "https://travis-bail-bonds.vercel.app/wanted/"
+        }
+      ],
+      "contactTitle": "Want this for your agency?",
+      "contactLead": "Your name, your counties, your rates. Ask us anything — a real person answers, usually within minutes.",
+      "book": "Book a free 30-minute call",
+      "call": "Call us",
+      "text": "Text us",
+      "email": "Email us",
+      "callbackTitle": "Or leave your number and we will call you today.",
+      "callbackName": "Your name",
+      "callbackPhone": "Your mobile",
+      "callbackAgency": "Agency name (optional)",
+      "callbackSubmit": "Call me back",
+      "callbackDone": "Thanks — we will call you shortly from (701) 518-9640.",
+      "callbackError": "That did not go through. Call or text us at (701) 518-9640 instead."
+    },
     "services": {
       "seo": {
         "title": "Services: Websites, Apps & Business Systems",
