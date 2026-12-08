@@ -31,7 +31,7 @@ export function DemoVideoPage({ copy, path, trackSite }: { copy: Copy; path: str
       <Script src="/demos/_shared/trace-track.js" data-site={trackSite} strategy="afterInteractive" />
       <Breadcrumbs trail={[{ name: copy.seo.title, path }]} />
 
-      <section className="band-carbon border-b border-line bg-surface pt-28 pb-[var(--section-y)] text-ink md:pt-32">
+      <section className="border-b border-line bg-surface pt-28 pb-[var(--section-y)] text-ink md:pt-32">
         <Container className="flex flex-col gap-10 md:gap-12">
           <div className="flex max-w-[54rem] flex-col gap-5">
             <p className="eyebrow text-ink-muted">{copy.eyebrow}</p>
