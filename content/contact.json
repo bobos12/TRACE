@@ -1,6 +1,6 @@
 {
-  "_note": "PLACEHOLDERS — replace every value before launch: the booking link (Cal.com / Calendly), the email domain and the socials. Numbers in E.164 without spaces.",
-  "booking": "https://cal.com/REPLACE/30min",
+  "_note": "Numbers in E.164 without spaces. Booking link: Calendly (owner, 2026-12-09). Socials: LinkedIn and Behance still empty.",
+  "booking": "https://calendly.com/trace-studio10/30min",
   "email": "info@trace-studio.tech",
   "phone": "+17015189640",
   "phoneDisplay": "(701) 518-9640",

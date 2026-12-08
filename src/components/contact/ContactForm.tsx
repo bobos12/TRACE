@@ -2,7 +2,7 @@
 
 import { useLocale } from 'next-intl';
 import { useActionState, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
-import { Field, Select, TextArea } from '@/components/ui/Field';
+import { Field, TextArea } from '@/components/ui/Field';
 import { Button } from '@/components/ui/Button';
 import { Nuqta } from '@/components/brand/Nuqta';
 import { Icon } from '@/components/ui/Icon';
@@ -53,11 +53,9 @@ function planPrefill(site: Site, search: string): { type: string; message: strin
  */
 export function ContactForm({
   site,
-  serviceTitles,
   hasBackend,
 }: {
   site: Site;
-  serviceTitles: string[];
   hasBackend: boolean;
 }) {
   const locale = useLocale() as Locale;
@@ -127,7 +125,10 @@ export function ContactForm({
         // Keep a copy of what's typed so the email fallback can carry it
         // even if the form element is gone by then.
         const target = e.target as unknown as { name?: string; value?: string };
-        if (target.name) setDraft((d) => ({ ...d, [target.name!]: target.value ?? '' }));
+        if (target.name === 'type') {
+          const picked = new FormData(formRef.current!).getAll('type').map(String).join(', ');
+          setDraft((d) => ({ ...d, type: picked }));
+        } else if (target.name) setDraft((d) => ({ ...d, [target.name!]: target.value ?? '' }));
       }}
       className="flex flex-col gap-6"
       noValidate
@@ -154,7 +155,7 @@ export function ContactForm({
           label={copy.company}
           name="company"
           autoComplete="organization"
-          optional={ui.optional}
+          required
           defaultValue={state.values?.company}
           error={errors.company}
         />
@@ -180,14 +181,28 @@ export function ContactForm({
           error={errors.phone}
           placeholder="(555) 010-0000"
         />
-        <Select
-          label={copy.type}
-          name="type"
-          defaultValue={state.values?.type ?? prefill?.type}
-          error={errors.type}
-          options={[...(prefill ? [prefill.type] : []), ui.notSure, ...serviceTitles]}
-        />
       </div>
+
+      {/* Interested in: pick any. A plan chosen on the pricing page comes first, ticked. */}
+      <fieldset className="flex flex-col gap-3">
+        <legend className="mb-3 text-[13px] font-medium leading-4 text-ink">{copy.type}</legend>
+        <div className="flex flex-wrap gap-2">
+          {[...(prefill ? [prefill.type] : []), ...copy.interests].map((option) => (
+            <label key={option} className="cursor-pointer">
+              <input
+                type="checkbox"
+                name="type"
+                value={option}
+                defaultChecked={(state.values?.type ?? prefill?.type ?? '').split(', ').includes(option)}
+                className="peer sr-only"
+              />
+              <span className="inline-flex h-10 items-center rounded-sm border border-line-strong bg-surface-raised px-4 text-[14px] font-medium text-ink-muted transition-[border-color,color,background-color] duration-[160ms] ease-mark hover:border-ink-muted hover:text-ink peer-checked:border-ink peer-checked:bg-ink peer-checked:text-surface peer-checked:hover:text-surface peer-focus-visible:shadow-[var(--focus-ring)]">
+                {option}
+              </span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
 
       <TextArea
         label={copy.message}

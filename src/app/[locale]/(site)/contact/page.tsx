@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { setRequestLocale } from 'next-intl/server';
 
 import { readLocale, routing } from '@/i18n/routing';
-import { getLocalServices, getSite } from '@/lib/content';
+import { getSite } from '@/lib/content';
 import { contact } from '@/lib/contact';
 import { addressLines } from '@/lib/contact-data';
 import { hasLeadBackend } from '@/lib/leads';
@@ -40,7 +40,6 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
   setRequestLocale(locale);
 
   const site = getSite(locale);
-  const services = getLocalServices(locale);
   const copy = site.contactPage;
 
   return (
@@ -100,7 +99,6 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
               </div>
               <ContactForm
                 site={site}
-                serviceTitles={services.map((s) => s.title)}
                 hasBackend={hasLeadBackend()}
               />
             </Reveal>

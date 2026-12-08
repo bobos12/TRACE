@@ -246,7 +246,14 @@
       "company": "Company",
       "email": "Work email",
       "phone": "Phone",
-      "type": "What do you need?",
+      "type": "Interested in",
+      "interests": [
+        "Ellison & Reyes demo",
+        "Travis Bail Bonds demo",
+        "Steel City Bail demo",
+        "TRACE Bail (CRM)",
+        "TRACE Sign"
+      ],
       "message": "Tell us briefly about the project",
       "submit": "Send — we reply within one business day",
       "success": "Thanks. We'll be in touch within one business day."

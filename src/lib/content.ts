@@ -459,6 +459,8 @@ const siteSchema = z.object({
       email: z.string().min(1),
       phone: z.string().min(1),
       type: z.string().min(1),
+      /** The choices under "Interested in": pick any. */
+      interests: z.array(z.string().min(1)).min(1),
       message: z.string().min(1),
       submit: z.string().min(1),
       success: z.string().min(1),

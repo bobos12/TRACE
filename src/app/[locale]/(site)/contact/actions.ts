@@ -1,7 +1,11 @@
 'use server';
 
 import { headers } from 'next/headers';
+import { z } from 'zod';
 import { deliverLead, hasLeadBackend, leadSchema, rateLimit } from '@/lib/leads';
+
+/** The contact page asks for the company too. */
+const contactSchema = leadSchema.extend({ company: z.string().trim().min(2, 'Enter your company name.').max(160) });
 
 export interface ContactState {
   status: 'idle' | 'success' | 'error' | 'invalid';
@@ -16,11 +20,13 @@ export async function submitContact(
   formData: FormData,
 ): Promise<ContactState> {
   const raw = Object.fromEntries(formData.entries()) as Record<string, string>;
+  // "Interested in" is a set of checkboxes: every one ticked, in one line.
+  raw.type = formData.getAll('type').map(String).join(', ');
 
   // Honeypot: a bot filled the hidden field. Look like a success and drop it.
   if (raw.website) return { status: 'success' };
 
-  const parsed = leadSchema.safeParse(raw);
+  const parsed = contactSchema.safeParse(raw);
   if (!parsed.success) {
     const errors: Record<string, string> = {};
     for (const issue of parsed.error.issues) {
