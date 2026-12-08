@@ -316,7 +316,7 @@ function PlanCard({
  * want chosen: on carbon, lifted, first on phones, with the vermilion button.
  */
 export function PlanGrid({ copy }: { copy: Copy }) {
-  const [billing, setBilling] = useState<Billing>('monthly');
+  const [billing, setBilling] = useState<Billing>('yearly');
   const [swapped, setSwapped] = useState(false);
 
   return (
