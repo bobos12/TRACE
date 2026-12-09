@@ -1,5 +1,7 @@
 # Prospect tracking: what trace-studio.tech sends the campaign tool
 
+> Since 2026-12-10 the tracker runs on **every page of the site**, not only /demo and the demos. Every batch is also stored in Neon for the private dashboard at `/admin`. The payload below is unchanged; `ctx` adds `viewport`, `tz` and `returning`, and `site` is `Website` for the main site. The new event types are listed at the end of section 4.
+
 Every step a prospect takes on **trace-studio.tech/demo** (the campaign video page) and inside the demos (**/demos/ellison-reyes**, **/demos/steel-city**) is recorded in the browser by `public/demos/_shared/trace-track.js`. It is batched to `/api/demo-events` on the same site, which adds location and device and **forwards each batch to the campaign tool**.
 
 ## 1. The email link
@@ -79,6 +81,23 @@ The webhook should answer within 5 seconds with any 2xx status. Failures are log
 | `contact_panel` | the Trace Studio contact panel opened in a demo | `action` |
 
 Card, bank, PIN and password values are never read or sent.
+
+Added 2026-12-10 (whole site):
+
+| type | when | data |
+| --- | --- | --- |
+| `click` (extended) | every click, not only links and buttons | adds `x` (% of page width), `y` (px from the top), `vw`, `dh` (page height), `sel`, `dead` (clicked something inert), `rage` (3+ fast clicks in one spot); `kind` can be `none` or `field` |
+| `scroll_depth` | 25 / 50 / 75 / 90 / 100 % of a page reached | `percent` |
+| `section` | on leaving a page, once per section seen | `section` (number · heading), `index`, `seconds` on screen |
+| `form_abandon` | left a page with a started, unsent form | `form`, `last_field`, `fields_done` |
+| `copy` | text copied | `text` (first 120 characters) |
+| `js_error` | a script error in the visitor's browser (max 5 per page) | `message`, `source`, `line` |
+| `perf` | 4s after load | `ttfb_ms`, `dom_ms`, `load_ms`, `lcp_ms`, `cls`, `connection` |
+| `contact_click`, `lead_form`, `chat_open`, `chat_message`, `chat_lead`, `plan_select`, `software_select`, `pricing_billing`, `brief_submit`, `service_request`, `product_order`, `work_filter` | the site's own analytics events (`track()` in `src/lib/contact.ts`), mirrored | as sent by the component |
+
+`page_view` adds `viewport`; `page_leave` adds `doc_height`; `session_start` adds `returning`.
+
+
 
 ## 5. Suggested mapping onto Engaged Prospects
 

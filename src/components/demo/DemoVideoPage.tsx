@@ -1,4 +1,3 @@
-import Script from 'next/script';
 import type { CSSProperties } from 'react';
 
 import type { Site } from '@/lib/content';
@@ -28,7 +27,8 @@ export function DemoVideoPage({ copy, path, trackSite }: { copy: Copy; path: str
 
   return (
     <>
-      <Script src="/demos/_shared/trace-track.js" data-site={trackSite} strategy="afterInteractive" />
+      {/* The tracker (loaded by the site layout) labels this page's events with it. */}
+      <span hidden data-track-site={trackSite} />
       <Breadcrumbs trail={[{ name: copy.seo.title, path }]} />
 
       <section className="border-b border-line bg-surface pt-28 pb-[var(--section-y)] text-ink md:pt-32">

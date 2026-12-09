@@ -68,6 +68,12 @@ export function track(name: string, data?: Record<string, string | number | bool
   if (typeof window === 'undefined') return;
   vercelTrack(name, data);
   (window as Window & { dataLayer?: unknown[] }).dataLayer?.push({ event: name, ...data });
+  // The site's own tracker (/admin dashboard). Its form_submit is every submit;
+  // this one carries the outcome, so it gets its own name.
+  (window as Window & { traceTrack?: (type: string, data?: object) => void }).traceTrack?.(
+    name === 'form_submit' ? 'lead_form' : name,
+    data,
+  );
 }
 
 export function trackContact(channel: ContactChannel, placement: Placement): void {

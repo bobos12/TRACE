@@ -853,3 +853,14 @@ The CRM shows website subscribers under Opportunities → Website subscriptions 
 - **Company name (2026-12-06):** from the Stripe customer's `business_name`, or else from the checkout that created the subscription (`collected_information.business_name`, or a "company"/"business" custom field). Phone gets the same fallback.
 - **Backfill (2026-12-06):** `scripts/backfill-subscriptions.mjs` sends existing subscriptions, their paid invoices, cancellations and paid one-time checkouts as signed events through the site's own webhook route, so there is one mapping, not two. Dry run by default; stable event ids make reruns safe.
 - **Backfill flag (2026-12-06, CRM owner):** backfilled events carry `"backfill": true` so the CRM skips bell notifications for past subscribers. The route sets it for event ids starting `evt_backfill_`, which only the signed backfill script produces.
+
+## Visitor analytics and the private dashboard (2026-12-10)
+
+The owner asked for full tracking of every visitor and a password-protected stats page on the site.
+- **One tracker, not two.** `public/demos/_shared/trace-track.js` (the demo tracker) now runs on every page from the site layout, so the campaign webhook keeps its exact payload. Added: scroll depth, time per section, every click with its position (heatmap) and dead/rage flags, copy, JS errors, LCP/CLS/load, form abandonment. Exit batches go by `sendBeacon` so the last page of a visit is not lost.
+- **Storage: Neon Postgres** (owner's choice, Vercel Marketplace). New dependency `@neondatabase/serverless`: the HTTP driver works in Vercel Functions without a connection pool. Tables `t_sessions` and `t_events` create themselves on the first event; no migration step.
+- **Dashboard at `/admin`**, password in `ADMIN_PASSWORD` (server-only, never in the repo). Signed httpOnly cookie, 30 days; changing the password signs everyone out; login rate-limited. `noindex`, outside the site layout, so it has no nav and isn't tracked. Opening it marks that browser as the owner's, so the owner's own visits are never counted.
+- **Microsoft Clarity** (owner's choice) for video-style recordings and its own heatmaps, only when `NEXT_PUBLIC_CLARITY_ID` is set, loaded `lazyOnload` to keep Lighthouse scores. Visits are tagged with the tracker's visitor id, so a visit in the dashboard can be found in Clarity.
+- **Not counted:** bots and crawlers (by user agent, client and server side), automated browsers (`navigator.webdriver`, so Playwright and Lighthouse runs don't pollute data), the owner, and `?__notrack` (the dashboard's click-map preview frame).
+- **"Reached out"** = a booking, email, call or text click, a sent contact form, a callback, a chat lead, a brief, a service request or an order. Plan picks, chat opens and the contact page count as intent, not conversion.
+- **Privacy page** updated: it said "in aggregate… we do not build a profile", which stopped being true.

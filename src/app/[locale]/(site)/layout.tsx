@@ -7,6 +7,7 @@ import { FloatingBook, MobileContactBar } from '@/components/contact/PersistentC
 import { RevealMount } from '@/components/motion/RevealMount';
 import { ChatAssistant } from '@/components/chat/ChatAssistant';
 import { getChatCatalog } from '@/lib/chat/knowledge';
+import { SiteTracking } from '@/components/layout/SiteTracking';
 
 export default async function SiteLayout({
   children,
@@ -21,6 +22,7 @@ export default async function SiteLayout({
 
   return (
     <>
+      <SiteTracking />
       <RevealMount />
       <Nav site={site} />
       <main id="main">{children}</main>

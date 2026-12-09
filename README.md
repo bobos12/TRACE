@@ -48,6 +48,9 @@ metadata and structured data live in `src/lib/site.ts` — not in the environmen
 | `RESEND_API_KEY`, `LEADS_TO_EMAIL` | Emailing contact-form leads, and every form sent from the Ellison & Reyes demo (`/api/demo-lead`) | `LEADS_FROM_EMAIL` must be a verified sender. |
 | `TRACKING_WEBHOOK_URL`, `TRACKING_WEBHOOK_SECRET` | Forwarding every prospect step on `/demo` and in the demos to the campaign tool | See `docs/tracking-events.md`. Campaign links: `https://trace-studio.tech/demo?rid={{recipient_id}}`. |
 | `STRIPE_WEBHOOK_SECRET`, `STRIPE_SECRET_KEY`, `SUBSCRIPTION_WEBHOOK_URL`, `SUBSCRIPTION_WEBHOOK_SECRET` | Sending every subscription, payment and one-time purchase from Stripe to the CRM (Opportunities → Website subscriptions) | See `docs/subscriptions-webhook.md` for the Stripe endpoint and key setup. `node scripts/backfill-subscriptions.mjs` sends existing subscribers once; `node scripts/check-subscriptions.mjs` tests both against mocks. |
+| `DATABASE_URL` | Storing every visit and event for the private dashboard at `/admin` | Set by Vercel → Storage → Neon. Tables create themselves. Without it the tracker still runs and the campaign webhook still gets events; nothing is stored. |
+| `ADMIN_PASSWORD` | Opening `/admin` | Server-only. Without it the dashboard stays locked. Changing it signs everyone out. |
+| `NEXT_PUBLIC_CLARITY_ID` | Microsoft Clarity recordings and heatmaps | Optional. The project id from clarity.microsoft.com. |
 | `GEMINI_API_KEY` | The website assistant (chat in the corner) | Server-only — never `NEXT_PUBLIC_`. Needs a **paid** Gemini tier in production; the free tier allows ~20 requests a day. |
 | `GEMINI_MODEL` | Optional model override | Leave empty. Defaults to `gemini-3.5-flash`; a busy, rate-limited or slow model (no answer in 7s) falls back to the Lite models. Don't set `gemini-3.8-flash` — it took ~45s to answer in testing. |
 
@@ -262,6 +265,8 @@ Vercel its script is a guaranteed 404, so it is skipped. Every contact click
 reports through one `track()` function in `src/lib/contact.ts` (channels:
 `booking`, `email`, `whatsapp`, `phone`, `form`); swapping to Plausible means
 changing that function only.
+
+**Visitor analytics:** every page loads `public/demos/_shared/trace-track.js`, which sends pages, scrolls, sections, clicks (with positions), forms, speed and errors to `/api/demo-events`. That route stores them in Neon and forwards them to the campaign webhook. The dashboard is at **`/admin`**: overview, pages, click maps and scroll, sources, audience, conversions, every visit with its full timeline, and speed and errors. Opening it once in a browser stops that browser from being counted. Events are documented in `docs/tracking-events.md`.
 
 After the first deploy, check:
 

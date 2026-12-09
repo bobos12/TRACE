@@ -78,11 +78,17 @@ export function ContactForm({
   useEffect(() => {
     if (state.status === 'success') {
       track('form_submit', { result: 'success' });
+      // Ties this lead to everything they did on the site (/admin → Visitors).
+      (window as Window & { traceTrack?: { identify?: (who: object) => void } }).traceTrack?.identify?.({
+        name: draft.name,
+        email: draft.email,
+        phone: draft.phone,
+      });
       formRef.current?.reset();
     } else if (state.status === 'error') {
       track('form_submit', { result: 'failure' });
     }
-  }, [state.status]);
+  }, [state.status]); // eslint-disable-line react-hooks/exhaustive-deps -- once per outcome, with the draft as it was
 
   /**
    * Everything typed so far, folded into a prefilled email.

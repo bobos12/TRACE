@@ -1,11 +1,13 @@
 import { z } from 'zod';
 import { rateLimit } from '@/lib/leads';
+import { storeBatch } from '@/lib/analytics/ingest';
 
 /**
- * Every step a prospect takes on the demo video page and in the demos —
- * video plays and progress, pages, clicks, form steps, submissions — arrives
- * here in small batches from /demos/_shared/trace-track.js and is forwarded,
- * with location and device added, to the campaign tool's webhook:
+ * Every step a visitor takes on the site and in the demos — pages, scrolls,
+ * sections, clicks, video, form steps, submissions — arrives here in small
+ * batches from /demos/_shared/trace-track.js. Each batch is stored in Neon for
+ * the private dashboard (/admin, DATABASE_URL) and forwarded, with location and
+ * device added, to the campaign tool's webhook:
  *
  *   TRACKING_WEBHOOK_URL     where to POST each batch (the CRM's ingest endpoint)
  *   TRACKING_WEBHOOK_SECRET  sent as `Authorization: Bearer …`
@@ -31,6 +33,9 @@ const batchSchema = z.object({
       utm: z.record(z.string().max(40), z.string().max(200)).optional(),
       screen: z.string().max(20).optional(),
       lang: z.string().max(20).optional(),
+      viewport: z.string().max(20).optional(),
+      tz: z.string().max(40).optional(),
+      returning: z.boolean().optional(),
     })
     .optional(),
   identity: z
@@ -96,12 +101,19 @@ export async function POST(request: Request) {
     events: parsed.data.events,
   };
 
+  const [stored, forwarded] = await Promise.allSettled([storeBatch(payload, host.replace(/^www\./, '').split(':')[0]!), forward(payload)]);
+  if (stored.status === 'rejected') console.error('[demo-events] store failed', stored.reason);
+  const ok = forwarded.status === 'fulfilled' && forwarded.value;
+  return Response.json({ ok: true, forwarded: ok }, { status: ok ? 200 : 202 });
+}
+
+async function forward(payload: { visitor: { rid: string | null; vid: string }; events: { type: string }[] }): Promise<boolean> {
   const url = process.env.TRACKING_WEBHOOK_URL;
   if (!url) {
     if (process.env.NODE_ENV !== 'production') {
       console.log('[demo-events]', payload.visitor.rid ?? payload.visitor.vid, payload.events.map((e) => e.type).join(', '));
     }
-    return Response.json({ ok: true, forwarded: false }, { status: 202 });
+    return false;
   }
 
   try {
@@ -115,9 +127,9 @@ export async function POST(request: Request) {
       signal: AbortSignal.timeout(5000),
     });
     if (!res.ok) throw new Error(`webhook ${res.status}`);
-    return Response.json({ ok: true, forwarded: true });
+    return true;
   } catch (error) {
     console.error('[demo-events] forward failed', error);
-    return Response.json({ ok: true, forwarded: false }, { status: 202 });
+    return false;
   }
 }
