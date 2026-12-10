@@ -35,6 +35,8 @@ const nextConfig: NextConfig = {
       { source: '/demos/ellison-reyes', destination: '/demos/ellison-reyes/index.html' },
       { source: '/demos/ellison-reyes/:page([a-z-]+)', destination: '/demos/ellison-reyes/index.html' },
       { source: '/demos/ironwood-bail-bonds', destination: '/demos/ironwood-bail-bonds/index.html' },
+      // ABB Bonding proposal: one static page.
+      { source: '/demos/abb-bonding-plan', destination: '/demos/abb-bonding-plan/index.html' },
       // TRACE Bail CRM demo: one static page, hash-routed inside (#/bonds/IB-26-1135).
       { source: '/demos/trace-bail', destination: '/demos/trace-bail/index.html' },
       // Concept demos: hash-routed inside, clean paths outside (public/demos/_shared/trace-demo.js).

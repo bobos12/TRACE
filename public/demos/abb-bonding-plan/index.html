@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ABB Bonding · Your plan, by TRACE Studio</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="What ABB Bonding needs to be the first call in East Tennessee, and the package that does it. Prepared by TRACE Studio.">
+<link rel="icon" href="/demos/abb-bonding/img/badge-sm.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Manrope:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:dark;
+  --onyx:#0b0a08;--coal:#14120e;--coal2:#1c1913;--line:#2e291f;
+  --gold:#c9a44c;--gold-hi:#f2db92;--gold-lo:#8b6a25;
+  --ivory:#f6f0e3;--paper:#fbf8f1;--ink:#17140e;--muted:#a69d8a;--muted-d:#5d5547;
+  --red:#d23b2c;--ok:#4f9d6a;--okl:#8fd3a5;
+  --metal:linear-gradient(100deg,#8b6a25 0%,#e9cd7d 28%,#fff1c2 44%,#c9a44c 62%,#8b6a25 100%);
+  --serif:"DM Serif Display",Georgia,serif;--cond:Oswald,"Arial Narrow",Impact,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;--sans:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px;-webkit-text-size-adjust:100%}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--onyx);color:var(--ivory);font:16px/1.6 var(--sans);overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.05;text-wrap:balance;margin:0}
+p{margin:0 0 1em}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(5vw,18px)}
+.gold{background:var(--metal);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mono{font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.muted{color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;border:1px solid transparent;font:700 16px/1 var(--sans);text-decoration:none;cursor:pointer;transition:transform .15s,background-position .4s,border-color .2s;white-space:nowrap}
+.btn:active{transform:translateY(1px)}
+.btn-gold{background:var(--metal);background-size:200% 100%;color:#1a1408;box-shadow:0 10px 30px -10px rgba(201,164,76,.7)}
+.btn-gold:hover{background-position:100% 0}
+.btn-ghost{border-color:rgba(242,219,146,.45);color:var(--ivory);background:rgba(11,10,8,.35)}
+.btn-ghost:hover{border-color:var(--gold-hi)}
+.btn svg{width:18px;height:18px;flex:none}
+:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px;border-radius:6px}
+.dot{display:inline-block;flex:none;width:8px;height:8px;border-radius:50%;background:var(--ok);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(79,157,106,.7)}70%{box-shadow:0 0 0 10px rgba(79,157,106,0)}100%{box-shadow:0 0 0 0 rgba(79,157,106,0)}}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:50;background:rgba(8,7,5,.88);backdrop-filter:blur(14px);border-bottom:1px solid rgba(201,164,76,.16)}
+.top .wrap{display:flex;align-items:center;gap:14px;min-height:66px}
+.top .brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.top .brand img{width:40px;height:40px}
+.top .brand b{font:700 17px/1 var(--cond);letter-spacing:.06em;text-transform:uppercase;display:block}
+.top .brand small{display:block;font:500 10px/1.5 var(--mono);color:var(--muted);letter-spacing:.12em;text-transform:uppercase}
+.top .sp{flex:1}
+.top .btn{min-height:44px;padding:0 18px;font-size:14px}
+.steps{display:flex;gap:4px}
+.steps a{display:flex;align-items:center;gap:7px;padding:7px 11px;border-radius:999px;font:700 13px var(--sans);text-decoration:none;color:#cfc7b4;white-space:nowrap}
+.steps a i{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1px solid var(--line);font:700 11px var(--mono);font-style:normal}
+.steps a.done i{background:var(--ok);border-color:var(--ok);color:#fff}
+.steps a:hover{color:var(--gold-hi)}
+@media(max-width:1100px){.steps{display:none}}
+@media(max-width:560px){.top .brand small{display:none}.top .bk span{display:none}.top .bk{width:44px;padding:0}}
+
+/* hero */
+.hero{position:relative;overflow:hidden;isolation:isolate;padding:clamp(48px,8vw,104px) 0 clamp(40px,6vw,80px)}
+.hero .bg{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:60% 50%;opacity:.38}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(11,10,8,.96) 0%,rgba(11,10,8,.82) 45%,rgba(11,10,8,.5) 100%),linear-gradient(0deg,var(--onyx) 0%,transparent 40%)}
+.hero .grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(28px,5vw,64px);align-items:center}
+.hero .for{display:inline-flex;align-items:center;gap:10px;font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gold-hi);border:1px solid rgba(201,164,76,.35);border-radius:999px;padding:7px 14px;margin-bottom:24px}
+.hero h1{font-family:var(--cond);font-weight:700;text-transform:uppercase;font-size:clamp(42px,7vw,96px);line-height:.92;letter-spacing:-.005em;margin-bottom:22px}
+.hero h1 em{display:block;font-family:var(--serif);font-weight:400;text-transform:none;font-style:italic;font-size:.82em;line-height:1.02}
+.hero .lead{font-size:clamp(17px,1.6vw,19px);color:#ddd5c3;max-width:56ch;margin-bottom:28px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+/* readiness meter */
+.meter{background:rgba(20,18,14,.85);border:1px solid rgba(201,164,76,.3);border-radius:24px;padding:26px;text-align:center;box-shadow:0 30px 80px -30px rgba(0,0,0,.9)}
+.ring{position:relative;width:min(100%,210px);aspect-ratio:1;margin:0 auto 14px}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:10}
+.ring .bgc{stroke:#2a251c}
+.ring .fg{stroke:url(#gg);stroke-linecap:round;transition:stroke-dashoffset .8s cubic-bezier(.2,.8,.2,1)}
+.ring .val{position:absolute;inset:0;display:grid;place-content:center}
+.ring .val b{font:700 58px/1 var(--cond)}
+.ring .val small{font:500 11px var(--mono);letter-spacing:.12em;color:var(--muted);text-transform:uppercase;margin-top:6px}
+.meter h3{font-size:22px;margin-bottom:6px}
+.meter p{font-size:14px;color:var(--muted);margin:0 0 16px}
+.meter .all{width:100%;min-height:46px;font-size:14px}
+@media(max-width:860px){.hero .grid{grid-template-columns:minmax(0,1fr)}.meter{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;text-align:left;align-items:center;padding:18px}.ring{width:110px;margin:0}.ring .val b{font-size:34px}.ring .val small{font-size:9px}.meter .all{grid-column:1/-1}}
+
+/* strengths */
+.strengths{border-block:1px solid var(--line);background:#0e0d0a}
+.strengths .wrap{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.strengths div{padding:22px 18px;border-right:1px solid var(--line)}
+.strengths div:last-child{border-right:0}
+.strengths b{display:block;font:700 30px/1 var(--cond);color:var(--gold-hi);margin-bottom:6px}
+.strengths span{font-size:13px;color:#bdb4a1;line-height:1.4;display:block}
+@media(max-width:860px){.strengths .wrap{grid-template-columns:repeat(2,minmax(0,1fr));padding:0}.strengths div{border-bottom:1px solid var(--line)}.strengths div:nth-child(2n){border-right:0}.strengths div:last-child{grid-column:1/-1}}
+.found{padding:clamp(48px,7vw,88px) 0 10px}
+.found .sec-h{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 60px;align-items:end}
+.found h2{font-size:clamp(34px,4.6vw,58px)}
+.found p{color:#c9c0ad;font-size:17px;margin:0}
+@media(max-width:860px){.found .sec-h{grid-template-columns:minmax(0,1fr)}}
+
+/* the five needs */
+.need{padding:clamp(56px,8vw,104px) 0;border-bottom:1px solid #1c1913}
+.need:nth-of-type(even){background:#0e0d0a}
+.need .grid{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(28px,5vw,72px);align-items:center}
+.need.flip .copy{order:2}
+.num{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.num b{font:700 64px/.8 var(--cond);color:transparent;-webkit-text-stroke:1.2px var(--gold)}
+.num span{font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.need h2{font-size:clamp(32px,4vw,50px);margin-bottom:16px}
+.need .why{font-size:17px;color:#d6cebd;margin-bottom:22px;max-width:52ch}
+.does{list-style:none;padding:0;margin:0 0 24px;display:grid;gap:10px}
+.does li{display:flex;gap:12px;align-items:flex-start;font-size:15.5px;color:#e3dccb}
+.does li svg{flex:none;width:20px;height:20px;margin-top:2px;color:var(--gold-hi)}
+.incl{display:inline-flex;align-items:center;gap:8px;font:600 12px var(--mono);letter-spacing:.06em;color:var(--okl);background:rgba(79,157,106,.12);border:1px solid rgba(79,157,106,.35);padding:7px 12px;border-radius:999px}
+@media(max-width:860px){.need .grid{grid-template-columns:minmax(0,1fr)}.need.flip .copy{order:0}}
+
+/* before / after switch */
+.stage{position:relative}
+.toggle{display:flex;background:#16140f;border:1px solid var(--line);border-radius:999px;padding:4px;width:max-content;max-width:100%;margin:0 auto 18px;position:relative}
+.toggle button{position:relative;z-index:1;border:0;background:none;color:var(--muted);font:700 14px var(--sans);padding:10px 20px;border-radius:999px;cursor:pointer;min-height:42px;transition:color .25s}
+.toggle button[aria-pressed="true"]{color:#1a1408}
+.toggle .pill{position:absolute;top:4px;bottom:4px;left:4px;border-radius:999px;background:var(--metal);transition:transform .35s cubic-bezier(.2,.8,.2,1),width .35s}
+.view{display:none}
+.view.on{display:block;animation:pop .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}
+.hint{text-align:center;font:500 12px var(--mono);color:var(--muted);margin-top:14px;letter-spacing:.06em}
+.sample{font:500 11px var(--mono);color:var(--muted);letter-spacing:.04em}
+
+/* phone frame */
+.phone{position:relative;width:min(100%,340px);margin:0 auto;border-radius:44px;padding:12px;background:linear-gradient(145deg,#3a342a,#0d0c09 40%,#2a251c);box-shadow:0 40px 90px -30px rgba(0,0,0,.95),inset 0 0 0 1px rgba(255,255,255,.06)}
+.phone .scr{position:relative;border-radius:34px;overflow:hidden;background:#fff;aspect-ratio:9/18.5;color:#202124}
+.phone .scr.dark{background:#0b0a08;color:var(--ivory)}
+.phone .notch{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:96px;height:24px;border-radius:999px;background:#000;z-index:3}
+
+/* 1 · google */
+.g{font-family:Arial,Helvetica,sans-serif;padding:44px 14px 14px;font-size:13px;height:100%;overflow:hidden}
+.g .sb{display:flex;align-items:center;gap:8px;border-radius:999px;box-shadow:0 1px 6px rgba(32,33,36,.28);padding:10px 14px;margin-bottom:12px;font-size:14px;color:#202124}
+.g .sb svg{width:16px;height:16px;color:#5f6368}
+.g .map{height:104px;border-radius:12px;background:linear-gradient(135deg,#e8f0e3,#dfe7ef);position:relative;overflow:hidden;margin-bottom:10px}
+.g .map::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(35deg,transparent 0 22px,rgba(255,255,255,.8) 22px 25px),repeating-linear-gradient(-55deg,transparent 0 30px,rgba(255,255,255,.6) 30px 32px)}
+.g .map i{position:absolute;width:14px;height:14px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#ea4335;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.g .map i.abb{background:#c9a44c;width:20px;height:20px}
+.g .res{border-bottom:1px solid #ececec;padding:10px 2px}
+.g .res b{display:block;font-size:15px;color:#1a0dab;font-weight:400}
+.g .res span{display:block;color:#70757a;font-size:12.5px}
+.g .res .op{color:#188038}
+.g .res.grey b{color:#3c4043}
+.g .card{border:1px solid #dadce0;border-radius:14px;padding:12px;margin-bottom:10px;background:#fff}
+.g .card .t{display:flex;gap:10px;align-items:center}
+.g .card .t img{width:44px;height:44px;border-radius:50%;background:#000}
+.g .card h4{margin:0;font:400 17px Arial,sans-serif;color:#202124}
+.g .card .op{color:#188038;font-size:12.5px}
+.g .acts{display:flex;gap:6px;margin-top:10px}
+.g .acts span{flex:1;text-align:center;border:1px solid #dadce0;border-radius:999px;padding:7px 0;font-size:12px;color:#1a73e8;font-weight:700}
+.g .acts span:first-child{background:#1a73e8;color:#fff;border-color:#1a73e8}
+.g .none{margin-top:18px;text-align:center;color:#5f6368;font-size:12.5px;background:#f8f9fa;border-radius:12px;padding:14px;border:1px dashed #dadce0}
+.g .none b{display:block;color:#d93025;font-size:14px;margin-bottom:4px}
+
+/* 2 · social profile */
+.prof{background:#fff;color:#1c1e21;border-radius:20px;overflow:hidden;max-width:440px;margin:0 auto;box-shadow:0 30px 70px -30px rgba(0,0,0,.9);font-family:Arial,Helvetica,sans-serif}
+.prof .cover{height:96px;background:url(/demos/abb-bonding/img/hero.webp) center/cover}
+.prof .hd{display:flex;gap:12px;align-items:flex-end;padding:0 16px;margin-top:-34px}
+.prof .hd img{width:76px;height:76px;border-radius:50%;border:4px solid #fff;background:#000}
+.prof .hd b{font-size:19px;display:block}
+.prof .hd small{color:#65676b;font-size:12.5px}
+.prof ul{list-style:none;margin:14px 0 0;padding:6px 16px 14px;border-top:1px solid #e4e6eb}
+.prof li{display:flex;align-items:center;gap:10px;padding:9px 0;font-size:14px;border-bottom:1px solid #f0f2f5}
+.prof li:last-child{border-bottom:0}
+.prof li .ic{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700}
+.prof li .k{color:#65676b;width:78px;flex:none;font-size:12.5px}
+.prof li .v{flex:1}
+.prof .miss .ic{background:#fdecea;color:#d93025}
+.prof .miss .v{color:#b3261e;font-style:italic}
+.prof .ok .ic{background:#e6f4ea;color:#188038}
+.prof .bar{display:flex;gap:8px;padding:0 16px 16px}
+.prof .bar span{flex:1;text-align:center;border-radius:8px;padding:9px 0;font-size:13px;font-weight:700;background:#e4e6eb}
+.prof .bar span.p{background:#c9a44c;color:#1a1408}
+
+/* 3 · website */
+.dm{padding:46px 14px 14px;height:100%;display:flex;flex-direction:column;gap:10px;background:#0b0a08;font-size:13.5px}
+.dm .who{display:flex;align-items:center;gap:10px;padding-bottom:10px;border-bottom:1px solid #2e291f}
+.dm .who img{width:34px;height:34px;border-radius:50%}
+.dm .b{max-width:82%;padding:9px 12px;border-radius:16px;line-height:1.4}
+.dm .in{background:#1c1913;align-self:flex-start;border-bottom-left-radius:4px}
+.dm .t{font:500 10.5px var(--mono);color:var(--muted);align-self:center}
+.dm .wait{margin-top:auto;text-align:center;color:#f0a597;font-size:12.5px;background:rgba(210,59,44,.12);border:1px solid rgba(210,59,44,.35);border-radius:12px;padding:10px}
+.phone iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#0b0a08}
+.under{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:16px}
+.under .btn{min-height:44px;font-size:14px;padding:0 18px}
+
+/* 4 · CRM */
+.desk{background:#efe6d2;border-radius:20px;min-height:380px;position:relative;overflow:hidden;box-shadow:0 30px 70px -30px rgba(0,0,0,.9)}
+.desk .paper{position:absolute;background:#fffdf6;color:#3a352b;border-radius:4px;box-shadow:0 8px 20px -8px rgba(0,0,0,.35);padding:14px;font:13px/1.5 "Courier New",monospace}
+.desk .p1{left:8%;top:10%;width:52%;transform:rotate(-4deg)}
+.desk .p2{left:34%;top:30%;width:52%;transform:rotate(3deg)}
+.desk .p3{left:12%;top:56%;width:46%;transform:rotate(-1deg)}
+.desk .note{position:absolute;right:8%;top:8%;width:120px;background:#ffe680;color:#4a3d00;padding:10px;font:600 13px/1.35 "Comic Sans MS","Segoe Print",cursive;transform:rotate(5deg);box-shadow:0 6px 14px -6px rgba(0,0,0,.4)}
+.desk .note.n2{top:auto;bottom:10%;right:12%;transform:rotate(-6deg);background:#ffc8d2;color:#5a1020}
+.desk .lost{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);background:#17140e;color:#f6f0e3;font:600 12.5px var(--sans);border-radius:999px;padding:8px 14px;white-space:nowrap}
+.crm{background:#fff;color:#17140e;border-radius:20px;overflow:hidden;box-shadow:0 30px 70px -30px rgba(0,0,0,.9)}
+.crm .bar{display:flex;align-items:center;gap:10px;background:#17140e;color:#f6f0e3;padding:12px 16px;font:700 14px var(--sans)}
+.crm .bar i{width:10px;height:10px;border-radius:3px;background:var(--metal);transform:rotate(45deg)}
+.crm .bar small{margin-left:auto;font:500 11px var(--mono);color:#a69d8a}
+.crm .rec{padding:16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;border-bottom:1px solid #eee6d6}
+.crm .rec b{font-size:17px}
+.crm .rec span{font-size:13px;color:#5d5547}
+.crm .stat{align-self:start;font:700 11px var(--mono);letter-spacing:.06em;color:#188038;background:#e6f4ea;border-radius:999px;padding:5px 10px;grid-row:1/3;grid-column:2}
+.crm .tabs{display:flex;gap:2px;padding:10px 12px 0;border-bottom:1px solid #eee6d6;overflow-x:auto}
+.crm .tabs button{border:0;background:none;font:700 13px var(--sans);padding:10px 12px;color:#7a7160;border-bottom:2px solid transparent;cursor:pointer;white-space:nowrap}
+.crm .tabs button[aria-selected="true"]{color:#17140e;border-color:#c9a44c}
+.crm .pane{padding:14px 16px 18px;min-height:210px;display:none}
+.crm .pane.on{display:block;animation:pop .35s}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:18px minmax(0,1fr) auto;gap:10px;padding:8px 0;font-size:14px;align-items:start}
+.tl li i{width:12px;height:12px;border-radius:50%;margin-top:5px;background:#188038;box-shadow:0 0 0 3px #e6f4ea}
+.tl li.next i{background:#c9a44c;box-shadow:0 0 0 3px #f7ecd0}
+.tl li small{font:500 11.5px var(--mono);color:#7a7160;white-space:nowrap}
+.pay{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.pay div{background:#f7f2e6;border-radius:12px;padding:10px}
+.pay b{display:block;font:700 22px/1.1 var(--cond)}
+.pay span{font-size:11.5px;color:#5d5547}
+.prog{height:8px;border-radius:99px;background:#eee6d6;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--metal);transition:width 1s .2s}
+.pane.on .prog i{width:var(--w)}
+.docs div{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #f1eadc;font-size:14px}
+.docs div:last-child{border:0}
+.docs em{margin-left:auto;font:normal 700 11px var(--mono);color:#188038}
+
+/* 5 · assistant */
+.miss{background:#0e0d0a;border:1px solid var(--line);border-radius:24px;padding:26px;max-width:440px;margin:0 auto;text-align:center}
+.miss .clock{font:700 56px/1 var(--cond);margin-bottom:8px}
+.miss .calls{display:grid;gap:8px;margin:18px 0 6px;text-align:left}
+.miss .calls div{display:flex;align-items:center;gap:12px;background:#16140f;border-radius:12px;padding:11px 14px;font-size:14px}
+.miss .calls svg{width:18px;height:18px;color:#f0a597;flex:none}
+.miss .calls small{margin-left:auto;font:500 11px var(--mono);color:var(--muted)}
+.bot{background:#12100c;border:1px solid rgba(201,164,76,.35);border-radius:22px;overflow:hidden;max-width:460px;margin:0 auto;display:flex;flex-direction:column;height:470px;box-shadow:0 30px 80px -30px rgba(0,0,0,.9)}
+.bot .hd{display:flex;align-items:center;gap:12px;padding:13px 16px;background:linear-gradient(#1d1912,#12100c);border-bottom:1px solid var(--line)}
+.bot .hd img{width:36px;height:36px}
+.bot .hd b{display:block;font:400 17px var(--serif)}
+.bot .hd small{color:var(--okl);font-size:12px;font-weight:700}
+.bot .lg{margin-left:auto;display:flex;border:1px solid var(--line);border-radius:999px;padding:3px}
+.bot .lg button{border:0;background:none;color:var(--muted);font:700 12px var(--sans);padding:6px 10px;border-radius:999px;cursor:pointer;min-height:32px}
+.bot .lg button[aria-pressed="true"]{background:var(--ivory);color:#111}
+.msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:9px;scroll-behavior:smooth}
+.m{max-width:86%;padding:10px 13px;border-radius:15px;font-size:14.5px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.m.b{background:#1c1913;border:1px solid var(--line);border-bottom-left-radius:4px;align-self:flex-start}
+.m.u{background:var(--gold);color:#1a1408;border-bottom-right-radius:4px;align-self:flex-end;font-weight:600}
+.typing{display:inline-flex;gap:4px}.typing i{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:bl 1s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes bl{50%{opacity:.25}}
+.acts{display:flex;flex-wrap:wrap;gap:6px;align-self:flex-start}
+.acts span{border:1px solid rgba(201,164,76,.45);color:var(--gold-hi);border-radius:10px;padding:6px 10px;font:700 12.5px var(--sans)}
+.acts span.main{background:var(--gold);color:#1a1408;border-color:var(--gold)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;padding:0 14px 10px}
+.chips button{background:none;border:1px solid var(--line);color:var(--gold-hi);border-radius:999px;padding:7px 12px;font:700 12.5px var(--sans);cursor:pointer;min-height:36px}
+.bot form{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--line)}
+.bot input{flex:1;background:#1c1913;color:var(--ivory);border:1px solid var(--line);border-radius:12px;font:16px var(--sans);padding:11px 13px;min-height:46px}
+.bot form button{flex:none;width:48px;border:0;border-radius:12px;background:var(--gold);color:#1a1408;cursor:pointer}
+
+/* package */
+.pkg{padding:clamp(64px,9vw,120px) 0;background:var(--paper);color:var(--ink)}
+.pkg .head{text-align:center;max-width:760px;margin:0 auto 40px}
+.pkg .head .mono{color:var(--gold-lo)}
+.pkg h2{font-size:clamp(36px,5vw,64px);margin:12px 0 14px}
+.pkg .head p{color:#5d5547;font-size:17px;margin:0}
+.offer{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);border-radius:28px;overflow:hidden;box-shadow:0 40px 90px -40px rgba(23,20,14,.6);background:#fff;border:1px solid #e6dcc7}
+.offer .l{padding:clamp(26px,4vw,44px)}
+.offer .r{background:#17140e;color:var(--ivory);padding:clamp(26px,4vw,44px);display:flex;flex-direction:column}
+.plan-badge{display:inline-flex;align-items:center;gap:8px;font:700 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;background:#17140e;color:var(--gold-hi);border-radius:999px;padding:7px 12px;margin-bottom:14px}
+.offer h3{font:700 40px/1 var(--cond);text-transform:uppercase;margin-bottom:6px}
+.offer .tag{color:#5d5547;margin-bottom:22px}
+.map5{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.map5 li{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:12px;align-items:center;padding:13px 0;border-bottom:1px solid #efe7d6}
+.map5 li .n{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#f4ecd8;font:700 13px var(--mono);color:#8b6a25}
+.map5 li b{display:block;font-size:15.5px}
+.map5 li span{font-size:13px;color:#6c6455}
+.map5 li svg{width:22px;height:22px;color:#188038}
+.also{margin-top:18px;font-size:14px;color:#5d5547}
+.also b{color:#17140e}
+.bill{display:flex;background:#24201a;border-radius:999px;padding:4px;margin-bottom:22px;position:relative;width:max-content}
+.bill button{position:relative;z-index:1;border:0;background:none;color:#a69d8a;font:700 13.5px var(--sans);padding:9px 16px;border-radius:999px;cursor:pointer;min-height:40px}
+.bill button[aria-pressed="true"]{color:#1a1408}
+.bill button em{font-style:normal;font-size:11px;margin-left:6px;color:var(--okl)}
+.bill button[aria-pressed="true"] em{color:#1f5a33}
+.bill .pill{position:absolute;top:4px;bottom:4px;left:4px;border-radius:999px;background:var(--metal);transition:transform .35s,width .35s}
+.price{display:flex;align-items:flex-end;gap:8px;margin-bottom:14px}
+.price b{font:700 clamp(64px,8vw,92px)/.85 var(--cond)}
+.price span{font-size:16px;color:#a69d8a;padding-bottom:8px}
+.price-note{font-size:14px;color:#cfc7b4;min-height:22px;margin-bottom:20px}
+.zero{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:22px}
+.zero div{border:1px solid #2e291f;border-radius:14px;padding:12px 8px;text-align:center}
+.zero b{display:block;font:700 26px/1 var(--cond);color:var(--gold-hi)}
+.zero span{font-size:12px;color:#a69d8a}
+.offer .r .btn{width:100%;margin-bottom:10px}
+.terms{font-size:12.5px;color:#a69d8a;margin-top:auto;padding-top:10px;line-height:1.55}
+.vs{margin-top:28px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.vs div{background:#fff;border:1px solid #e6dcc7;border-radius:18px;padding:18px}
+.vs b{display:block;font:700 28px/1.05 var(--cond);margin-bottom:4px}
+.vs span{font-size:13.5px;color:#5d5547}
+.vs .us{background:#17140e;color:var(--ivory);border-color:#17140e}
+.vs .us b{color:var(--gold-hi)}
+.vs .us span{color:#cfc7b4}
+.src{font-size:12px;color:#8a8170;margin-top:12px;text-align:center}
+@media(max-width:900px){.offer{grid-template-columns:minmax(0,1fr)}.vs{grid-template-columns:minmax(0,1fr)}}
+
+/* how we start */
+.start{padding:clamp(56px,8vw,104px) 0}
+.start h2{font-size:clamp(32px,4.4vw,52px);margin-bottom:34px}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;counter-reset:s}
+.flow div{position:relative;border:1px solid var(--line);border-radius:20px;padding:22px;background:#100f0c}
+.flow div::before{counter-increment:s;content:"0" counter(s);display:block;font:700 34px/1 var(--cond);color:var(--gold);margin-bottom:14px}
+.flow b{display:block;font-size:17px;margin-bottom:6px}
+.flow span{font-size:14.5px;color:#bdb4a1}
+@media(max-width:900px){.flow{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:520px){.flow{grid-template-columns:minmax(0,1fr)}}
+
+/* closing */
+.close{position:relative;overflow:hidden;isolation:isolate;padding:clamp(64px,9vw,120px) 0;text-align:center}
+.close img.duo{width:min(420px,80%);margin:0 auto -6px;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+.close h2{font-family:var(--cond);font-weight:700;text-transform:uppercase;font-size:clamp(38px,6vw,78px);line-height:.95;margin-bottom:16px}
+.close p{color:#cfc7b4;font-size:17px;max-width:52ch;margin:0 auto 26px}
+.close .cta{justify-content:center}
+.close .contact{margin-top:22px;font:500 13px var(--mono);color:var(--muted);display:flex;gap:18px;justify-content:center;flex-wrap:wrap}
+.close .contact a{text-decoration:none;color:#e3dccb}
+footer{border-top:1px solid var(--line);padding:22px 0 calc(22px + env(safe-area-inset-bottom));font-size:12.5px;color:var(--muted)}
+footer .wrap{display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap}
+
+/* phone: sticky actions */
+.mbar{display:none}
+@media(max-width:700px){
+  body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+  .mbar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 10px calc(10px + env(safe-area-inset-bottom));background:rgba(8,7,5,.94);backdrop-filter:blur(14px);border-top:1px solid rgba(201,164,76,.22)}
+  .mbar a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:14px;font:800 15px var(--sans);text-decoration:none}
+  .mbar .a1{background:var(--metal);color:#1a1408}
+  .mbar .a2{border:1px solid rgba(201,164,76,.5);color:var(--gold-hi)}
+  .hero .cta .btn{flex:1 1 100%}
+  .bot{height:440px}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs><linearGradient id="gg" x1="0" x2="1"><stop offset="0" stop-color="#8b6a25"/><stop offset=".45" stop-color="#fff1c2"/><stop offset="1" stop-color="#c9a44c"/></linearGradient></defs>
+  <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></symbol>
+  <symbol id="i-missed" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M3 8l6 6 4-4 8 8M15 18h6v-6"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" d="m20 20-4-4"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path fill="currentColor" d="M3 20.5 21 12 3 3.5v6.6l12 1.9-12 1.9z"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="/demos/abb-bonding/img/badge-sm.png" alt=""><span><b>ABB Bonding</b><small>Your plan · by TRACE Studio</small></span></a>
+    <span class="sp"></span>
+    <nav class="steps" aria-label="The five steps">
+      <a href="#n1"><i>1</i>Google</a><a href="#n2"><i>2</i>Social</a><a href="#n3"><i>3</i>Website</a><a href="#n4"><i>4</i>CRM</a><a href="#n5"><i>5</i>AI 24/7</a>
+    </nav>
+    <a class="btn btn-gold bk" data-cta="book" href="https://calendly.com/trace-studio-info/30min" target="_blank" rel="noopener"><svg><use href="#i-cal"/></svg><span>Book a call</span></a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <img class="bg" src="/demos/abb-bonding/img/hero.webp" alt="" aria-hidden="true">
+  <div class="wrap grid">
+    <div>
+      <div class="for"><span class="dot"></span>Prepared for Lizbeth &amp; Cheryl · December 2026</div>
+      <h1>Be the first call<em class="gold">in East Tennessee,</em>day or night.</h1>
+      <p class="lead">Families already love ABB Bonding. The trouble is finding you at 2 a.m. We studied your pages and found five things standing between a scared family and your phone. Here they are, and the one package that fixes all five.</p>
+      <div class="cta">
+        <a class="btn btn-gold" href="#n1">See the 5 steps<svg><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-ghost" data-cta="book" href="https://calendly.com/trace-studio-info/30min" target="_blank" rel="noopener"><svg><use href="#i-cal"/></svg>Book a 30-min call</a>
+      </div>
+    </div>
+    <aside class="meter" aria-live="polite">
+      <div class="ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="bgc" cx="60" cy="60" r="52"/><circle class="fg" id="ringFg" cx="60" cy="60" r="52" stroke-dasharray="326.7" stroke-dashoffset="326.7"/></svg><div class="val"><b id="score">0/5</b><small>Ready</small></div></div>
+      <div>
+        <h3 id="meterTitle">Where ABB is today</h3>
+        <p id="meterText">Flip each step from <b>Today</b> to <b>With TRACE</b> and watch this fill up.</p>
+      </div>
+      <button class="btn btn-ghost all" id="showAll" type="button">Show me all 5 fixed</button>
+    </aside>
+  </div>
+</section>
+
+<section class="strengths" aria-label="What ABB already has">
+  <div class="wrap">
+    <div><b>24/7</b><span>Open every hour, 365 days a year</span></div>
+    <div><b>8</b><span>East Tennessee counties served</span></div>
+    <div><b>3</b><span>Phone lines, call or text</span></div>
+    <div><b>100%</b><span>Recommend you on Facebook (8 reviews)</span></div>
+    <div><b>EN · ES</b><span>Woman-owned, se habla español</span></div>
+  </div>
+</section>
+
+<section class="found reveal">
+  <div class="wrap sec-h">
+    <h2>You have what families want. <span class="gold">They just can't find it.</span></h2>
+    <p>Most families never see a bondsman's Facebook. They search Google, tap the first number that's open, and stay with whoever makes it easy. These five steps make that ABB, every time.</p>
+  </div>
+</section>
+
+<!-- 1 · Google Business Profile -->
+<section class="need" id="n1" data-need="1">
+  <div class="wrap grid">
+    <div class="copy reveal">
+      <div class="num"><b>01</b><span>Get found</span></div>
+      <h2>A Google Business Profile</h2>
+      <p class="why">When someone searches "bail bonds Sevierville" at 2 a.m., Google shows a map with three companies and a Call button. Without a profile, ABB isn't one of them, however good you are.</p>
+      <ul class="does">
+        <li><svg><use href="#i-check"/></svg>We create and verify ABB's profile: Open 24 hours, bail bond service, all 8 counties as your service area</li>
+        <li><svg><use href="#i-check"/></svg>Your photos, three phone lines, website and "se habla español"</li>
+        <li><svg><use href="#i-check"/></svg>We ask your happy families for Google reviews, so the 100% you earned on Facebook shows on Google too</li>
+      </ul>
+      <span class="incl"><svg width="14" height="14"><use href="#i-check"/></svg>Included in Growth</span>
+    </div>
+    <div class="stage reveal" data-switch>
+      <div class="toggle" role="group" aria-label="Before and after"><span class="pill"></span><button type="button" aria-pressed="true" data-v="a">Today</button><button type="button" aria-pressed="false" data-v="b">With TRACE</button></div>
+      <div class="phone"><div class="scr"><span class="notch"></span>
+        <div class="view on" data-v="a"><div class="g">
+          <div class="sb"><svg><use href="#i-search"/></svg>bail bonds sevierville tn</div>
+          <div class="map"><i style="left:22%;top:30%"></i><i style="left:58%;top:52%"></i><i style="left:78%;top:24%"></i></div>
+          <div class="res grey"><b>A bail bond company</b><span>Bail bond service</span><span class="op">Open 24 hours</span></div>
+          <div class="res grey"><b>Another bail bond company</b><span>Bail bond service</span><span class="op">Open 24 hours</span></div>
+          <div class="res grey"><b>A third bail bond company</b><span>Bail bond service</span><span>Closes 10 PM</span></div>
+          <div class="none"><b>ABB Bonding isn't on the map</b>A family in a hurry calls one of these instead.</div>
+        </div></div>
+        <div class="view" data-v="b"><div class="g">
+          <div class="sb"><svg><use href="#i-search"/></svg>bail bonds sevierville tn</div>
+          <div class="map"><i style="left:22%;top:30%"></i><i class="abb" style="left:47%;top:38%"></i><i style="left:78%;top:24%"></i></div>
+          <div class="card">
+            <div class="t"><img src="/demos/abb-bonding/img/badge-sm.png" alt=""><div><h4>ABB Bonding</h4><span class="op">Open 24 hours</span> · <span style="color:#70757a">Bail bond service</span></div></div>
+            <div style="color:#70757a;font-size:12.5px;margin-top:8px">Woman-owned · Se habla español · Sevier, Jefferson, Cocke, Greene, Grainger, Hamblen, Hawkins, Hancock</div>
+            <div class="acts"><span>Call</span><span>Directions</span><span>Website</span></div>
+          </div>
+          <div class="res grey"><b>A bail bond company</b><span>Bail bond service</span><span class="op">Open 24 hours</span></div>
+          <div class="res grey"><b>Another bail bond company</b><span>Bail bond service</span><span>Closes 10 PM</span></div>
+        </div></div>
+      </div></div>
+      <p class="hint">Illustration · other companies are placeholders</p>
+    </div>
+  </div>
+</section>
+
+<!-- 2 · Social profiles -->
+<section class="need flip" id="n2" data-need="2">
+  <div class="wrap grid">
+    <div class="copy reveal">
+      <div class="num"><b>02</b><span>Look trusted</span></div>
+      <h2>Facebook and Instagram, filled in all the way</h2>
+      <p class="why">Your pages are where families check you out before they call. Right now they're missing the basics a worried family looks for: where you are, a website and a way to start the bond.</p>
+      <ul class="does">
+        <li><svg><use href="#i-check"/></svg>Physical address, service area, hours (24/7) and all three lines on both pages</li>
+        <li><svg><use href="#i-check"/></svg>Your new website and a "Start bail" button that opens the online application</li>
+        <li><svg><use href="#i-check"/></svg>The same name, photos and wording everywhere, so Google and families trust it's you</li>
+      </ul>
+      <span class="incl"><svg width="14" height="14"><use href="#i-check"/></svg>Included for ABB, done in week one</span>
+    </div>
+    <div class="stage reveal" data-switch>
+      <div class="toggle" role="group" aria-label="Before and after"><span class="pill"></span><button type="button" aria-pressed="true" data-v="a">Today</button><button type="button" aria-pressed="false" data-v="b">With TRACE</button></div>
+      <div class="view on" data-v="a"><div class="prof">
+        <div class="cover"></div>
+        <div class="hd"><img src="/demos/abb-bonding/img/badge-sm.png" alt=""><div><b>ABB Bonding</b><small>@abbbonding · Bail bond service</small></div></div>
+        <ul>
+          <li class="miss"><span class="ic">!</span><span class="k">Address</span><span class="v">Missing</span></li>
+          <li class="miss"><span class="ic">!</span><span class="k">Website</span><span class="v">None</span></li>
+          <li class="miss"><span class="ic">!</span><span class="k">Hours</span><span class="v">Not listed</span></li>
+          <li class="miss"><span class="ic">!</span><span class="k">Button</span><span class="v">No way to start online</span></li>
+          <li class="ok"><span class="ic">✓</span><span class="k">Phone</span><span class="v">(865) 985-6758</span></li>
+        </ul>
+        <div class="bar"><span>Message</span><span>Call</span></div>
+      </div></div>
+      <div class="view" data-v="b"><div class="prof">
+        <div class="cover"></div>
+        <div class="hd"><img src="/demos/abb-bonding/img/badge-sm.png" alt=""><div><b>ABB Bonding</b><small>@abbbonding · Bail bond service</small></div></div>
+        <ul>
+          <li class="ok"><span class="ic">✓</span><span class="k">Address</span><span class="v">Sevierville, TN · 8 counties</span></li>
+          <li class="ok"><span class="ic">✓</span><span class="k">Website</span><span class="v">abbbonding.com</span></li>
+          <li class="ok"><span class="ic">✓</span><span class="k">Hours</span><span class="v">Always open · 24/7</span></li>
+          <li class="ok"><span class="ic">✓</span><span class="k">Language</span><span class="v">English · Español</span></li>
+          <li class="ok"><span class="ic">✓</span><span class="k">Phones</span><span class="v">(865) 985-6758 · (423) 379-0224 · (423) 525-7470</span></li>
+        </ul>
+        <div class="bar"><span class="p">Start bail</span><span>Call</span><span>Message</span></div>
+      </div></div>
+      <p class="hint">Illustration of a page layout, not a real screenshot</p>
+    </div>
+  </div>
+</section>
+
+<!-- 3 · Website -->
+<section class="need" id="n3" data-need="3">
+  <div class="wrap grid">
+    <div class="copy reveal">
+      <div class="num"><b>03</b><span>Take bonds online</span></div>
+      <h2>A website that starts the bond for you</h2>
+      <p class="why">We already built it, and it's yours to try. A family can start the bail, e-sign, see the cost and find the right jail from their phone at 3 a.m., in English or Spanish, while your phone rings with the details.</p>
+      <ul class="does">
+        <li><svg><use href="#i-check"/></svg>Online bail application with e-signature, sent to you the second it's done</li>
+        <li><svg><use href="#i-check"/></svg>Cost calculator, all 8 jails on a map, court-date reminders, payments and weekly check-ins</li>
+        <li><svg><use href="#i-check"/></svg>Fast on any phone, English and Spanish, hosting and updates included</li>
+      </ul>
+      <span class="incl"><svg width="14" height="14"><use href="#i-check"/></svg>Included in Growth</span>
+    </div>
+    <div class="stage reveal" data-switch>
+      <div class="toggle" role="group" aria-label="Before and after"><span class="pill"></span><button type="button" aria-pressed="true" data-v="a">Today</button><button type="button" aria-pressed="false" data-v="b">With TRACE</button></div>
+      <div class="phone"><div class="scr dark"><span class="notch"></span>
+        <div class="view on" data-v="a" style="height:100%"><div class="dm">
+          <div class="who"><img src="/demos/abb-bonding/img/badge-sm.png" alt=""><div><b style="font-size:14px">ABB Bonding</b><div style="font-size:11px;color:#a69d8a">Messenger</div></div></div>
+          <span class="t">2:47 AM</span>
+          <div class="b in">hi my husband got arrested tonight in sevier county</div>
+          <div class="b in">how much is it?? can i do it online</div>
+          <div class="b in">hello?</div>
+          <div class="wait">No website, so the family waits, or searches again.</div>
+        </div></div>
+        <div class="view" data-v="b" style="height:100%"><iframe data-src="/demos/abb-bonding?__notrack" title="ABB Bonding website, live" loading="lazy"></iframe></div>
+      </div></div>
+      <div class="under"><a class="btn btn-ghost" href="/demos/abb-bonding" target="_blank" rel="noopener">Open your website full screen<svg><use href="#i-arrow"/></svg></a></div>
+      <p class="hint">The site on the right is live. Tap around.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 4 · CRM -->
+<section class="need flip" id="n4" data-need="4">
+  <div class="wrap grid">
+    <div class="copy reveal">
+      <div class="num"><b>04</b><span>Go paperless</span></div>
+      <h2>TRACE Bail: every bond in one place</h2>
+      <p class="why">Folders, sticky notes and a calendar on the wall work until a court date slips. TRACE Bail keeps every bond, cosigner, court date, payment and signature on one record, on your phone, with nothing printed.</p>
+      <ul class="does">
+        <li><svg><use href="#i-check"/></svg>Online applications land straight in the CRM, no retyping</li>
+        <li><svg><use href="#i-check"/></svg>Court-date texts go out automatically; check-ins and payment plans are tracked</li>
+        <li><svg><use href="#i-check"/></svg>TRACE Sign: unlimited e-signatures with a full audit trail, so nothing on paper</li>
+      </ul>
+      <span class="incl"><svg width="14" height="14"><use href="#i-check"/></svg>Included in Growth · we import your current bonds and train you</span>
+    </div>
+    <div class="stage reveal" data-switch>
+      <div class="toggle" role="group" aria-label="Before and after"><span class="pill"></span><button type="button" aria-pressed="true" data-v="a">Today</button><button type="button" aria-pressed="false" data-v="b">With TRACE</button></div>
+      <div class="view on" data-v="a"><div class="desk" aria-label="Paper files">
+        <div class="paper p1"><b>BOND AGREEMENT</b><br>Defendant: ____________<br>Cosigner: _____________<br>Amount: $_____ Premium: ___</div>
+        <div class="paper p2"><b>PAYMENT LOG</b><br>11/02 — $200 cash<br>11/16 — ?<br>11/30 — called, no answer</div>
+        <div class="paper p3"><b>COURT DATES</b><br>Dec ?? — Sevier Gen. Sessions<br>(check w/ clerk)</div>
+        <div class="note">Court date moved?? call cosigner back</div>
+        <div class="note n2">Cosigner ID copy — where??</div>
+        <div class="lost">One missed court date can cost the full bond</div>
+      </div></div>
+      <div class="view" data-v="b"><div class="crm">
+        <div class="bar"><i></i>TRACE Bail<small>SAMPLE RECORD</small></div>
+        <div class="rec"><b>Marcus Carter</b><span>Bond AB-24117 · $5,000 · Sevier County</span><span class="stat">ACTIVE</span></div>
+        <div class="tabs" role="tablist">
+          <button role="tab" aria-selected="true" data-p="t1">Timeline</button><button role="tab" aria-selected="false" data-p="t2">Court</button><button role="tab" aria-selected="false" data-p="t3">Payments</button><button role="tab" aria-selected="false" data-p="t4">Documents</button>
+        </div>
+        <div class="pane on" data-p="t1"><ul class="tl">
+          <li><i></i><span>Application started online by cosigner</span><small>2:51 AM</small></li>
+          <li><i></i><span>Agreement e-signed (TRACE Sign)</span><small>3:04 AM</small></li>
+          <li><i></i><span>Bond posted at Sevier County</span><small>4:10 AM</small></li>
+          <li><i></i><span>Weekly check-in received</span><small>Dec 4</small></li>
+          <li class="next"><i></i><span>Court reminder text scheduled</span><small>Dec 14</small></li>
+        </ul></div>
+        <div class="pane" data-p="t2"><ul class="tl">
+          <li class="next"><i></i><span><b>Dec 16 · 9:00 AM</b><br>Sevier County General Sessions</span><small>in 6 days</small></li>
+          <li><i></i><span>Reminder texts: 7 days, 2 days and the morning of</span><small>auto</small></li>
+          <li><i></i><span>Defendant and cosigner both notified</span><small>auto</small></li>
+        </ul></div>
+        <div class="pane" data-p="t3">
+          <div class="pay"><div><b>$500</b><span>Premium</span></div><div><b>$300</b><span>Paid</span></div><div><b>$200</b><span>Left · autopay</span></div></div>
+          <div class="prog" style="--w:60%"><i></i></div>
+          <p style="font-size:13px;color:#5d5547;margin:10px 0 0">Next payment $100 on Jan 12, charged automatically. Card or Zelle.</p>
+        </div>
+        <div class="pane" data-p="t4"><div class="docs">
+          <div>Indemnity agreement<em>SIGNED</em></div>
+          <div>Premium receipt<em>SENT</em></div>
+          <div>Cosigner photo ID<em>ON FILE</em></div>
+          <div>Check-in terms<em>SIGNED</em></div>
+        </div></div>
+      </div></div>
+      <div class="under"><a class="btn btn-ghost" href="/demos/trace-bail" target="_blank" rel="noopener">Explore the TRACE Bail demo<svg><use href="#i-arrow"/></svg></a></div>
+      <p class="hint">Sample data · switch the tabs</p>
+    </div>
+  </div>
+</section>
+
+<!-- 5 · AI assistant -->
+<section class="need" id="n5" data-need="5">
+  <div class="wrap grid">
+    <div class="copy reveal">
+      <div class="num"><b>05</b><span>Never miss a family</span></div>
+      <h2>An assistant that answers when you can't</h2>
+      <p class="why">You're at the jail, asleep, or on another line, and a family calls the next bondsman. ABB's AI assistant answers on your website in English and Spanish, explains the cost, asks the right questions and hands you a warm lead.</p>
+      <ul class="does">
+        <li><svg><use href="#i-check"/></svg>Knows ABB: your counties, jails, phones, the 10% premium and financing</li>
+        <li><svg><use href="#i-check"/></svg>Flags urgent cases and pushes the family to call you or start the bond</li>
+        <li><svg><use href="#i-check"/></svg>Never gives legal advice and never makes up prices or release times</li>
+      </ul>
+      <span class="incl"><svg width="14" height="14"><use href="#i-check"/></svg>Included in Growth, with no end date</span>
+    </div>
+    <div class="stage reveal" data-switch>
+      <div class="toggle" role="group" aria-label="Before and after"><span class="pill"></span><button type="button" aria-pressed="true" data-v="a">Today</button><button type="button" aria-pressed="false" data-v="b">With TRACE</button></div>
+      <div class="view on" data-v="a"><div class="miss">
+        <div class="mono" style="color:#f0a597">Tonight, while you're at the jail</div>
+        <div class="clock">2:14 AM</div>
+        <div class="calls">
+          <div><svg><use href="#i-missed"/></svg>Missed call<small>2:14 AM</small></div>
+          <div><svg><use href="#i-missed"/></svg>Missed call<small>2:16 AM</small></div>
+          <div><svg><use href="#i-missed"/></svg>Message: "¿alguien habla español?"<small>2:19 AM</small></div>
+        </div>
+        <p class="muted" style="font-size:14px;margin:12px 0 0">By morning, that family has called someone else.</p>
+      </div></div>
+      <div class="view" data-v="b"><div class="bot">
+        <div class="hd"><img src="/demos/abb-bonding/img/badge-sm.png" alt=""><div><b>ABB assistant</b><small>● Live, try it</small></div>
+          <div class="lg" role="group" aria-label="Language"><button type="button" aria-pressed="true" data-l="en">EN</button><button type="button" aria-pressed="false" data-l="es">ES</button></div></div>
+        <div class="msgs" id="msgs" aria-live="polite"></div>
+        <div class="chips" id="chips"></div>
+        <form id="botF"><input id="botI" autocomplete="off" placeholder="Ask like a family would…" aria-label="Message"><button aria-label="Send"><svg width="20" height="20"><use href="#i-send"/></svg></button></form>
+      </div></div>
+      <p class="hint">This is the real assistant, running on ABB's facts</p>
+    </div>
+  </div>
+</section>
+
+<!-- package -->
+<section class="pkg" id="package">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="mono">The package we recommend</div>
+      <h2>All five steps. <em style="font-style:italic">One monthly price.</em></h2>
+      <p>Growth is our plan for agencies ready to run on one system. Nothing to pay until your site is live.</p>
+    </div>
+    <div class="offer reveal">
+      <div class="l">
+        <span class="plan-badge">★ Best value for ABB</span>
+        <h3>Growth</h3>
+        <p class="tag">Everything ABB needs to be found, trusted and paperless.</p>
+        <ul class="map5">
+          <li><span class="n">1</span><span><b>Google Business Profile and local SEO</b><span>Set up, verified, all 8 counties</span></span><svg><use href="#i-check"/></svg></li>
+          <li><span class="n">2</span><span><b>Facebook and Instagram completed</b><span>Address, hours, website, Start bail button</span></span><svg><use href="#i-check"/></svg></li>
+          <li><span class="n">3</span><span><b>Your website, with online bail applications</b><span>English and Spanish, hosting and updates</span></span><svg><use href="#i-check"/></svg></li>
+          <li><span class="n">4</span><span><b>TRACE Bail CRM and TRACE Sign</b><span>Court-date texts, payments, unlimited e-signatures</span></span><svg><use href="#i-check"/></svg></li>
+          <li><span class="n">5</span><span><b>TRACE AI agent, answering 24/7</b><span>Included, with no end date</span></span><svg><use href="#i-check"/></svg></li>
+        </ul>
+        <p class="also">Also included: <b>agent mobile app</b>, card and Zelle payments with plans tracked, <b>data import and staff training</b>, content updates whenever you ask, and a monthly calls and leads report.</p>
+      </div>
+      <div class="r">
+        <div class="bill" role="group" aria-label="Billing"><span class="pill"></span><button type="button" aria-pressed="false" data-b="m">Monthly</button><button type="button" aria-pressed="true" data-b="y">Yearly<em>2 months free</em></button></div>
+        <div class="price"><b id="pr">$375</b><span>/month</span></div>
+        <div class="price-note" id="prn">Billed $4,500 a year. You save $900.</div>
+        <div class="zero"><div><b>$0</b><span>Setup fee</span></div><div><b>$0</b><span>Until you're live</span></div><div><b>$0</b><span>Hidden fees</span></div></div>
+        <a class="btn btn-gold" id="buy" data-cta="checkout" href="https://buy.stripe.com/bJeaEQeZicAb8Fp97p5Ne06" target="_blank" rel="noopener">Start with Growth<svg><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-ghost" data-cta="book" href="https://calendly.com/trace-studio-info/30min" target="_blank" rel="noopener"><svg><use href="#i-cal"/></svg>Talk it through first</a>
+        <p class="terms">First month billed the day your site goes live. 4-month minimum. Founding agencies lock today's price for life. Card fees and texts beyond 500 a month are passed through at cost. You own your domain and your data.</p>
+      </div>
+    </div>
+    <div class="vs reveal">
+      <div><b>$6,000–$15,000</b><span>A typical US agency charges this for a small-business website alone.</span></div>
+      <div><b>$24,000–$70,000</b><span>Typical cost of a custom-built CRM.</span></div>
+      <div class="us"><b>$450 a month</b><span>All five steps with TRACE: site, CRM, e-sign, Google, AI. $0 to start.</span></div>
+    </div>
+    <p class="src">Market ranges from published 2026 pricing guides (WebFX, NEWMEDIA, RaftLabs, Space-O).</p>
+  </div>
+</section>
+
+<section class="start">
+  <div class="wrap">
+    <h2 class="reveal">How we start</h2>
+    <div class="flow reveal">
+      <div><b>Free 30-minute call</b><span>We walk you through this plan and answer every question.</span></div>
+      <div><b>Written scope</b><span>What we'll build, the timeline and the price, in writing, before any work starts.</span></div>
+      <div><b>Built with weekly demos</b><span>Google, your pages and your site come first. You see progress every week.</span></div>
+      <div><b>Launch and training</b><span>We import your bonds, train you and Cheryl, and stay on call.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="close">
+  <img class="duo" src="/demos/abb-bonding/img/owners.webp" alt="Lizbeth and Cheryl of ABB Bonding" loading="lazy">
+  <div class="wrap">
+    <h2>When freedom can't wait,<br><span class="gold">families should find ABB first.</span></h2>
+    <p>Book 30 minutes with us. We'll show you everything on this page live and answer every question. No pressure, no cost.</p>
+    <div class="cta">
+      <a class="btn btn-gold" data-cta="book" href="https://calendly.com/trace-studio-info/30min" target="_blank" rel="noopener"><svg><use href="#i-cal"/></svg>Book a 30-min call</a>
+      <a class="btn btn-ghost" data-cta="email" href="mailto:info@trace-studio.tech?subject=ABB%20Bonding%20%E2%80%94%20our%20plan">Email us</a>
+    </div>
+    <div class="contact"><a href="mailto:info@trace-studio.tech">info@trace-studio.tech</a><a href="tel:+17015189640">(701) 518-9640</a><a href="https://trace-studio.tech" target="_blank" rel="noopener">trace-studio.tech</a></div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>Prepared for ABB Bonding by TRACE Studio · USA · Cairo</span><span>Prices valid for agreements signed by March 31, 2027</span></div></footer>
+
+<nav class="mbar" aria-label="Quick actions">
+  <a class="a1" data-cta="book" href="https://calendly.com/trace-studio-info/30min" target="_blank" rel="noopener">Book a call</a>
+  <a class="a2" href="#package">See the package</a>
+</nav>
+
+<script src="/demos/_shared/trace-track.js" data-site="ABB Bonding plan"></script>
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* reveal on scroll */
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+  $$('.reveal').forEach(el => io.observe(el));
+
+  /* readiness meter */
+  const done = new Set();
+  const C = 326.7;
+  function meter() {
+    const n = done.size;
+    $('#ringFg').style.strokeDashoffset = C - (C * n) / 5;
+    $('#score').textContent = n + '/5';
+    $('#meterTitle').textContent = n === 0 ? 'Where ABB is today' : n < 5 ? `${n} of 5 fixed` : 'ABB, ready for every family';
+    $('#meterText').innerHTML = n === 5 ? 'Found on Google, trusted on social, bonds online, paperless, answering 24/7. <a href="#package" style="color:var(--gold-hi)">See the package</a>.' : 'Flip each step from <b>Today</b> to <b>With TRACE</b> and watch this fill up.';
+    $$('.steps a').forEach((a, i) => a.classList.toggle('done', done.has(String(i + 1))));
+  }
+
+  /* before / after switches */
+  function pill(group) {
+    const on = group.querySelector('[aria-pressed="true"]'), p = group.querySelector('.pill');
+    if (!on || !p) return;
+    p.style.width = on.offsetWidth + 'px';
+    p.style.transform = `translateX(${on.offsetLeft - 4}px)`;
+  }
+  function setView(stage, v) {
+    const g = stage.querySelector('.toggle');
+    $$('button', g).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === v)));
+    $$('.view', stage).forEach(x => x.classList.toggle('on', x.dataset.v === v));
+    pill(g);
+    const need = stage.closest('[data-need]').dataset.need;
+    if (v === 'b') done.add(need); else done.delete(need);
+    if (v === 'b') { const f = stage.querySelector('iframe[data-src]'); if (f && !f.src) f.src = f.dataset.src; if (need === '5') botStart(); }
+    meter();
+  }
+  $$('[data-switch]').forEach(stage => {
+    $$('.toggle button', stage).forEach(b => b.addEventListener('click', () => setView(stage, b.dataset.v)));
+    pill(stage.querySelector('.toggle'));
+  });
+  addEventListener('resize', () => { $$('.toggle, .bill').forEach(pill); });
+  document.fonts && document.fonts.ready.then(() => $$('.toggle, .bill').forEach(pill));
+  $('#showAll').addEventListener('click', () => {
+    $$('[data-switch]').forEach(s => setView(s, 'b'));
+    $('#n1').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+  });
+
+  /* CRM tabs */
+  $$('.crm .tabs button').forEach(b => b.addEventListener('click', () => {
+    const crm = b.closest('.crm');
+    $$('.tabs button', crm).forEach(x => x.setAttribute('aria-selected', String(x === b)));
+    $$('.pane', crm).forEach(p => p.classList.toggle('on', p.dataset.p === b.dataset.p));
+  }));
+
+  /* billing */
+  const BILL = {
+    m: { p: '$450', n: 'Billed monthly. Switch to yearly any time.', href: 'https://buy.stripe.com/dRm8wI5oI0Rtg7R3N55Ne05' },
+    y: { p: '$375', n: 'Billed $4,500 a year. You save $900.', href: 'https://buy.stripe.com/bJeaEQeZicAb8Fp97p5Ne06' }
+  };
+  $$('.bill button').forEach(b => b.addEventListener('click', () => {
+    $$('.bill button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    const v = BILL[b.dataset.b]; $('#pr').textContent = v.p; $('#prn').textContent = v.n; $('#buy').href = v.href; pill($('.bill'));
+  }));
+  pill($('.bill'));
+
+  /* CTA tracking */
+  $$('[data-cta]').forEach(a => a.addEventListener('click', () => { try { window.traceTrack && window.traceTrack('cta', { id: a.dataset.cta, where: (a.closest('section,header,nav') || {}).id || '' }); } catch (e) {} }));
+
+  /* step 5: the real ABB assistant */
+  let started = false, busy = false, lang = 'en';
+  const hist = [];
+  const ACT = { call: ['Call (865) 985-6758', 'Llamar (865) 985-6758'], callback: ['Have an agent call me', 'Que una agente me llame'], start: ['Start bail online', 'Iniciar fianza'], cost: ['Cost calculator', 'Calculadora'], jails: ['Jails we serve', 'Cárceles'], courts: ['Court reminders', 'Recordatorios'], pay: ['Make a payment', 'Hacer un pago'], checkin: ['Weekly check-in', 'Check-in'], how: ['How bail works', 'Cómo funciona'], faq: ['All questions', 'Preguntas'] };
+  const T = (en, es) => (lang === 'es' ? es : en);
+  function add(cls, text) { const m = document.createElement('div'); m.className = 'm ' + cls; m.textContent = text; $('#msgs').appendChild(m); $('#msgs').scrollTop = 1e9; return m; }
+  function chips(list) { $('#chips').innerHTML = ''; list.forEach(c => { const b = document.createElement('button'); b.type = 'button'; b.textContent = c; b.onclick = () => ask(c); $('#chips').appendChild(b); }); }
+  function botStart() {
+    if (started) return; started = true;
+    add('b', T("Hi, I'm ABB Bonding's assistant. I'm sorry you're dealing with this. Who's in custody, and do you know which county?", 'Hola, soy la asistente de ABB Bonding. Siento que esté pasando por esto. ¿Quién está detenido y sabe en qué condado?'));
+    chips(T('My son was arrested in Sevier County|How much does a $5,000 bond cost?|¿Hablan español?', 'Arrestaron a mi hijo en Sevier|¿Cuánto cuesta una fianza de $5,000?|¿Puedo pagar en cuotas?').split('|'));
+  }
+  async function ask(text) {
+    if (busy || !text.trim()) return; busy = true; chips([]);
+    add('u', text); hist.push({ role: 'user', text });
+    const m = add('b', ''); m.innerHTML = '<span class="typing"><i></i><i></i><i></i></span>';
+    try {
+      const r = await fetch('/api/demo-assistant', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ site: 'abb-bonding', page: 'home', lang, messages: hist.slice(-20) }) });
+      if (!r.ok) throw new Error(r.status);
+      const d = await r.json();
+      m.textContent = d.reply; hist.push({ role: 'assistant', text: d.reply });
+      if (d.lang === 'es' && lang !== 'es') setLang('es', true);
+      const acts = (d.urgent && !d.actions.includes('call') ? ['call', ...d.actions] : d.actions).slice(0, 3).filter(a => ACT[a]);
+      if (acts.length) { const box = document.createElement('div'); box.className = 'acts'; acts.forEach((a, i) => { const s = document.createElement('span'); s.textContent = T(...ACT[a]); if (a === 'call') s.className = 'main'; box.appendChild(s); }); $('#msgs').appendChild(box); }
+      chips(d.chips || []);
+    } catch (e) {
+      m.textContent = T('The live assistant is taking a break right now. On ABB\'s site it hands the family your number: (865) 985-6758.', 'La asistente no está disponible ahora. En el sitio de ABB le da su número a la familia: (865) 985-6758.');
+    }
+    busy = false; $('#msgs').scrollTop = 1e9;
+  }
+  function setLang(l, quiet) {
+    lang = l; $$('.bot .lg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.l === l)));
+    $('#botI').placeholder = T('Ask like a family would…', 'Pregunte como lo haría una familia…');
+    if (!quiet && hist.length === 0) { $('#msgs').innerHTML = ''; started = false; botStart(); }
+  }
+  $$('.bot .lg button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.l)));
+  $('#botF').addEventListener('submit', e => { e.preventDefault(); const v = $('#botI').value; $('#botI').value = ''; ask(v); });
+
+  meter();
+})();
+</script>
+</body>
+</html>
