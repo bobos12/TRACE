@@ -31,6 +31,12 @@ export function hasResend(): boolean {
   return Boolean(process.env.RESEND_API_KEY && process.env.LEADS_TO_EMAIL);
 }
 
+/** The team inbox, plus LEADS_FAST_TO (comma-separated) for inboxes that deliver in seconds. */
+function teamInboxes(): string[] {
+  const fast = (process.env.LEADS_FAST_TO ?? '').split(',').map((x) => x.trim()).filter(Boolean);
+  return [...new Set([process.env.LEADS_TO_EMAIL!, ...fast])];
+}
+
 /** Is any backend configured at all? Decides the form's submit affordance. */
 export function hasLeadBackend(): boolean {
   return hasSupabase() || hasResend();
@@ -106,7 +112,7 @@ async function toResend(lead: Lead): Promise<void> {
     },
     body: JSON.stringify({
       from: process.env.LEADS_FROM_EMAIL ?? 'TRACE website <onboarding@resend.dev>',
-      to: [process.env.LEADS_TO_EMAIL!],
+      to: teamInboxes(),
       reply_to: lead.email,
       subject: `New enquiry — ${lead.name}${lead.company ? ` (${lead.company})` : ''}`,
       text: [
@@ -217,7 +223,7 @@ export async function deliverDemoEvent(event: DemoEvent, visitor: DemoVisitor): 
     },
     body: JSON.stringify({
       from: process.env.LEADS_FROM_EMAIL ?? 'TRACE website <onboarding@resend.dev>',
-      to: [process.env.LEADS_TO_EMAIL!],
+      to: teamInboxes(),
       ...(email ? { reply_to: email } : {}),
       subject: `Demo · ${event.site ? `${site} · ` : ''}${title}${who ? ` — ${who}` : ''}${visitor.where ? ` (${visitor.where})` : ''}`,
       text: [
@@ -305,6 +311,47 @@ ${event.fields['Phone'] ? `<p style="margin:18px 0 0"><a href="tel:${escapeHtml(
     }),
   });
   if (!response.ok) throw new Error(`Resend client copy failed: ${response.status} ${await response.text()}`);
+}
+
+/** Demos whose agency gets a text for every request. Numbers come from env (comma-separated). */
+const CLIENT_PHONES: Record<string, string | undefined> = {
+  'ABB Bonding': process.env.ABB_SMS_TO,
+};
+
+const toE164 = (n: string) => {
+  const d = n.replace(/\D/g, '');
+  return d.length === 10 ? `+1${d}` : d.length === 11 && d.startsWith('1') ? `+${d}` : n.trim().startsWith('+') ? `+${d}` : '';
+};
+
+/**
+ * Text the agency the moment a request comes in (Twilio). Email can sit in a
+ * mail server's filter for minutes; a text reaches the phone in seconds.
+ * No-op without TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN, TWILIO_FROM and the site's numbers.
+ */
+export async function textClientLead(event: DemoEvent): Promise<void> {
+  const sid = process.env.TWILIO_ACCOUNT_SID, token = process.env.TWILIO_AUTH_TOKEN, from = process.env.TWILIO_FROM;
+  const to = (CLIENT_PHONES[event.site ?? ''] ?? '').split(',').map(toE164).filter(Boolean);
+  if (!sid || !token || !from || !to.length) return;
+
+  const f = event.fields;
+  const name = f['Name'] || f['Cosigner'] || '';
+  const phone = f['Phone'] || '';
+  const where = f['Jail'] || f['County'] || '';
+  const body = [`${event.site}: ${CLIENT_TITLES[event.kind]}`, name, phone, where].filter(Boolean).join(' · ').slice(0, 300);
+
+  const results = await Promise.allSettled(
+    to.map((number) =>
+      fetch(`https://api.twilio.com/2010-04-01/Accounts/${sid}/Messages.json`, {
+        method: 'POST',
+        headers: { Authorization: `Basic ${Buffer.from(`${sid}:${token}`).toString('base64')}`, 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams({ To: number, From: from, Body: body }),
+      }).then(async (r) => {
+        if (!r.ok) throw new Error(`Twilio ${r.status} ${await r.text()}`);
+      }),
+    ),
+  );
+  const failed = results.filter((r) => r.status === 'rejected');
+  if (failed.length === results.length) throw (failed[0] as PromiseRejectedResult).reason;
 }
 
 /** The visitor's own email from a demo event, if they gave a valid one. */
