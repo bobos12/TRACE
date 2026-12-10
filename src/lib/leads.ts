@@ -249,6 +249,64 @@ export async function deliverDemoEvent(event: DemoEvent, visitor: DemoVisitor): 
   }
 }
 
+/**
+ * Demos that also email the agency itself, so the owner sees each request
+ * from their own site the moment it is sent. Addresses come from env
+ * (comma-separated), never from the repo.
+ */
+const CLIENT_INBOXES: Record<string, string | undefined> = {
+  'ABB Bonding': process.env.ABB_LEADS_TO,
+};
+
+const CLIENT_TITLES: Record<DemoEvent['kind'], string> = {
+  application: 'New bail request',
+  tip: 'Anonymous tip',
+  checkin: 'Weekly check-in',
+  reminders: 'Court reminders turned on',
+  lookup: 'Payment account lookup',
+  payment: 'Payment request',
+  chat: 'Chat conversation',
+  text: 'Text conversation',
+  callback: 'CALL BACK REQUEST',
+  contact: 'New message',
+  locate: 'Find someone in custody',
+};
+
+/** Email the agency its own copy of a request from its site. No-op for demos without an inbox. */
+export async function deliverClientLead(event: DemoEvent): Promise<void> {
+  const to = (CLIENT_INBOXES[event.site ?? ''] ?? '').split(',').map((s) => s.trim()).filter(Boolean);
+  if (!to.length || !process.env.RESEND_API_KEY) return;
+
+  const site = event.site!;
+  const title = CLIENT_TITLES[event.kind];
+  const who = event.fields['Name'] || event.fields['Cosigner'] || event.fields['Phone'] || '';
+  const when = new Date().toLocaleString('en-US', { timeZone: 'America/New_York', dateStyle: 'medium', timeStyle: 'short' });
+  const rows = Object.entries(event.fields).filter(([, v]) => v);
+  const address = (process.env.LEADS_FROM_EMAIL ?? '').match(/<([^>]+)>/)?.[1] ?? process.env.LEADS_FROM_EMAIL ?? 'onboarding@resend.dev';
+  const email = demoEmail(event);
+
+  const response = await fetch('https://api.resend.com/emails', {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      from: `${site} website <${address}>`,
+      to,
+      ...(email ? { reply_to: email } : {}),
+      subject: `${title}${who ? ` — ${who}` : ''}`,
+      text: [`${title}, sent from your website on ${when} ET.`, '', ...rows.map(([k, v]) => `${k}: ${v}`), '', event.kind === 'callback' ? 'They asked for a call back. Call them now.' : 'Call them back as soon as you can.'].join('\n'),
+      html: `<div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;color:#14130f;max-width:560px">
+<p style="font-size:18px;margin:0 0 4px"><b>${escapeHtml(title)}</b></p>
+<p style="color:#6b675e;margin:0 0 16px">Sent from your website on ${escapeHtml(when)} ET</p>
+<table style="border-collapse:collapse;width:100%;font-size:15px">${rows
+        .map(([k, v]) => `<tr><td style="padding:7px 14px 7px 0;color:#6b675e;white-space:nowrap;vertical-align:top">${escapeHtml(k)}</td><td style="padding:7px 0;border-bottom:1px solid #eeeeee">${escapeHtml(v)}</td></tr>`)
+        .join('')}</table>
+${event.fields['Phone'] ? `<p style="margin:18px 0 0"><a href="tel:${escapeHtml(event.fields['Phone'].replace(/[^\d+]/g, ''))}" style="display:inline-block;background:#c9a44c;color:#1a1408;text-decoration:none;font-weight:bold;padding:12px 20px;border-radius:999px">Call ${escapeHtml(event.fields['Phone'])}</a></p>` : ''}
+</div>`,
+    }),
+  });
+  if (!response.ok) throw new Error(`Resend client copy failed: ${response.status} ${await response.text()}`);
+}
+
 /** The visitor's own email from a demo event, if they gave a valid one. */
 export function demoEmail(event: DemoEvent): string | undefined {
   return Object.entries(event.fields).find(([k, v]) => /email/i.test(k) && /^\S+@\S+\.\S+$/.test(v))?.[1];

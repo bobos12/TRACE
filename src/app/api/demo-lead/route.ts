@@ -1,4 +1,4 @@
-import { deliverDemoEvent, deliverProspectCopy, demoEventSchema, rateLimit } from '@/lib/leads';
+import { deliverClientLead, deliverDemoEvent, deliverProspectCopy, demoEventSchema, rateLimit } from '@/lib/leads';
 import { contact } from '@/lib/contact-data';
 
 /**
@@ -61,11 +61,17 @@ export async function POST(request: Request) {
   }
 
   try {
-    await deliverDemoEvent(parsed.data, {
-      where: where(h),
-      device: device(h.get('user-agent') ?? ''),
-      referrer: parsed.data.from ?? '',
-    });
+    // The team's email and the agency's own copy go out together.
+    const [team, client] = await Promise.allSettled([
+      deliverDemoEvent(parsed.data, {
+        where: where(h),
+        device: device(h.get('user-agent') ?? ''),
+        referrer: parsed.data.from ?? '',
+      }),
+      deliverClientLead(parsed.data),
+    ]);
+    if (client.status === 'rejected') console.error('[demo-lead] client copy failed', client.reason);
+    if (team.status === 'rejected') throw team.reason;
     if (parsed.data.sendCopy) {
       await deliverProspectCopy(parsed.data, contact.phoneDisplay || '(701) 518-9640').catch((error) =>
         console.error('[demo-lead] prospect copy failed', error),
