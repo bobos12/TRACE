@@ -325,6 +325,19 @@ p{margin:0 0 1em}
 @media(max-width:900px){.offer{grid-template-columns:minmax(0,1fr)}.vs{grid-template-columns:minmax(0,1fr)}}
 
 
+/* the return */
+.roi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:0 0 48px}
+.roi div{background:#fff;border:1px solid #e6dcc7;border-radius:20px;padding:20px}
+.roi b{display:block;font:700 21px/1.1 var(--cond);text-transform:uppercase;margin-bottom:8px}
+.roi span{font-size:14.5px;color:#5d5547;line-height:1.5}
+.roi .pays{background:#17140e;border-color:#17140e}
+.roi .pays b{background:var(--metal);-webkit-background-clip:text;background-clip:text;color:transparent}
+.roi .pays span{color:#cfc7b4}
+.pickh{text-align:center;margin-bottom:22px}
+.pickh h3{font:400 clamp(28px,3.4vw,40px)/1.1 var(--serif)}
+.pickh em{font-style:italic;color:#8b6a25}
+@media(max-width:980px){.roi{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:520px){.roi{grid-template-columns:minmax(0,1fr)}}
 /* three plans */
 .billbar{display:flex;flex-direction:column;align-items:center;gap:10px;margin:-8px 0 34px}
 .pkg .bill{background:#ece3cf;margin:0}
@@ -703,9 +716,16 @@ footer .wrap{display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap}
   <div class="wrap">
     <div class="head reveal">
       <div class="mono">Your investment</div>
-      <h2>Pick your plan. <em style="font-style:italic">We recommend Growth.</em></h2>
-      <p>The same three plans every TRACE agency chooses from. Growth covers all five steps.</p>
+      <h2>Not another bill. <em style="font-style:italic">An investment in ABB.</em></h2>
+      <p>Every month, this turns ABB Bonding into the agency East Tennessee families find first, trust on sight, can bond with at 2 a.m. and never lose track of. Here's what your investment returns.</p>
     </div>
+    <div class="roi reveal">
+      <div><b>Found first</b><span>On Google and Maps when a family searches at 2 a.m., not buried behind other agencies.</span></div>
+      <div><b>More bonds, fewer missed calls</b><span>Families start the bond online, and your AI assistant answers in English and Spanish when you can't.</span></div>
+      <div><b>A paperless agency</b><span>Every bond, court date, payment and signature on one record. Less risk of a missed court date.</span></div>
+      <div class="pays"><b>It pays for itself</b><span>One $5,000 bond is a $500 premium under Tennessee law. That alone covers Growth for the month.</span></div>
+    </div>
+    <div class="pickh reveal"><h3>Pick your plan. <em>We recommend Growth.</em></h3></div>
     <div class="billbar reveal">
       <div class="bill" role="group" aria-label="Billing"><span class="pill"></span><button type="button" aria-pressed="false" data-b="m">Monthly</button><button type="button" aria-pressed="true" data-b="y">Yearly<em>2 months free</em></button></div>
       <span class="billnote" id="billnote">2 months free, applied to every plan</span>
