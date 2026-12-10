@@ -864,3 +864,12 @@ The owner asked for full tracking of every visitor and a password-protected stat
 - **Not counted:** bots and crawlers (by user agent, client and server side), automated browsers (`navigator.webdriver`, so Playwright and Lighthouse runs don't pollute data), the owner, and `?__notrack` (the dashboard's click-map preview frame).
 - **"Reached out"** = a booking, email, call or text click, a sent contact form, a callback, a chat lead, a brief, a service request or an order. Plan picks, chat opens and the contact page count as intent, not conversion.
 - **Privacy page** updated: it said "in aggregate… we do not build a profile", which stopped being true.
+
+## ABB Bonding demo (`/demos/abb-bonding`, 2026-12-10)
+
+A sales demo for a prospect briefed as "Bare Bones". Their public pages (Facebook, Instagram @abbbonding) trade as **ABB Bonding**, Sevierville TN; `/demos/bare-bones` redirects to it.
+- **The site is the owner's own build** (`ABB-Bonding-website/`, made on claude.ai, kept locally and git-ignored), copied into `public/demos/abb-bonding/` (`app.js` → `assets/site.js`, `styles.css` → `assets/site.css`). It replaced a first build from earlier the same day, at the owner's request.
+- **Adapted, not redesigned:** absolute asset paths, `noindex`, `_shared/trace-track.js` + `_shared/trace-demo.js` for clean URLs (the router now accepts `#/page`), listed in `CONCEPTS`.
+- **Forms** post to `/api/demo-lead` (Resend) instead of FormSubmit, mapped to its kinds (bail request → application, reminders, check-in, tip, payment, callback), and say so when sending fails. The claude.ai database/Gmail paths stay for when the page runs on claude.ai.
+- **AI assistant:** `/api/demo-assistant` with the site's `GEMINI_API_KEY` and model chain; ABB knowledge and the buttons it may offer are in `src/lib/demo-assistants/abb-bonding.ts`, matched to this site's pages (start, cost, jails, courts, pay, check-in, how, FAQ). It returns JSON, so the chat shows next-step buttons and follow-up chips. A callback opens a small name/phone form in the chat, so numbers are never typed to the model. Offline → the site's built-in rule-based bot.
+- **`_shared/trace-demo.js`:** a clean URL with a query (`/demos/x/help?t=find`) keeps the query on load.

@@ -26,7 +26,8 @@
 
   // On load: /demos/x/pay → /demos/x/pay#/pay, so the demo's router opens Pay.
   if (BASE && !location.hash && seg()) {
-    history.replaceState(history.state, '', BASE + '/' + seg() + '#/' + seg());
+    // Keep a query (/demos/x/help?t=find) by moving it into the hash route.
+    history.replaceState(history.state, '', BASE + '/' + seg() + '#/' + seg() + location.search);
   }
 
   // After the demo's router has run, show the clean path instead of the hash.

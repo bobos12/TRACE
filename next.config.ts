@@ -2,7 +2,7 @@ import type { NextConfig } from 'next';
 import createNextIntlPlugin from 'next-intl/plugin';
 
 /** Concept demos in public/demos/<name>/ that load public/demos/_shared/trace-demo.js. */
-const CONCEPTS = ['steel-city'];
+const CONCEPTS = ['steel-city', 'abb-bonding'];
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
@@ -46,6 +46,8 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: '/demos/ellison-reyes/index.html', destination: '/demos/ellison-reyes', permanent: true },
+      // ABB Bonding was briefed as "Bare Bones"; both names reach the demo.
+      { source: '/demos/bare-bones', destination: '/demos/abb-bonding', permanent: false },
       { source: '/demos/ironwood-bail-bonds/index.html', destination: '/demos/ironwood-bail-bonds', permanent: true },
       ...CONCEPTS.map((name) => ({ source: `/demos/${name}/index.html`, destination: `/demos/${name}`, permanent: true })),
     ];

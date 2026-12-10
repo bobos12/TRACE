@@ -17,3 +17,9 @@ bail-bonds-reference
 # Kept locally, not part of the site: demo source (copied into public/demos) and internal pricing
 /Ellison-Reyes-Demo/
 /sales/
+
+# Client demo for Roses United FC — kept locally, not part of this site
+/Roses-United-FC-Demo/
+
+# ABB Bonding demo source (copied into public/demos/abb-bonding)
+/ABB-Bonding-website/

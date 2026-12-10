@@ -151,7 +151,7 @@ export async function deliverLead(lead: Lead): Promise<void> {
    it. The demos never send card, bank or PIN numbers. */
 
 export const demoEventSchema = z.object({
-  kind: z.enum(['application', 'tip', 'checkin', 'reminders', 'lookup', 'payment', 'chat', 'text', 'callback']),
+  kind: z.enum(['application', 'tip', 'checkin', 'reminders', 'lookup', 'payment', 'chat', 'text', 'callback', 'contact', 'locate']),
   /** Which demo it came from; Ellison & Reyes when absent. */
   site: z.string().trim().max(80).optional(),
   /** The demo page it came from (its hash route). */
@@ -183,6 +183,8 @@ const DEMO_TITLES: Record<DemoEvent['kind'], string> = {
   chat: 'Chat conversation',
   text: 'Text-to-start conversation',
   callback: 'CALL BACK REQUEST',
+  contact: 'Contact message',
+  locate: 'FIND SOMEONE IN CUSTODY',
 };
 
 export interface DemoVisitor {
