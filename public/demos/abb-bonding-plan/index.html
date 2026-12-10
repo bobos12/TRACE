@@ -293,12 +293,27 @@ p{margin:0 0 1em}
 .price b{font:700 clamp(64px,8vw,92px)/.85 var(--cond)}
 .price span{font-size:16px;color:#a69d8a;padding-bottom:8px}
 .price-note{font-size:14px;color:#cfc7b4;min-height:22px;margin-bottom:20px}
-.zero{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:22px}
+.zero{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:22px}
 .zero div{border:1px solid #2e291f;border-radius:14px;padding:12px 8px;text-align:center}
 .zero b{display:block;font:700 26px/1 var(--cond);color:var(--gold-hi)}
 .zero span{font-size:12px;color:#a69d8a}
 .offer .r .btn{width:100%;margin-bottom:10px}
 .terms{font-size:12.5px;color:#a69d8a;margin-top:auto;padding-top:10px;line-height:1.55}
+.alt{margin-top:18px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);border:1px solid #e6dcc7;border-radius:28px;background:#fff;overflow:hidden}
+.alt .al{padding:clamp(24px,3.5vw,38px)}
+.alt .ar{padding:clamp(24px,3.5vw,38px);background:#f6efe0;display:flex;flex-direction:column;justify-content:center}
+.alt h3{font:700 32px/1 var(--cond);text-transform:uppercase;margin-bottom:6px}
+.alt .tag{color:#5d5547;margin-bottom:12px}
+.plan-badge.light{background:#f4ecd8;color:#8b6a25}
+.map5.sm li{padding:9px 0}
+.map5 li.no{opacity:.55}
+.map5 li.no i{font-style:normal;color:#8a8170;font-weight:700;text-align:center;width:22px}
+.alt .price b{font-size:clamp(52px,6vw,72px);color:#17140e}
+.alt .price span{color:#6c6455}
+.alt .price-note{color:#5d5547}
+.alt .terms{color:#6c6455;margin:12px 0 0;padding:0}
+.btn-dark{background:#17140e;color:var(--ivory)}
+@media(max-width:900px){.alt{grid-template-columns:minmax(0,1fr)}}
 .vs{margin-top:28px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .vs div{background:#fff;border:1px solid #e6dcc7;border-radius:18px;padding:18px}
 .vs b{display:block;font:700 28px/1.05 var(--cond);margin-bottom:4px}
@@ -308,6 +323,61 @@ p{margin:0 0 1em}
 .vs .us span{color:#cfc7b4}
 .src{font-size:12px;color:#8a8170;margin-top:12px;text-align:center}
 @media(max-width:900px){.offer{grid-template-columns:minmax(0,1fr)}.vs{grid-template-columns:minmax(0,1fr)}}
+
+
+/* three plans */
+.billbar{display:flex;flex-direction:column;align-items:center;gap:10px;margin:-8px 0 34px}
+.pkg .bill{background:#ece3cf;margin:0}
+.pkg .bill button{color:#6c6455}
+.pkg .bill button em{color:#2f7a4a}
+.billnote{font:500 12px var(--mono);letter-spacing:.06em;color:#8b6a25}
+.plans{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:stretch}
+.plan{position:relative;background:#fff;border:1px solid #e6dcc7;border-radius:26px;padding:34px 24px 26px;display:flex;flex-direction:column}
+.plan.feat-plan{background:#17140e;color:var(--ivory);border-color:#17140e;box-shadow:0 40px 90px -40px rgba(23,20,14,.75);transform:translateY(-10px)}
+.corner{position:absolute;top:-13px;left:24px;font:700 11.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;background:#17140e;color:var(--gold-hi);border-radius:999px;padding:6px 12px}
+.feat-plan .corner{background:var(--metal);color:#1a1408}
+.plan h3{font:700 34px/1 var(--cond);text-transform:uppercase;margin-bottom:6px}
+.plan .aud{font:600 13px var(--sans);color:#8b6a25;margin:0 0 6px}
+.feat-plan .aud{color:var(--gold-hi)}
+.plan .tagl{font-size:14.5px;color:#5d5547;margin:0 0 18px;min-height:44px}
+.feat-plan .tagl{color:#cfc7b4}
+.pr .was{display:flex;align-items:center;gap:10px;min-height:24px}
+.pr .was s{font:600 17px var(--cond);color:#9a917f}
+.pr .save{font:700 11px var(--mono);color:#1f5a33;background:#e3f1e7;border-radius:999px;padding:3px 9px}
+.pr .save:empty{display:none}
+.feat-plan .pr .save{background:rgba(79,157,106,.2);color:var(--okl)}
+.pr .big{display:flex;align-items:flex-end;gap:6px;margin:4px 0 6px}
+.pr .big b{font:700 64px/.85 var(--cond)}
+.pr .big span{color:#8a8170;padding-bottom:6px}
+.pr .billed{font-size:13px;color:#6c6455;margin:0 0 16px;min-height:20px}
+.feat-plan .pr .billed,.feat-plan .pr .big span{color:#a69d8a}
+.covers{display:flex;align-items:center;gap:6px;margin-bottom:14px}
+.covers span{font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#8a8170;margin-right:4px}
+.covers i{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;font:700 11px var(--mono);font-style:normal;background:#f1ebdd;color:#b8ae99;text-decoration:line-through}
+.covers i.y{background:#e3f1e7;color:#1f5a33;text-decoration:none}
+.feat-plan .covers i{background:#2a251c;color:#6b6352}
+.feat-plan .covers i.y{background:rgba(79,157,106,.22);color:var(--okl)}
+.bonus{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px dashed #d9cdb2;border-radius:14px;padding:10px 12px;margin-bottom:16px}
+.bonus b{font-size:13.5px}
+.bonus small{font:500 10.5px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:#8b6a25;text-align:right}
+.feat-plan .bonus{border-color:#3a3328}
+.feat-plan .bonus small{color:var(--gold-hi)}
+.plan .buy{width:100%;margin-bottom:20px}
+.btn-dark{background:#17140e;color:var(--ivory)}
+.inc{font:700 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#8b6a25;margin:0 0 8px}
+.feat-plan .inc{color:var(--gold-hi)}
+.feat{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.feat li{position:relative;padding-left:26px;font-size:14.5px;line-height:1.45}
+.feat li::before{content:"";position:absolute;left:2px;top:6px;width:12px;height:7px;border-left:2px solid #2f7a4a;border-bottom:2px solid #2f7a4a;transform:rotate(-45deg)}
+.feat-plan .feat li::before{border-color:var(--okl)}
+.pfoot{margin-top:30px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:20px;align-items:center;background:#fff;border:1px solid #e6dcc7;border-radius:22px;padding:18px 22px}
+.pfoot .zero{margin:0;grid-template-columns:repeat(2,minmax(0,110px))}
+.pfoot .zero div{border-color:#e6dcc7}
+.pfoot .zero b{color:#8b6a25}
+.pfoot .zero span{color:#6c6455}
+.pfoot .terms{margin:0;padding:0;color:#6c6455}
+.btn-ghost-d{border-color:#17140e;color:#17140e;background:none}
+@media(max-width:980px){.plans{grid-template-columns:minmax(0,1fr);max-width:520px;margin:0 auto}.plan.feat-plan{transform:none;order:-1}.pfoot{grid-template-columns:minmax(0,1fr)}}
 
 /* how we start */
 .start{padding:clamp(56px,8vw,104px) 0}
@@ -632,38 +702,61 @@ footer .wrap{display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap}
 <section class="pkg" id="package">
   <div class="wrap">
     <div class="head reveal">
-      <div class="mono">The package we recommend</div>
-      <h2>All five steps. <em style="font-style:italic">One monthly price.</em></h2>
-      <p>Growth is our plan for agencies ready to run on one system. Nothing to pay until your site is live.</p>
+      <div class="mono">Your investment</div>
+      <h2>Pick your plan. <em style="font-style:italic">We recommend Growth.</em></h2>
+      <p>The same three plans every TRACE agency chooses from. Growth covers all five steps.</p>
     </div>
-    <div class="offer reveal">
-      <div class="l">
-        <span class="plan-badge">★ Best value for ABB</span>
+    <div class="billbar reveal">
+      <div class="bill" role="group" aria-label="Billing"><span class="pill"></span><button type="button" aria-pressed="false" data-b="m">Monthly</button><button type="button" aria-pressed="true" data-b="y">Yearly<em>2 months free</em></button></div>
+      <span class="billnote" id="billnote">2 months free, applied to every plan</span>
+    </div>
+    <ul class="plans reveal">
+      <li class="plan" data-price="299" data-m="https://buy.stripe.com/3cI28k4kE1Vx7Bl97p5Ne03" data-y="https://buy.stripe.com/aFa5kw2cw57J4p9dnF5Ne04">
+        <span class="corner">Fastest start</span>
+        <h3>Launch</h3>
+        <p class="aud">For agencies getting online</p>
+        <p class="tagl">A website that brings in calls, and answers them, day and night.</p>
+        <div class="pr"><div class="was"><s></s><span class="save"></span></div><div class="big"><b></b><span>/mo</span></div><p class="billed"></p></div>
+        <div class="covers"><span>ABB steps</span><i class="y">1</i><i class="y">2</i><i class="y">3</i><i>4</i><i class="y">5</i></div>
+        <div class="bonus"><b>TRACE AI agent, answering 24/7</b><small>Free until Dec 31</small></div>
+        <a class="btn btn-dark buy" data-cta="checkout-launch" target="_blank" rel="noopener">Start with Launch<svg><use href="#i-arrow"/></svg></a>
+        <p class="inc">What's included</p>
+        <ul class="feat"><li>A custom website designed for your agency</li><li>English and Spanish pages</li><li>Hosting, security and daily backups</li><li>Google Business Profile and local SEO</li><li>Click-to-call and lead forms to your phone</li><li>Content updates whenever you ask</li><li>Monthly calls and leads report</li></ul>
+      </li>
+      <li class="plan feat-plan" data-price="450" data-m="https://buy.stripe.com/dRm8wI5oI0Rtg7R3N55Ne05" data-y="https://buy.stripe.com/bJeaEQeZicAb8Fp97p5Ne06">
+        <span class="corner">★ Recommended for ABB</span>
         <h3>Growth</h3>
-        <p class="tag">Everything ABB needs to be found, trusted and paperless.</p>
-        <ul class="map5">
-          <li><span class="n">1</span><span><b>Google Business Profile and local SEO</b><span>Set up, verified, all 8 counties</span></span><svg><use href="#i-check"/></svg></li>
-          <li><span class="n">2</span><span><b>Facebook and Instagram completed</b><span>Address, hours, website, Start bail button</span></span><svg><use href="#i-check"/></svg></li>
-          <li><span class="n">3</span><span><b>Your website, with online bail applications</b><span>English and Spanish, hosting and updates</span></span><svg><use href="#i-check"/></svg></li>
-          <li><span class="n">4</span><span><b>TRACE Bail CRM and TRACE Sign</b><span>Court-date texts, payments, unlimited e-signatures</span></span><svg><use href="#i-check"/></svg></li>
-          <li><span class="n">5</span><span><b>TRACE AI agent, answering 24/7</b><span>Included, with no end date</span></span><svg><use href="#i-check"/></svg></li>
-        </ul>
-        <p class="also">Also included: <b>agent mobile app</b>, card and Zelle payments with plans tracked, <b>data import and staff training</b>, content updates whenever you ask, and a monthly calls and leads report.</p>
-      </div>
-      <div class="r">
-        <div class="bill" role="group" aria-label="Billing"><span class="pill"></span><button type="button" aria-pressed="false" data-b="m">Monthly</button><button type="button" aria-pressed="true" data-b="y">Yearly<em>2 months free</em></button></div>
-        <div class="price"><b id="pr">$375</b><span>/month</span></div>
-        <div class="price-note" id="prn">Billed $4,500 a year. You save $900.</div>
-        <div class="zero"><div><b>$0</b><span>Setup fee</span></div><div><b>$0</b><span>Until you're live</span></div><div><b>$0</b><span>Hidden fees</span></div></div>
-        <a class="btn btn-gold" id="buy" data-cta="checkout" href="https://buy.stripe.com/bJeaEQeZicAb8Fp97p5Ne06" target="_blank" rel="noopener">Start with Growth<svg><use href="#i-arrow"/></svg></a>
-        <a class="btn btn-ghost" data-cta="book" href="https://calendly.com/trace-studio-info/30min" target="_blank" rel="noopener"><svg><use href="#i-cal"/></svg>Talk it through first</a>
-        <p class="terms">First month billed the day your site goes live. 4-month minimum. Founding agencies lock today's price for life. Card fees and texts beyond 500 a month are passed through at cost. You own your domain and your data.</p>
-      </div>
+        <p class="aud">For agencies ready to run on one system</p>
+        <p class="tagl">Everything in Launch, plus the software to run the whole agency.</p>
+        <div class="pr"><div class="was"><s></s><span class="save"></span></div><div class="big"><b></b><span>/mo</span></div><p class="billed"></p></div>
+        <div class="covers"><span>ABB steps</span><i class="y">1</i><i class="y">2</i><i class="y">3</i><i class="y">4</i><i class="y">5</i></div>
+        <div class="bonus"><b>TRACE AI agent, answering 24/7</b><small>Included, no end date</small></div>
+        <a class="btn btn-gold buy" data-cta="checkout-growth" target="_blank" rel="noopener">Start with Growth<svg><use href="#i-arrow"/></svg></a>
+        <p class="inc">Everything in Launch, plus</p>
+        <ul class="feat"><li>TRACE Bail: the CRM for every bond</li><li>TRACE Sign: unlimited e-signatures</li><li>Online bail applications on your site</li><li>Court-date reminders by text</li><li>Card and Zelle payments, plans tracked</li><li>Agent mobile app</li><li>Data import and staff training</li></ul>
+      </li>
+      <li class="plan" data-price="799" data-m="https://buy.stripe.com/00w14g04obw7cVF2J15Ne07" data-y="https://buy.stripe.com/00w3co4kE9nZ3l5fvN5Ne08">
+        <span class="corner">All-inclusive</span>
+        <h3>Scale</h3>
+        <p class="aud">For multi-office and custom needs</p>
+        <p class="tagl">Everything in Growth, plus software built around how you work.</p>
+        <div class="pr"><div class="was"><s></s><span class="save"></span></div><div class="big"><b></b><span>/mo</span></div><p class="billed"></p></div>
+        <div class="covers"><span>ABB steps</span><i class="y">1</i><i class="y">2</i><i class="y">3</i><i class="y">4</i><i class="y">5</i></div>
+        <div class="bonus"><b>TRACE AI agent, answering 24/7</b><small>Included, no end date</small></div>
+        <a class="btn btn-dark buy" data-cta="checkout-scale" target="_blank" rel="noopener">Start with Scale<svg><use href="#i-arrow"/></svg></a>
+        <p class="inc">Everything in Growth, plus</p>
+        <ul class="feat"><li>Custom features built for your agency</li><li>Up to 10 hours of custom work every month</li><li>Integrations with the tools you already use</li><li>Unlimited offices and staff</li><li>A dedicated lead engineer</li><li>Monthly strategy call</li><li>Priority support within 4 business hours</li></ul>
+      </li>
+    </ul>
+    <div class="pfoot reveal">
+      <div class="zero"><div><b>$0</b><span>Setup fee</span></div><div><b>$0</b><span>Hidden fees</span></div></div>
+      <p class="terms">4-month minimum. Founding agencies lock today's price for life. Card fees and texts beyond 500 a month are passed through at cost. You own your domain and your data.</p>
+      <a class="btn btn-ghost-d" data-cta="book" href="https://calendly.com/trace-studio-info/30min" target="_blank" rel="noopener"><svg><use href="#i-cal"/></svg>Not sure? Talk it through first</a>
     </div>
     <div class="vs reveal">
       <div><b>$6,000–$15,000</b><span>A typical US agency charges this for a small-business website alone.</span></div>
       <div><b>$24,000–$70,000</b><span>Typical cost of a custom-built CRM.</span></div>
-      <div class="us"><b>$450 a month</b><span>All five steps with TRACE: site, CRM, e-sign, Google, AI. $0 to start.</span></div>
+      <div class="us"><b>From $249 a month</b><span>TRACE: site, Google and AI from Launch; the CRM and e-sign from Growth. No setup fee.</span></div>
     </div>
     <p class="src">Market ranges from published 2026 pricing guides (WebFX, NEWMEDIA, RaftLabs, Space-O).</p>
   </div>
@@ -759,16 +852,24 @@ footer .wrap{display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap}
     $$('.pane', crm).forEach(p => p.classList.toggle('on', p.dataset.p === b.dataset.p));
   }));
 
-  /* billing */
-  const BILL = {
-    m: { p: '$450', n: 'Billed monthly. Switch to yearly any time.', href: 'https://buy.stripe.com/dRm8wI5oI0Rtg7R3N55Ne05' },
-    y: { p: '$375', n: 'Billed $4,500 a year. You save $900.', href: 'https://buy.stripe.com/bJeaEQeZicAb8Fp97p5Ne06' }
-  };
-  $$('.bill button').forEach(b => b.addEventListener('click', () => {
-    $$('.bill button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
-    const v = BILL[b.dataset.b]; $('#pr').textContent = v.p; $('#prn').textContent = v.n; $('#buy').href = v.href; pill($('.bill'));
-  }));
-  pill($('.bill'));
+  /* billing: three plans, yearly = 10 months */
+  const usd = n => '$' + Math.round(n).toLocaleString('en-US');
+  function bill(mode) {
+    const y = mode === 'y';
+    $$('.bill button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.b === mode)));
+    $$('.plan').forEach(pl => {
+      const p = +pl.dataset.price, total = p * 10, save = p * 2;
+      $('.was s', pl).textContent = y ? usd(p) : '';
+      $('.save', pl).textContent = y ? `Save ${usd(save)}/yr` : '';
+      $('.big b', pl).textContent = usd(y ? total / 12 : p);
+      $('.billed', pl).textContent = y ? `${usd(total)} billed yearly · save ${usd(save)}` : `Billed monthly · or ${usd(total)}/yr, 2 months free`;
+      $('.buy', pl).href = y ? pl.dataset.y : pl.dataset.m;
+    });
+    $('#billnote').textContent = y ? '2 months free, applied to every plan' : 'Pay yearly and get 2 months free';
+    pill($('.bill'));
+  }
+  $$('.bill button').forEach(b => b.addEventListener('click', () => bill(b.dataset.b)));
+  bill('y');
 
   /* CTA tracking */
   $$('[data-cta]').forEach(a => a.addEventListener('click', () => { try { window.traceTrack && window.traceTrack('cta', { id: a.dataset.cta, where: (a.closest('section,header,nav') || {}).id || '' }); } catch (e) {} }));
