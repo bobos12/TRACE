@@ -65,7 +65,7 @@ header.top{position:sticky;top:0;z-index:50;background:rgba(8,7,5,.86);backdrop-
 .drawer aside{display:grid;gap:14px;align-content:start;padding-top:10px}
 @media(max-width:820px){.drawer .in{grid-template-columns:minmax(0,1fr)}}
 </style>
-<div class="ribbon"><span><b>TRACE STUDIO</b> · <span data-t="ribbon">Concept built for ABB Bonding. Sample data is marked.</span></span><a href="https://trace-studio.tech" target="_blank" rel="noopener">trace-studio.tech →</a></div>
+<div class="ribbon" id="ribbon"><span><b>TRACE STUDIO</b> · <span data-t="ribbon">Concept built for ABB Bonding. Sample data is marked.</span><span class="rs" data-t="ribbon_s">Concept</span></span><a href="https://trace-studio.tech" target="_blank" rel="noopener">trace-studio.tech →</a><button class="rx" type="button" aria-label="Close notice">×</button></div>
 <div class="statusbar"><span><i class="dot"></i><span data-t="sb_open">Open now</span> · <span id="clock">—</span> <span class="hide-s">Eastern · <span data-t="sb_on">an ABB agent is on call</span></span></span><span class="r"><a href="tel:+18659856758">(865) 985-6758</a><a class="hide-s" href="tel:+14233790224">(423) 379-0224</a></span></div>
 <header class="top">
   <div class="wrap">
@@ -797,5 +797,64 @@ footer a:hover{color:var(--gold-hi)}
 <script src="/demos/_shared/trace-track.js" data-site="ABB Bonding"></script>
 <script src="/demos/_shared/trace-demo.js" data-base="/demos/abb-bonding" data-site="ABB Bonding"></script>
 <script src="/demos/abb-bonding/assets/site.js"></script>
+<!-- phone: bottom action bar + mobile layout -->
+<nav class="mbar" aria-label="Quick actions">
+  <a class="mb-call" href="tel:+18659856758"><svg><use href="#i-phone"/></svg><span data-t="mb_call">Call 24/7</span></a>
+  <a class="mb-start" href="#start"><span data-t="mb_start">Start bail</span></a>
+  <button class="mb-chat" type="button" data-open-chat aria-label="Chat with ABB Bonding"><svg><use href="#i-msg"/></svg></button>
+</nav>
+<style>
+.mbar{display:none}
+.ribbon .rx{display:none}
+.ribbon[hidden]{display:none}
+.ribbon .rs{display:none}
+@media(max-width:700px){
+  /* the Trace ribbon: one slim line, closable */
+  .ribbon{flex-wrap:nowrap;font-size:12px;padding:5px 6px 5px 14px;gap:8px}
+  .ribbon>span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ribbon a{padding:3px 10px;font-size:12px;flex:none;margin-left:auto}
+  .ribbon [data-t="ribbon"]{display:none}
+  .ribbon .rs{display:inline}
+  .drawer{z-index:85}
+  .drawer .in{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
+  .ribbon .rx{display:grid;place-items:center;flex:none;width:32px;height:32px;margin:-4px 0;border:0;background:none;color:#17140e;font-size:20px;cursor:pointer}
+  .statusbar{display:none}
+  .top .callbtn{display:none}
+  .top .wrap{min-height:62px}
+  .lang button{min-height:40px;min-width:40px;justify-content:center}
+  /* hero: headline and both actions on the first screen */
+  .hero{min-height:0}
+  .hero .wrap{padding-block:26px 34px;gap:0}
+  .hero .seal{display:none}
+  .hero .eyebrow{font-size:11px;letter-spacing:.12em;margin-bottom:14px;line-height:1.5}
+  .hero h1{font-size:clamp(44px,13.4vw,64px);margin-bottom:16px}
+  .hero .lead{font-size:16px;line-height:1.5;margin-bottom:20px}
+  .hero .cta{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-bottom:16px}
+  .hero .cta .btn{width:100%;justify-content:center;min-height:54px;font-size:16px}
+  .hero .grain{background:linear-gradient(0deg,rgba(5,6,8,.96) 0%,rgba(5,6,8,.78) 55%,rgba(5,6,8,.6) 100%)}
+  /* bottom action bar replaces the floating chat button */
+  .fab{display:none!important}
+  body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
+  .mbar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 54px;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:75;padding:9px 10px calc(9px + env(safe-area-inset-bottom));background:rgba(8,7,5,.94);backdrop-filter:blur(14px);border-top:1px solid rgba(201,164,76,.22)}
+  .mbar a,.mbar button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:54px;border-radius:14px;font:800 15px var(--sans);text-decoration:none;cursor:pointer;white-space:nowrap}
+  .mbar svg{width:18px;height:18px;flex:none}
+  .mb-call{background:var(--metal);color:#1a1408}
+  .mb-start{border:1px solid rgba(201,164,76,.5);color:var(--gold-hi)}
+  .mb-chat{border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--ivory)}
+  body[data-page="start"] .mbar{grid-template-columns:minmax(0,1fr) 54px}
+  body[data-page="start"] .mb-start{display:none}
+  /* chat: a full-screen sheet */
+  .chat{inset:0;width:100%;height:100%;height:100dvh;border-radius:0;border:0;z-index:90}
+  .chat .hd{padding-top:calc(14px + env(safe-area-inset-top))}
+  .chat form{padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+  body.chat-on{overflow:hidden}
+  /* sections that ran long on a phone */
+  .flagwrap{aspect-ratio:16/9;max-width:340px}
+  .posters{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;margin-inline:calc(-1 * max(5vw,18px));padding:18px max(5vw,18px) 26px;scrollbar-width:none}
+  .posters::-webkit-scrollbar{display:none}
+  .poster{flex:0 0 78%;scroll-snap-align:center}
+  .poster .top2 b{font-size:28px}
+}
+</style>
 </body>
 </html>

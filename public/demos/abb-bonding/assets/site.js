@@ -71,7 +71,7 @@ const COSTF = [
 const ES = {
   fq_all: "Todas las preguntas",
   of_k: "Nuestra oficina · Contestamos a cualquier hora", of_h1: "Con base en", of_h2: "Sevierville.", of_h3: "En la cárcel cuando nos necesite.", of_p: "La mayoría de las familias no necesita venir. Hacemos el trámite por teléfono y firma electrónica, y nos vemos en la cárcel. Llame y le decimos dónde encontrarnos esta noche.", of_main: "Oficina principal · Condado de Sevier", of_serve: "atendemos 8 condados del Este de TN", of_hours: "Horario", of_lang: "Idiomas", of_phone: "Teléfono", of_dir: "Cómo llegar", of_call: "Llamar",
-  sb_open: "Abierto", sb_on: "una agente de ABB está de guardia", call247: "Llame 24/7", close: "Cerrar",
+  sb_open: "Abierto", mb_call: "Llame 24/7", ribbon_s: "Muestra", mb_start: "Iniciar fianza", sb_on: "una agente de ABB está de guardia", call247: "Llame 24/7", close: "Cerrar",
   h_eye: "Sevier · Jefferson · Cocke · Greene · Grainger · Hamblen · Hawkins · Hancock", h_title: "Cuando la libertad", h_title2: "no puede esperar,", h_title3: "llame a ABB.", h_lead: "Contesta una persona real de día o de noche, le dice el costo en números claros y va a la cárcel a pagar la fianza. Empresa de mujeres del Este de Tennessee. Se habla español.", h_live: "Agente de guardia · 3 líneas · llamada o texto",
   tm_k: "Las mujeres que contestan", tm_h1: "Pregunte por Lizbeth o Cheryl.", tm_h2: "Ellas se encargan.", tm_p: "ABB Bonding es una empresa de mujeres, atendida por las personas de estas fotos — en la Oficina del Sheriff de Sevier, en el Centro de Detención de Greene, a las 3 a.m. cuando suena su teléfono. Las mismas personas desde la primera llamada hasta la última cita en la corte.", tm_on: "De guardia ahora", tf1: "Inglés · Español", tf1p: "Todas las horas, todos los días", tf2: "Financiamiento", tf2p: "Pago inicial + plan mensual", tf3: "Fianzas de otros estados", tf3p: "¿Detenido fuera de Tennessee? Llame.", tf4: "100% recomendado", tf4p: "En reseñas de Facebook", tm_call: "Llamar ahora", tm_more: "Conozca al equipo",
   us_k: "ABB Bonding · Este de Tennessee", us_h1: "Contestamos esta llamada", us_h2: "cada noche", us_h3: "del año.", us_p: "Feriados, fines de semana, a medianoche. Un equipo local de mujeres que conoce las cárceles de ocho condados y acompaña a su familia hasta cerrar el caso.", st_1: "Condados del Este de Tennessee", st_2: "Contesta una persona real", st_3: "Líneas — llamada o texto", st_4: "Todas las horas, todos los días",
@@ -294,6 +294,7 @@ const PAGES = ["home", "how", "cost", "jails", "courts", "start", "pay", "checki
 function route() {
   let h = (location.hash || "#home").slice(1).replace(/^\//, "").split("?")[0]; if (!PAGES.includes(h)) h = "home";
   $$(".page").forEach(p => p.classList.toggle("on", p.id === "p-" + h));
+  document.body.dataset.page = h;
   $$("#nav a").forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + h));
   $("#drawer").classList.remove("on");
   window.scrollTo(0, 0);
@@ -497,11 +498,15 @@ function renderQuick() {
 }
 $("#quick").addEventListener("click", e => { const b = e.target.closest("button"); if (b) ask(b.textContent); });
 function openChat() {
-  $("#chat").classList.add("on"); $("#fab").style.display = "none";
+  $("#chat").classList.add("on"); $("#fab").style.display = "none"; document.body.classList.add("chat-on");
   if (!$("#msgs").children.length) addMsg("bot", L("Hi, I'm ABB Bonding's assistant. I'm sorry you're dealing with this — you're in the right place. Who's in custody, and do you know which county?", "Hola, soy la asistente de ABB Bonding. Siento que esté pasando por esto — está en el lugar correcto. ¿Quién está detenido y sabe en qué condado?"));
   setTimeout(() => $("#chatI").focus(), 100); getSample();
 }
-$("#chatX").addEventListener("click", () => { $("#chat").classList.remove("on"); $("#fab").style.display = ""; });
+$("#chatX").addEventListener("click", () => { $("#chat").classList.remove("on"); $("#fab").style.display = ""; document.body.classList.remove("chat-on"); });
+/* Trace ribbon: closable, stays closed for the visit */
+const hideRibbon = () => { const r = $("#ribbon"); if (r) r.hidden = true; };
+try { if (sessionStorage.getItem("abb-rx")) hideRibbon(); } catch (e) {}
+$("#ribbon .rx")?.addEventListener("click", () => { hideRibbon(); try { sessionStorage.setItem("abb-rx", "1"); } catch (e) {} });
 $("#chatF").addEventListener("submit", e => { e.preventDefault(); const v = $("#chatI").value.trim(); if (v) { $("#chatI").value = ""; ask(v); } });
 async function ask(text) {
   if (busy) return; busy = true; $("#quick").innerHTML = "";
