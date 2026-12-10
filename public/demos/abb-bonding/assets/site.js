@@ -80,7 +80,7 @@ const ES = {
   fq_k: "Lo que preguntan las familias", fq_h1: "Respuestas", fq_h2: "claras.", fq_p: "¿Todavía con dudas? Llame. Le explicamos todo sin compromiso.",
   bc_k: "Cada hora detenido importa", bc_p: "Abierto 24 horas, incluso feriados. Se habla español. También (423) 379-0224 y (423) 525-7470.", bc_copy: "Copiar número", ft_acc: "Aceptamos",
   ribbon: "Vista previa creada para ABB Bonding por Trace Studio — los datos de ejemplo están marcados",
-  brandsub: "Este de Tennessee · 24/7", n_home: "Inicio", n_how: "Cómo funciona", n_cost: "Costo", n_jails: "Cárceles", n_courts: "Fechas de corte", n_pay: "Pagar", n_checkin: "Check-in", n_about: "Nuestro equipo", n_start: "Iniciar fianza", n_wanted: "Se busca", n_staff: "Acceso del personal",
+  brandsub: "Este de Tennessee · 24/7", n_home: "Inicio", n_how: "Cómo funciona", n_cost: "Costo", n_jails: "Cárceles", n_courts: "Fechas de corte", n_pay: "Pagar", n_checkin: "Check-in", n_about: "Nuestro equipo", n_start: "Iniciar fianza", n_wanted: "Se busca", n_staff: "Acceso del personal", n_plan: "Su plan · por TRACE",
  
   h_call: "Llame al (865) 985-6758", h_start: "Iniciar fianza en línea", h_open: "Abierto ahora — hay una agente de guardia", h_counties: "8 condados del Este de TN", h_tagb: "Empresa de mujeres. Local. Despierta.", h_tag: "Las caras que verá en la cárcel.",
   t1: "Abierto 24/7 · 365 días", t2: "Empresa de mujeres", t3: "Financiamiento disponible", t4: "Fianzas fuera del estado", t6: "100% recomendado · Facebook",
