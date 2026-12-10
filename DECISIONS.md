@@ -873,3 +873,8 @@ A sales demo for a prospect briefed as "Bare Bones". Their public pages (Faceboo
 - **Forms** post to `/api/demo-lead` (Resend) instead of FormSubmit, mapped to its kinds (bail request → application, reminders, check-in, tip, payment, callback), and say so when sending fails. The claude.ai database/Gmail paths stay for when the page runs on claude.ai.
 - **AI assistant:** `/api/demo-assistant` with the site's `GEMINI_API_KEY` and model chain; ABB knowledge and the buttons it may offer are in `src/lib/demo-assistants/abb-bonding.ts`, matched to this site's pages (start, cost, jails, courts, pay, check-in, how, FAQ). It returns JSON, so the chat shows next-step buttons and follow-up chips. A callback opens a small name/phone form in the chat, so numbers are never typed to the model. Offline → the site's built-in rule-based bot.
 - **`_shared/trace-demo.js`:** a clean URL with a query (`/demos/x/help?t=find`) keeps the query on load.
+
+## TRACE Bail CRM demo (2026-12-10)
+
+- `/demos/trace-bail` is a clickable, front-end-only demo of TRACE Bail for any agency prospect: plain HTML/CSS/JS in `public/demos/trace-bail/`, hash-routed, no backend and no new dependencies. It uses TRACE's own brand (tokens copied into `app.css`, nuqta, cut, Instrument Sans + Plex Mono), not a client's.
+- All data is generated sample data (`assets/data.js`) for the fictional demo agency Ironwood Bail Bonds, with 555-01xx numbers, fictional sureties and dates relative to today. A ribbon on every screen says "Sample data — nothing is saved." Simulated live events (leads, check-ins, payments, signatures) arrive every 26–40 s.

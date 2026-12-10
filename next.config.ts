@@ -35,6 +35,8 @@ const nextConfig: NextConfig = {
       { source: '/demos/ellison-reyes', destination: '/demos/ellison-reyes/index.html' },
       { source: '/demos/ellison-reyes/:page([a-z-]+)', destination: '/demos/ellison-reyes/index.html' },
       { source: '/demos/ironwood-bail-bonds', destination: '/demos/ironwood-bail-bonds/index.html' },
+      // TRACE Bail CRM demo: one static page, hash-routed inside (#/bonds/IB-26-1135).
+      { source: '/demos/trace-bail', destination: '/demos/trace-bail/index.html' },
       // Concept demos: hash-routed inside, clean paths outside (public/demos/_shared/trace-demo.js).
       ...CONCEPTS.flatMap((name) => [
         { source: `/demos/${name}`, destination: `/demos/${name}/index.html` },
@@ -49,6 +51,7 @@ const nextConfig: NextConfig = {
       // ABB Bonding was briefed as "Bare Bones"; both names reach the demo.
       { source: '/demos/bare-bones', destination: '/demos/abb-bonding', permanent: false },
       { source: '/demos/ironwood-bail-bonds/index.html', destination: '/demos/ironwood-bail-bonds', permanent: true },
+      { source: '/demos/trace-bail/index.html', destination: '/demos/trace-bail', permanent: true },
       ...CONCEPTS.map((name) => ({ source: `/demos/${name}/index.html`, destination: `/demos/${name}`, permanent: true })),
     ];
   },
