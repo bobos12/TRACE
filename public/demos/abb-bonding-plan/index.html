@@ -60,6 +60,9 @@ p{margin:0 0 1em}
 .steps a i{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1px solid var(--line);font:700 11px var(--mono);font-style:normal}
 .steps a.done i{background:var(--ok);border-color:var(--ok);color:#fff}
 .steps a:hover{color:var(--gold-hi)}
+.top .site{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(242,219,146,.45);color:var(--ivory);font:700 14px var(--sans);text-decoration:none;white-space:nowrap}
+.top .site:hover{border-color:var(--gold-hi);color:var(--gold-hi)}
+.top .site svg{width:17px;height:17px;flex:none}
 @media(max-width:1100px){.steps{display:none}}
 @media(max-width:560px){.top .brand small{display:none}.top .bk span{display:none}.top .bk{width:44px;padding:0}}
 
@@ -344,6 +347,7 @@ footer .wrap{display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap}
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs><linearGradient id="gg" x1="0" x2="1"><stop offset="0" stop-color="#8b6a25"/><stop offset=".45" stop-color="#fff1c2"/><stop offset="1" stop-color="#c9a44c"/></linearGradient></defs>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path fill="none" stroke="currentColor" stroke-width="1.8" d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
   <symbol id="i-cal" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M5 12h14M13 6l6 6-6 6"/></symbol>
@@ -360,6 +364,7 @@ footer .wrap{display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap}
     <nav class="steps" aria-label="The five steps">
       <a href="#n1"><i>1</i>Google</a><a href="#n2"><i>2</i>Social</a><a href="#n3"><i>3</i>Website</a><a href="#n4"><i>4</i>CRM</a><a href="#n5"><i>5</i>AI 24/7</a>
     </nav>
+    <a class="site" href="/demos/abb-bonding" target="_blank" rel="noopener"><svg><use href="#i-globe"/></svg><span>Website</span></a>
     <a class="btn btn-gold bk" data-cta="book" href="https://calendly.com/trace-studio-info/30min" target="_blank" rel="noopener"><svg><use href="#i-cal"/></svg><span>Book a call</span></a>
   </div>
 </header>
