@@ -9,9 +9,16 @@ const esc = (s) => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt
 const money = (n, c = false) => '$' + Number(n).toLocaleString('en-US', { minimumFractionDigits: c ? 2 : 0, maximumFractionDigits: c ? 2 : 0 });
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const PHONE = '(701) 518-9640', TEL = 'tel:+17015189640';
+// Language (i18n.js). Plain text is translated on the page by exact match;
+// tr() is for strings that mix in numbers, names or dates; T() looks one up.
+const I18N = window.SC_I18N || { lang: 'en', t: (s) => s, tr: (en) => en, data: {} };
+const ES = I18N.lang === 'es', T = I18N.t, tr = I18N.tr, LOC = ES ? 'es-US' : 'en-US';
+const pick = (k, en) => I18N.data[k] || en;
+const MON = { Jan: 'ene', Feb: 'feb', Mar: 'mar', Apr: 'abr', May: 'may', Jun: 'jun', Jul: 'jul', Aug: 'ago', Sep: 'sep', Oct: 'oct', Nov: 'nov', Dec: 'dic' };
+const md = (s) => ES ? String(s).replace(/^([A-Z][a-z]{2}) (\d+)$/, (m, a, d) => `${d} ${MON[a] || a}`) : s; // 'Oct 12' -> '12 oct'
 const premiumOf = (b) => Math.max(b * 0.10, 100);
 function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), 4200); }
-const ago = (mins) => { const d = new Date(Date.now() - mins * 60000); return d.toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }); };
+const ago = (mins) => { const d = new Date(Date.now() - mins * 60000); return d.toLocaleString(LOC, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }); };
 const clock = (d = new Date()) => d.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: false });
 
 /* ======================================================================
@@ -51,9 +58,9 @@ function statusOf(r) {
   }
 }
 
-const BOARD = [['STEEL CITY BAIL', 'OPEN 24 HRS 7 DAYS'], ['ON DUTY NOW', 'T. RUSSO DOWNTOWN'], ['ANSWER TIME', 'UNDER 60 SECONDS'], ['ACJ 950 SECOND AV', '2 BLOCKS FROM US'], ['JUDGE ALLOWED 10%?', 'WE WILL TELL YOU'], ['COUNTIES POSTED', 'ALLEGHENY PLUS 4']];
+const BOARD = pick('BOARD', [['STEEL CITY BAIL', 'OPEN 24 HRS 7 DAYS'], ['ON DUTY NOW', 'T. RUSSO DOWNTOWN'], ['ANSWER TIME', 'UNDER 60 SECONDS'], ['ACJ 950 SECOND AV', '2 BLOCKS FROM US'], ['JUDGE ALLOWED 10%?', 'WE WILL TELL YOU'], ['COUNTIES POSTED', 'ALLEGHENY PLUS 4']]);
 
-const FEED = [[3, 'Bond posted', 'ACJ · $5,000 monetary · D. Hollis'], [14, 'Text received', '"my brother got picked up in carrick"'], [26, 'Released', 'ACJ · 3h 12m after posting'], [41, 'Cosigner docs complete', 'SC-26-0412'], [57, 'Check-in', 'SC-26-0377 · on time'], [72, 'Arraignment', 'bail set $2,500 · bondable'], [88, 'Court reminders sent', '47 clients · tomorrow\u2019s docket'], [103, 'Bond posted', 'Westmoreland · $10,000 · M. Kowalski'], [131, 'Exonerated', 'SC-25-1198 · collateral returned']];
+const FEED = pick('FEED', [[3, 'Bond posted', 'ACJ · $5,000 monetary · D. Hollis'], [14, 'Text received', '"my brother got picked up in carrick"'], [26, 'Released', 'ACJ · 3h 12m after posting'], [41, 'Cosigner docs complete', 'SC-26-0412'], [57, 'Check-in', 'SC-26-0377 · on time'], [72, 'Arraignment', 'bail set $2,500 · bondable'], [88, 'Court reminders sent', '47 clients · tomorrow\u2019s docket'], [103, 'Bond posted', 'Westmoreland · $10,000 · M. Kowalski'], [131, 'Exonerated', 'SC-25-1198 · collateral returned']]);
 
 const PLATES = [
   ['Intake', 'Arrested in Allegheny County? Intake is at the county jail on Second Avenue: fingerprints, photos and a warrant check. It takes hours, not minutes.', 'ACJ · 950 Second Ave · (412) 350-2000'],
@@ -106,7 +113,7 @@ const REVIEWS = [
   { t: 'Marie returned our truck title the same week the case closed. No chasing.', who: 'Frank S.', where: 'Butler' }
 ];
 
-const FAQ = [
+const FAQ = pick('FAQ', [
   ['Does everyone need a bail bondsman?', '<p>No. In Pennsylvania, bail can be ROR, ROR with conditions, unsecured, nominal or monetary. Only monetary bail requires money up front. And if the judge allowed a 10% cash deposit, you may be able to post that yourself. We\u2019ll tell you which applies.</p>'],
   ['How much does a bail bond cost in Pennsylvania?', '<p>There\u2019s no single statewide percentage. Premium rates are filed by each surety with the Pennsylvania Insurance Department. Steel City\u2019s premium is <b>10% of the bail amount, $100 minimum</b>, and it\u2019s non-refundable once the bond is posted.</p>'],
   ['Where is the Allegheny County Jail?', '<p>950 Second Avenue, Pittsburgh, PA 15219. Main line (412) 350-2000. Our Downtown office is a two-minute walk away and open 24 hours.</p>'],
@@ -117,7 +124,7 @@ const FAQ = [
   ['What does a cosigner owe?', '<p>The cosigner (indemnitor) promises the defendant goes to court. If they don\u2019t and the bond is forfeited, the cosigner can owe the full bail amount plus the costs of returning them to court.</p>'],
   ['Do you offer payment plans?', '<p>Yes, on approval. Typically a down payment and monthly installments on the premium, always in a written agreement you get a copy of.</p>'],
   ['Do I get the premium back?', '<p>No, the premium is the fee for the bond. Collateral, if any, is returned when the bond is exonerated.</p>']
-];
+]);
 
 const CREDITS = [
   ['bridge-night.jpg', 'Golden Arch', 'brunkfordbraun', 'CC BY-SA 2.0', 'https://www.flickr.com/photos/67961268@N00/1350579023'],
@@ -185,15 +192,15 @@ function initLocator(el) {
   const act = (r, s) => s[0] === 'go' ? `<a class="btn y sm" href="#/apply?d=${encodeURIComponent(r.first.split(' ')[0] + ' ' + r.last)}&b=${r.amt}&f=${encodeURIComponent(FAC[r.fac])}">Start bail</a>` : s[0] === 'hold' || s[0] === 'wait' ? `<a class="btn o sm" href="${TEL}">Call us</a>` : `<span class="small muted">No bond needed</span>`;
   function draw(list, label) {
     lab.textContent = label;
-    if (!list.length) { tb.innerHTML = `<tr><td colspan="6"><div class="loc-empty"><b class="h-s">No match in the demo roster.</b><p class="muted">Intake can take hours, and new bookings appear after arraignment. Call us and we'll check the live docket.</p><div><a class="btn y sm" href="${TEL}">Call ${PHONE}</a></div></div></td></tr>`; cards.innerHTML = tb.querySelector('td').innerHTML; return; }
+    if (!list.length) { tb.innerHTML = `<tr><td colspan="6"><div class="loc-empty"><b class="h-s">No match in the demo roster.</b><p class="muted">Intake can take hours, and new bookings appear after arraignment. Call us and we'll check the live docket.</p><div><a class="btn y sm" href="${TEL}">${tr('Call', 'Llame al')} ${PHONE}</a></div></div></td></tr>`; cards.innerHTML = tb.querySelector('td').innerHTML; return; }
     tb.innerHTML = list.map(r => { const s = statusOf(r); return `<tr>
-      <td class="nm"><b>${esc(r.last)}, ${esc(r.first)}</b><span>#${r.book} \u00b7 age ${r.age}</span></td>
+      <td class="nm"><b>${esc(r.last)}, ${esc(r.first)}</b><span>#${r.book} \u00b7 ${tr('age', 'edad')} ${r.age}</span></td>
       <td class="ch">${FAC[r.fac]}<small>${ago(r.mins)}</small></td>
       <td class="ch">${r.charges.map(c => `${esc(c[0])}<small>${esc(c[1])}</small>`).join('')}</td>
       <td class="bail">${s[2]}<small>${s[3]}</small></td>
       <td><span class="chip ${s[0]}">${s[1]}</span></td>
       <td class="act">${act(r, s)}</td></tr>`; }).join('');
-    cards.innerHTML = list.map(r => { const s = statusOf(r); return `<article><div class="k"><div><b>${esc(r.last)}, ${esc(r.first)}</b><div class="m">#${r.book} \u00b7 ${FAC[r.fac]} \u00b7 ${ago(r.mins)}</div></div><span class="chip ${s[0]}">${s[1]}</span></div><div class="small">${r.charges.map(c => esc(c[0])).join('; ')}</div><div class="k"><span class="num"><b>${s[2]}</b> <span class="muted small">${s[3]}</span></span>${act(r, s)}</div></article>`; }).join('');
+    cards.innerHTML = list.map(r => { const s = statusOf(r); return `<article><div class="k"><div><b>${esc(r.last)}, ${esc(r.first)}</b><div class="m">#${r.book} \u00b7 ${FAC[r.fac]} \u00b7 ${ago(r.mins)}</div></div><span class="chip ${s[0]}">${s[1]}</span></div><div class="small">${r.charges.map(c => esc(T(c[0]))).join('; ')}</div><div class="k"><span class="num"><b>${s[2]}</b> <span class="muted small">${s[3]}</span></span>${act(r, s)}</div></article>`; }).join('');
   }
   const recent = () => [...ROSTER].sort((a, b) => a.mins - b.mins).slice(0, full ? 12 : 5);
   form.addEventListener('submit', e => {
@@ -201,7 +208,8 @@ function initLocator(el) {
     const q = form.last.value.trim().toLowerCase(), f = form.first.value.trim().toLowerCase(), w = +form.when.value, fac = form.fac.value;
     if (!q && !fac) { draw(recent().filter(r => r.mins <= w), 'Most recent bookings'); return; }
     const res = ROSTER.filter(r => (!q || r.last.toLowerCase().startsWith(q)) && (!f || r.first.toLowerCase().startsWith(f)) && (!fac || r.fac === fac) && r.mins <= w);
-    draw(res, `${res.length} result${res.length === 1 ? '' : 's'}${q ? ` for \u201c${form.last.value.trim()}\u201d` : ''}`);
+    const n = res.length, quoted = q ? ` \u201c${form.last.value.trim()}\u201d` : '';
+    draw(res, tr(`${n} result${n === 1 ? '' : 's'}${q ? ' for' + quoted : ''}`, `${n} resultado${n === 1 ? '' : 's'}${q ? ' para' + quoted : ''}`));
   });
   draw(recent(), 'Most recent bookings');
 }
@@ -210,7 +218,7 @@ function initLocator(el) {
    PLATES + COST
    ====================================================================== */
 function initPlates(el) {
-  el.innerHTML = `<div class="plates">${PLATES.map((p, i) => `<article class="plate ${i === 2 ? 'hot' : ''}"><i class="rv1"></i><i class="rv2"></i><span class="label" style="color:var(--ink)">Step ${i + 1} of 4</span><div class="n">0${i + 1}</div><h3>${p[0]}</h3><p>${p[1]}</p><p class="spec">${p[2]}</p></article>`).join('')}</div>
+  el.innerHTML = `<div class="plates">${PLATES.map((p, i) => `<article class="plate ${i === 2 ? 'hot' : ''}"><i class="rv1"></i><i class="rv2"></i><span class="label" style="color:var(--ink)">${tr(`Step ${i + 1} of 4`, `Paso ${i + 1} de 4`)}</span><div class="n">0${i + 1}</div><h3>${p[0]}</h3><p>${p[1]}</p><p class="spec">${p[2]}</p></article>`).join('')}</div>
   ${el.dataset.full || true ? `<div class="bail-types">${TYPES.map(t => `<div><b>${t[0]}</b><p>${t[1]}</p></div>`).join('')}</div>` : ''}`;
 }
 function initCost(el) {
@@ -233,8 +241,8 @@ function initCost(el) {
     const best = st.dep ? 'dep' : 'us';
     opts.innerHTML = `
       <article class="opt"><div class="oh"><span class="label">A · Full cash</span></div><div class="ob"><span class="amt">${money(b)}</span><span class="back">Back at case end*</span><ul><li>Paid to the court, not us</li><li>Refund minus fines, costs and fees</li><li>Card payments via the state's PAePay portal</li></ul></div></article>
-      <article class="opt ${st.dep ? 'best' : 'na'}"><div class="oh"><span class="label">B · 10% deposit</span>${best === 'dep' ? '<span class="badge">Cheapest</span>' : ''}</div><div class="ob"><span class="amt">${st.dep ? money(dep) : '\u2014'}</span><span class="back">${st.dep ? 'Mostly back at case end*' : 'Only if the judge allowed it'}</span><ul><li>Posted with the court</li><li>Defendant owes the full ${money(b)} on a missed date</li><li>${st.dep ? 'We\u2019ll tell you to do this, if you can cover it' : 'Toggle on if it\u2019s on the bail order'}</li></ul></div></article>
-      <article class="opt us"><div class="oh"><span class="label">C · Steel City bond</span>${best === 'us' ? '<span class="badge">Least today</span>' : ''}</div><div class="ob"><span class="amt">${money(p)}</span><span class="back">Premium, non-refundable</span><ul><li>We post the full ${money(b)}</li><li>Cosigner signs the indemnity agreement</li><li>${b >= 25000 ? 'Collateral likely at this amount' : 'Usually no collateral at this amount'}</li></ul></div></article>`;
+      <article class="opt ${st.dep ? 'best' : 'na'}"><div class="oh"><span class="label">B · 10% deposit</span>${best === 'dep' ? '<span class="badge">Cheapest</span>' : ''}</div><div class="ob"><span class="amt">${st.dep ? money(dep) : '\u2014'}</span><span class="back">${st.dep ? 'Mostly back at case end*' : 'Only if the judge allowed it'}</span><ul><li>Posted with the court</li><li>${tr(`Defendant owes the full ${money(b)} on a missed date`, `Si falta a una fecha, el acusado debe los ${money(b)} completos`)}</li><li>${st.dep ? 'We\u2019ll tell you to do this, if you can cover it' : 'Toggle on if it\u2019s on the bail order'}</li></ul></div></article>
+      <article class="opt us"><div class="oh"><span class="label">C · Steel City bond</span>${best === 'us' ? '<span class="badge">Least today</span>' : ''}</div><div class="ob"><span class="amt">${money(p)}</span><span class="back">Premium, non-refundable</span><ul><li>${tr(`We post the full ${money(b)}`, `Pagamos los ${money(b)} completos`)}</li><li>Cosigner signs the indemnity agreement</li><li>${b >= 25000 ? 'Collateral likely at this amount' : 'Usually no collateral at this amount'}</li></ul></div></article>`;
     plan.hidden = !st.plan;
     if (st.plan) { const down = Math.max(100, Math.round(p * 0.3)), rest = p - down, mo = rest > 0 ? rest / 4 : 0; plan.innerHTML = `<div><span class="label">Down today</span><b>${money(down)}</b></div><div><span class="label">Monthly</span><b>${mo ? money(mo, true) : '\u2014'}</b></div><div><span class="label">Term</span><b>${mo ? '4 months' : 'Paid in full'}</b></div><div><span class="label">Total premium</span><b>${money(p)}</b></div>`; }
     $$('.presets button', el).forEach(x => x.setAttribute('aria-pressed', +x.dataset.v === b));
@@ -276,15 +284,15 @@ function initTTS(el) {
   });
   const flow = [
     async () => say('Steel City Bail here, 24/7. Who\u2019s in custody? Their full name is fine.'),
-    async (v) => { ctx.name = v; return say(`Got it: ${v.split(' ')[0]}. Which county were they arrested in?`, ['Allegheny', 'Westmoreland', 'Washington', 'Beaver', 'Butler', 'Not sure']); },
+    async (v) => { ctx.name = v; return say(tr(`Got it: ${v.split(' ')[0]}. Which county were they arrested in?`, `Entendido: ${v.split(' ')[0]}. ¿En qué condado lo arrestaron?`),['Allegheny', 'Westmoreland', 'Washington', 'Beaver', 'Butler', 'Not sure']); },
     async (v) => { ctx.county = v; return say('Do you know the bail amount yet?', ['Not yet', '$1,000', '$2,500', '$5,000', '$10,000+']); },
     async (v) => {
       const n = +v.replace(/\D/g, '');
       if (!n) await say('No problem. Bail is set at the preliminary arraignment, often within hours. We\u2019ll watch the docket for you.', [], 1100);
-      else await say(`On ${money(n)} our premium would be ${money(premiumOf(n))}. If the judge allowed a 10% deposit, posting it yourself is ${money(Math.ceil(n * .1))} and mostly comes back. We\u2019ll check which applies.`, [], 1300);
+      else await say(tr(`On ${money(n)} our premium would be ${money(premiumOf(n))}. If the judge allowed a 10% deposit, posting it yourself is ${money(Math.ceil(n * .1))} and mostly comes back. We\u2019ll check which applies.`, `Con ${money(n)}, nuestra prima ser\u00eda de ${money(premiumOf(n))}. Si el juez permiti\u00f3 un dep\u00f3sito del 10%, pagarlo usted mismo cuesta ${money(Math.ceil(n * .1))} y casi todo se devuelve. Revisaremos cu\u00e1l aplica.`), [], 1300);
       return say('Last thing: your name, and how are you related?', ['I\u2019m their mom', 'Partner', 'Friend']);
     },
-    async (v) => { ctx.me = v; window.traceDemo && traceDemo.notify('text', { 'In custody': ctx.name, County: ctx.county, From: ctx.me }); await say(`Thanks. Tony is on duty and will call you from ${PHONE} within about 10 minutes. Reply STOP to opt out.`, [], 1100); add('sys', 'Demo conversation \u00b7 no texts are sent'); qk.innerHTML = '<button type="button" data-r="1">Restart demo</button>'; }
+    async (v) => { ctx.me = v; window.traceDemo && traceDemo.notify('text', { 'In custody': ctx.name, County: ctx.county, From: ctx.me }); await say(tr(`Thanks. Tony is on duty and will call you from ${PHONE} within about 10 minutes. Reply STOP to opt out.`, `Gracias. Tony está de turno y le llamará desde el ${PHONE} en unos 10 minutos. Responda STOP para no recibir más mensajes.`), [], 1100); add('sys', 'Demo conversation \u00b7 no texts are sent'); qk.innerHTML = '<button type="button" data-r="1">Restart demo</button>'; }
   ];
   const send = async (v) => {
     v = v.trim(); if (!v) return;
@@ -294,8 +302,8 @@ function initTTS(el) {
     add('me', v); inp.value = ''; await flow[step](v); step++;
   };
   form.addEventListener('submit', e => { e.preventDefault(); send(inp.value); });
-  qk.addEventListener('click', e => { const b = e.target.closest('button'); if (b) send(b.textContent); });
-  add('sys', 'Today ' + clock()); add('me', 'START');
+  qk.addEventListener('click', e => { const b = e.target.closest('button'); if (b) send(b.dataset.r ? 'Restart demo' : b.textContent); });
+  add('sys', tr('Today ', 'Hoy ') + clock()); add('me', 'START');
   flow[0]().then(() => { step = 1; if (pendingName) { const n = pendingName; pendingName = ''; send(n); } });
   el._send = send;
 }
@@ -326,20 +334,20 @@ function initPortal(el) {
     const done = docs.filter(d => d.st === 'done').length, pct = Math.round(done / docs.length * 100);
     dash.innerHTML = `<div>
       <div class="case-hd"><div><span class="label">Defendant</span><b>Daniel Novak</b></div><div><span class="label">Bail</span><b>$2,500</b></div><div><span class="label">Type</span><b>Monetary</b></div><div><span class="label">Status</span><b><span class="chip ok">Released</span></b></div></div>
-      <div style="display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap"><h3 class="h-m">Document checklist</h3><span class="num small">${done}/${docs.length} complete</span></div>
+      <div style="display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap"><h3 class="h-m">Document checklist</h3><span class="num small">${done}/${docs.length} ${tr('complete', 'completos')}</span></div>
       <div class="progress"><div class="bar"><i style="width:${pct}%"></i></div><span class="num small">${pct}%</span></div>
-      <div class="docs">${docs.map((d, i) => `<div class="doc is-${d.st}"><span class="box">${d.st === 'done' ? '\u2713' : d.st === 'review' ? '\u2022' : ''}</span><div><b>${d.n}</b><small>${d.st === 'done' ? 'Received ' + d.when : d.st === 'review' ? 'Under review \u00b7 ' + (d.file ? esc(d.file) : 'uploaded ' + d.when) : d.s}</small></div>${d.st === 'need' ? `<label class="btn sm y up">Upload<input type="file" data-i="${i}" aria-label="Upload ${d.n}"></label>` : d.st === 'review' ? '<span class="chip wait">Review</span>' : '<span class="chip ok">Done</span>'}</div>`).join('')}</div>
+      <div class="docs">${docs.map((d, i) => `<div class="doc is-${d.st}"><span class="box">${d.st === 'done' ? '\u2713' : d.st === 'review' ? '\u2022' : ''}</span><div><b>${d.n}</b><small>${d.st === 'done' ? tr('Received ', 'Recibido ') + md(d.when) : d.st === 'review' ? tr('Under review \u00b7 ', 'En revisi\u00f3n \u00b7 ') + (d.file ? esc(d.file) : tr('uploaded ', 'subido ') + md(d.when)) : d.s}</small></div>${d.st === 'need' ? `<label class="btn sm y up">Upload<input type="file" data-i="${i}" aria-label="${tr('Upload', 'Subir')} ${T(d.n)}"></label>` : d.st === 'review' ? '<span class="chip wait">Review</span>' : '<span class="chip ok">Done</span>'}</div>`).join('')}</div>
     </div>
     <div>
       <div class="money"><div class="r"><span>Premium (10%)</span><span>$250.00</span></div><div class="r"><span>Paid Oct 12</span><span>\u2212$150.00</span></div><div class="r"><span>Balance \u00b7 due Nov 12</span><span>$100.00</span></div></div>
       <div style="display:grid;gap:8px;margin-bottom:22px"><a class="btn block" href="#/pay">Pay balance</a><button type="button" class="btn o block ics">Add court date to calendar</button></div>
       <span class="label" style="display:block;margin-bottom:10px">Next court date</span>
-      <div class="note" style="margin-bottom:22px"><div class="h"><span>Preliminary hearing</span><span>${court.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}</span></div><p><b>${court.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })}, 9:00 a.m.</b><br>Pittsburgh Municipal Court, 660 First Ave</p></div>
+      <div class="note" style="margin-bottom:22px"><div class="h"><span>Preliminary hearing</span><span>${court.toLocaleDateString(LOC, { month: 'short', day: 'numeric' })}</span></div><p><b>${court.toLocaleDateString(LOC, { weekday: 'long', month: 'long', day: 'numeric' })}, 9:00 a.m.</b><br>Pittsburgh Municipal Court, 660 First Ave</p></div>
       <span class="label" style="display:block;margin-bottom:10px">Messages</span>
       <div class="inbox"><div class="note"><div class="h"><span>Ana Ruiz</span><span>Today</span></div><p>Hi! Just need a recent pay stub to finish your file. A photo is fine.</p></div><div class="note"><div class="h"><span>Marie Kowalski</span><span>Oct 13</span></div><p>Got the F-150 title, thank you. It's logged in our trust file and comes back when the bond is exonerated.</p></div></div>
     </div>`;
     $$('input[type=file]', dash).forEach(inp => inp.addEventListener('change', () => { const f = inp.files[0]; if (!f) return; const d = docs[+inp.dataset.i]; d.st = 'review'; d.file = f.name; render(); toast('Uploaded for review (demo: the file stayed on your device).'); }));
-    $('.ics', dash).addEventListener('click', () => downloadICS({ title: 'Court: Daniel Novak, preliminary hearing', start: court, mins: 120, location: 'Pittsburgh Municipal Court, 660 First Ave, Pittsburgh, PA 15219', desc: 'Arrive 30 minutes early with photo ID. Steel City Bail ' + PHONE, alarms: [1440, 120] }, 'court-date.ics'));
+    $('.ics', dash).addEventListener('click', () => downloadICS({ title: tr('Court: Daniel Novak, preliminary hearing', 'Corte: Daniel Novak, audiencia preliminar'), start: court, mins: 120, location: 'Pittsburgh Municipal Court, 660 First Ave, Pittsburgh, PA 15219', desc: tr('Arrive 30 minutes early with photo ID. Steel City Bail ', 'Llegue 30 minutos antes con identificación con foto. Steel City Bail ') + PHONE, alarms: [1440, 120] }, 'court-date.ics'));
   }
   login.addEventListener('submit', e => {
     e.preventDefault();
@@ -369,7 +377,7 @@ function initDir(el) {
   const map = makeMap($('.map', el)); if (map) layer = L.layerGroup().addTo(map);
   function draw() {
     const list = PLACES.filter(p => t === 'all' || p.type === t);
-    items.innerHTML = list.map(p => `<button type="button" class="place" data-id="${p.id}" aria-current="false"><span class="k"><b>${esc(p.name)}</b><span class="cty">${p.type} \u00b7 ${p.county}</span></span><p>${esc(p.addr)}</p><p class="muted">${esc(p.note)}</p><span class="acts"><a href="${dirUrl(p)}" target="_blank" rel="noopener">Directions</a>${p.phone ? `<a href="tel:+1${p.phone.replace(/\D/g, '')}">${esc(p.phone)}</a>` : ''}</span></button>`).join('');
+    items.innerHTML = list.map(p => `<button type="button" class="place" data-id="${p.id}" aria-current="false"><span class="k"><b>${esc(p.name)}</b><span class="cty">${T(p.type)} \u00b7 ${p.county}</span></span><p>${esc(p.addr)}</p><p class="muted">${esc(p.note)}</p><span class="acts"><a href="${dirUrl(p)}" target="_blank" rel="noopener">Directions</a>${p.phone ? `<a href="tel:+1${p.phone.replace(/\D/g, '')}">${esc(p.phone)}</a>` : ''}</span></button>`).join('');
     if (!map) return; layer.clearLayers(); mk = {};
     list.forEach(p => { mk[p.id] = L.marker(p.ll, { icon: mkIcon(p.type), title: p.name }).bindPopup(pop(p)).on('click', () => sel(p.id, false)).addTo(layer); });
     map.fitBounds(L.latLngBounds(list.map(p => p.ll)).pad(.15), { maxZoom: 14 });
@@ -389,25 +397,25 @@ function initDir(el) {
    ====================================================================== */
 function initWanted(el) {
   const lim = +el.dataset.limit || 99;
-  el.innerHTML = `<div class="skip-warn"><b>Fictional entries</b><span>AI-generated faces · not real people · concept demo only</span><span>Never approach. Call ${PHONE} or 911.</span></div>
-  <div class="board-grid">${WANTED.slice(0, lim).map(w => `<article class="poster"><div class="top"><b>FTA</b><span>Since ${w.since}</span></div><div class="ph"><span class="ruler"></span><img src="${w.img}" alt="AI-generated portrait for fictional entry ${w.name}" loading="lazy"><span class="ai">AI face \u00b7 fictional</span></div>
+  el.innerHTML = `<div class="skip-warn"><b>Fictional entries</b><span>AI-generated faces · not real people · concept demo only</span><span>${tr(`Never approach. Call ${PHONE} or 911.`, `Nunca se acerque. Llame al ${PHONE} o al 911.`)}</span></div>
+  <div class="board-grid">${WANTED.slice(0, lim).map(w => `<article class="poster"><div class="top"><b>FTA</b><span>${tr('Since', 'Desde')} ${md(w.since)}</span></div><div class="ph"><span class="ruler"></span><img src="${w.img}" alt="${tr('AI-generated portrait for fictional entry', 'Retrato generado con IA de la entrada ficticia')} ${w.name}" loading="lazy"><span class="ai">AI face \u00b7 fictional</span></div>
     <div class="bd"><h3>${w.name}</h3><dl><dt>Age</dt><dd>${w.age}</dd><dt>Missed</dt><dd>${w.fta}</dd><dt>Charge</dt><dd>${w.ch}</dd><dt>Bond</dt><dd class="num">${money(w.bond)}</dd><dt>Last seen</dt><dd>${w.area}</dd></dl>
     <div class="rw"><div><span>Reward up to</span><br><b>${money(w.reward)}</b></div><a class="btn sm" href="#/wanted" data-tip="${esc(w.name)}">Send tip</a></div></div></article>`).join('')}</div>`;
   $$('[data-tip]', el).forEach(a => a.addEventListener('click', () => { setTimeout(() => { const s = $('#tip-who'); if (s) { s.value = a.dataset.tip; $('#tipf').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); } }, 120); }));
 }
 function initTeam(el) {
-  el.innerHTML = `<div class="team">${TEAM.map(a => `<article class="agent"><div class="ph"><img src="${a.img}" alt="Portrait of ${a.name}" loading="lazy"></div><div class="bd"><h3>${a.name}</h3><span class="role">${a.role}</span><p>${a.bio}</p><div class="kv"><span>Since ${a.since}</span><span>${a.from}</span></div>${el.dataset.full ? `<div class="kv"><span>Languages</span><span>${a.langs}</span></div>` : ''}</div></article>`).join('')}</div>`;
+  el.innerHTML = `<div class="team">${TEAM.map(a => `<article class="agent"><div class="ph"><img src="${a.img}" alt="${tr('Portrait of', 'Retrato de')} ${a.name}" loading="lazy"></div><div class="bd"><h3>${a.name}</h3><span class="role">${a.role}</span><p>${a.bio}</p><div class="kv"><span>${tr('Since', 'Desde')} ${a.since}</span><span>${a.from}</span></div>${el.dataset.full ? `<div class="kv"><span>Languages</span><span>${a.langs}</span></div>` : ''}</div></article>`).join('')}</div>`;
 }
 function initReviews(el) {
   const lim = +el.dataset.limit || 99;
-  el.innerHTML = `${lim > 50 ? `<div class="score" style="margin-bottom:var(--gap)"><b>4.9</b><div><span class="label">Sample rating</span><p class="small">${REVIEWS.length} sample reviews \u00b7 fictional</p></div></div>` : ''}<div class="reviews">${REVIEWS.slice(0, lim).map(r => `<article class="rv ${r.big ? 'big' : ''}"><div class="h"><span class="stars" aria-label="5 out of 5">\u2605\u2605\u2605\u2605\u2605</span><span class="sample">Sample</span></div><blockquote>\u201c${r.t}\u201d</blockquote><div class="who"><span>${r.who}</span><span>${r.where}</span></div></article>`).join('')}</div>`;
+  el.innerHTML = `${lim > 50 ? `<div class="score" style="margin-bottom:var(--gap)"><b>4.9</b><div><span class="label">Sample rating</span><p class="small">${REVIEWS.length} ${tr('sample reviews \u00b7 fictional', 'rese\u00f1as de muestra \u00b7 ficticias')}</p></div></div>` : ''}<div class="reviews">${REVIEWS.slice(0, lim).map(r => `<article class="rv ${r.big ? 'big' : ''}"><div class="h"><span class="stars" aria-label="${tr('5 out of 5', '5 de 5')}">\u2605\u2605\u2605\u2605\u2605</span><span class="sample">Sample</span></div><blockquote>\u201c${T(r.t)}\u201d</blockquote><div class="who"><span>${r.who}</span><span>${r.where}</span></div></article>`).join('')}</div>`;
 }
 function initFaq(el) {
   const lim = +el.dataset.limit || 99;
   el.innerHTML = `<div class="faq">${FAQ.slice(0, lim).map(([q, a], i) => `<details ${i === 0 ? 'open' : ''}><summary><span class="n">Q.${String(i + 1).padStart(2, '0')}</span><h3>${q}</h3><i aria-hidden="true"></i></summary><div class="a">${a}</div></details>`).join('')}</div>`;
 }
 function initOffices(el) {
-  el.innerHTML = `<div class="offices">${PLACES.filter(p => p.type === 'office').map(o => `<article class="office"><div class="ph"><img src="${o.img}" alt="" loading="lazy"></div><div class="bd"><span class="label">${o.county} County</span><h3>${o.name.split('\u00b7')[1].trim()}</h3><address>${esc(o.addr)}</address><dl>${o.hours.map(([d, t]) => `<dt>${d}</dt><dd>${t}</dd>`).join('')}</dl><p class="small muted">${o.note}</p><div class="acts"><a class="lnk" href="${dirUrl(o)}" target="_blank" rel="noopener">Directions</a><a class="lnk" href="tel:+1${o.phone.replace(/\D/g, '')}">${o.phone}</a></div></div></article>`).join('')}</div>`;
+  el.innerHTML = `<div class="offices">${PLACES.filter(p => p.type === 'office').map(o => `<article class="office"><div class="ph"><img src="${o.img}" alt="" loading="lazy"></div><div class="bd"><span class="label">${tr(`${o.county} County`, `Condado de ${o.county}`)}</span><h3>${o.name.split('\u00b7')[1].trim()}</h3><address>${esc(o.addr)}</address><dl>${o.hours.map(([d, t]) => `<dt>${d}</dt><dd>${t}</dd>`).join('')}</dl><p class="small muted">${o.note}</p><div class="acts"><a class="lnk" href="${dirUrl(o)}" target="_blank" rel="noopener">Directions</a><a class="lnk" href="tel:+1${o.phone.replace(/\D/g, '')}">${o.phone}</a></div></div></article>`).join('')}</div>`;
 }
 
 /* ======================================================================
@@ -453,7 +461,7 @@ function initApply() {
   cv.addEventListener('pointerdown', e => { down = true; last = pt(e); cv.setPointerCapture(e.pointerId); });
   cv.addEventListener('pointermove', e => { if (!down) return; const p = pt(e), v = Math.hypot(p.x - last.x, p.y - last.y) / Math.max(1, p.t - last.t); ctx.lineWidth = Math.max(1.3, 3.4 - v * 1.5); ctx.beginPath(); ctx.moveTo(last.x, last.y); ctx.lineTo(p.x, p.y); ctx.stroke(); last = p; if (!drawn) { drawn = true; stamp(); sync(); } });
   ['pointerup', 'pointercancel'].forEach(t => cv.addEventListener(t, () => down = false));
-  const stamp = () => $('#sig-stamp').textContent = 'SIGNED ' + new Date().toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short' }).toUpperCase();
+  const stamp = () => $('#sig-stamp').textContent = tr('SIGNED ', 'FIRMADO ') + new Date().toLocaleString(LOC, { dateStyle: 'medium', timeStyle: 'short' }).toUpperCase();
   $('#sig-clear').addEventListener('click', () => { ctx.clearRect(0, 0, cv.width, cv.height); drawn = false; $('#sig-name').value = ''; $('#sig-preview').innerHTML = '&nbsp;'; $('#sig-stamp').textContent = ''; sync(); });
   $$('[data-sig]').forEach(b => b.addEventListener('click', () => { sigMode = b.dataset.sig; $$('[data-sig]').forEach(x => x.setAttribute('aria-pressed', x === b)); $('#sig-draw').hidden = sigMode !== 'draw'; $('#sig-type').hidden = sigMode !== 'type'; if (sigMode === 'draw') size(); sync(); }));
   $('#sig-name').addEventListener('input', e => { $('#sig-preview').textContent = e.target.value || '\u00a0'; if (e.target.value.trim().length > 3) stamp(); });
@@ -461,7 +469,7 @@ function initApply() {
   $('#ap-submit').addEventListener('click', () => {
     const bad = Object.entries(secOk).filter(([, f]) => !f()).map(([k]) => k);
     if (bad.length) {
-      $('#ap-err').textContent = `Still needed: ${bad.map(k => ({ def: 'A', you: 'B', id: 'C', sign: 'D' })[k]).join(', ')}`;
+      $('#ap-err').textContent = `${tr('Still needed:', 'Falta completar:')} ${bad.map(k => ({ def: 'A', you: 'B', id: 'C', sign: 'D' })[k]).join(', ')}`;
       const s = $(`.wo-sec[data-s=${bad[0]}]`); s.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
       $$('[required]', s).forEach(i => { if (!i.value.trim()) i.classList.add('bad'); });
       return;
@@ -472,7 +480,7 @@ function initApply() {
     $('#ap-done').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
   });
   $('#ap-restart').addEventListener('click', () => { form.reset(); Object.keys(files).forEach(k => delete files[k]); $$('.pv,.pv-l', form).forEach(n => n.remove()); $('#sig-clear').click(); form.hidden = false; $('.wo-side').hidden = false; $('#ap-done').hidden = true; sync(); });
-  initApply.prefill = (q) => { if (q.d) { const [f, ...l] = q.d.split(' '); $('#d-first').value = f; $('#d-last').value = l.join(' '); } if (q.b) $('#d-bail').value = '$' + (+q.b).toLocaleString('en-US'); if (q.f) $('#d-jail').value = q.f; sync(); };
+  initApply.prefill = (q) => { if (q.d) { const [f, ...l] = q.d.split(' '); $('#d-first').value = f; $('#d-last').value = l.join(' '); } if (q.b) $('#d-bail').value = '$' + (+q.b).toLocaleString('en-US'); if (q.f) $('#d-jail').value = T(q.f); sync(); };
   sync();
 }
 
@@ -485,7 +493,7 @@ const luhn = (n) => { let s = 0, alt = false; for (let i = n.length - 1; i >= 0;
 function initPay() {
   const f = $('#payf'), card = $('#p-card'), exp = $('#p-exp'), amt = $('#p-amt'), bi = $('#p-brand i'), tape = $('#tape');
   const tapeHTML = (paid) => { const a = parseFloat(amt.value) || 0, typ = $('input[name=pw]:checked', f).value, n = card.value.replace(/\D/g, ''); return `<p class="c"><b>Steel City Bail Bonds</b><br>917 Fort Pitt Blvd \u00b7 Pittsburgh PA</p><hr>
-    <div class="r"><span>DATE</span><span class="dots"></span><span>${new Date().toLocaleDateString('en-US')}</span></div><div class="r"><span>TIME</span><span class="dots"></span><span>${clock()}</span></div><div class="r"><span>CASE</span><span class="dots"></span><span>${esc($('#p-ref').value || '\u2014')}</span></div><div class="r"><span>TYPE</span><span class="dots"></span><span>${typ.toUpperCase()}</span></div>${n.length > 4 ? `<div class="r"><span>CARD</span><span class="dots"></span><span>\u2022\u2022\u2022\u2022 ${n.slice(-4)}</span></div>` : ''}<div class="r"><span>FEE</span><span class="dots"></span><span>$0.00</span></div><hr>
+    <div class="r"><span>DATE</span><span class="dots"></span><span>${new Date().toLocaleDateString(LOC)}</span></div><div class="r"><span>TIME</span><span class="dots"></span><span>${clock()}</span></div><div class="r"><span>CASE</span><span class="dots"></span><span>${esc($('#p-ref').value || '\u2014')}</span></div><div class="r"><span>TYPE</span><span class="dots"></span><span>${T(typ).toUpperCase()}</span></div>${n.length > 4 ? `<div class="r"><span>CARD</span><span class="dots"></span><span>\u2022\u2022\u2022\u2022 ${n.slice(-4)}</span></div>` : ''}<div class="r"><span>FEE</span><span class="dots"></span><span>$0.00</span></div><hr>
     <div class="r tot"><span>TOTAL</span><span class="dots"></span><span>${money(a, true)}</span></div><hr><p class="c">${paid ? '*** APPROVED \u00b7 DEMO ***<br>NO CARD WAS CHARGED' : 'AWAITING PAYMENT'}</p>`; };
   const sync = () => tape.innerHTML = tapeHTML(false);
   f.addEventListener('input', e => { e.target.classList.remove('bad'); sync(); });
@@ -493,7 +501,7 @@ function initPay() {
   card.addEventListener('input', () => { const d = card.value.replace(/\D/g, '').slice(0, 19), b = brandOf(d); card.value = b === 'amex' ? d.replace(/^(\d{0,4})(\d{0,6})(\d{0,5}).*/, (m, a, c, e) => [a, c, e].filter(Boolean).join(' ')) : d.replace(/(.{4})/g, '$1 ').trim(); if (b) { bi.style.setProperty('--c', BR[b][0]); bi.style.setProperty('--u', `url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/${BR[b][1]}.svg)`); } else bi.style.removeProperty('--c'); });
   exp.addEventListener('input', () => { const d = exp.value.replace(/\D/g, '').slice(0, 4); exp.value = d.length > 2 ? d.slice(0, 2) + ' / ' + d.slice(2) : d; });
   amt.addEventListener('blur', () => { const v = parseFloat(amt.value.replace(/[^\d.]/g, '')); if (v) amt.value = v.toFixed(2); sync(); });
-  $$('.wallet').forEach(w => w.addEventListener('click', () => toast(`Demo: the ${w.dataset.wallet} sheet would open here.`)));
+  $$('.wallet').forEach(w => w.addEventListener('click', () => toast(tr(`Demo: the ${w.dataset.wallet} sheet would open here.`, `Demo: aquí se abriría ${w.dataset.wallet}.`))));
   f.addEventListener('submit', e => {
     e.preventDefault(); const num = card.value.replace(/\D/g, ''), [mm, yy] = exp.value.split('/').map(s => +s.trim()), bad = [];
     if (!$('#p-ref').value.trim()) bad.push($('#p-ref')); if (!(parseFloat(amt.value) > 0)) bad.push(amt); if (!$('#p-name').value.trim()) bad.push($('#p-name'));
@@ -518,8 +526,8 @@ function initCheckin() {
     e.preventDefault(); const bad = ['#ci-case', '#ci-dob'].map(s => $(s)).filter(i => !i.value.trim()); bad.forEach(i => i.classList.add('bad'));
     if (bad.length || !$('#ci-ok').checked) { $('#ci-err').textContent = bad.length ? 'Case ID and date of birth are required.' : 'Please confirm the statement.'; return; }
     $('#ci-err').textContent = ''; const nx = new Date(); nx.setDate(nx.getDate() + 7);
-    const flags = [$('input[name=addr]:checked', f).value === 'n' && 'ADDRESS CHANGE', $('input[name=pol]:checked', f).value === 'y' && 'POLICE CONTACT', $('input[name=crt]:checked', f).value === 'n' && 'NEEDS COURT INFO'].filter(Boolean);
-    $('#ci-tape').innerHTML = `<p class="c"><b>Check-in received</b><br>Demo \u00b7 nothing sent</p><hr><div class="r"><span>CASE</span><span class="dots"></span><span>${esc($('#ci-case').value.toUpperCase())}</span></div><div class="r"><span>TIME</span><span class="dots"></span><span>${new Date().toLocaleString('en-US', { dateStyle: 'short', timeStyle: 'short' })}</span></div><div class="r"><span>STATUS</span><span class="dots"></span><span>ON TIME</span></div><div class="r"><span>FLAGS</span><span class="dots"></span><span>${flags.length ? flags.join(', ') : 'NONE'}</span></div><hr><div class="r tot"><span>NEXT DUE</span><span class="dots"></span><span>${nx.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}</span></div><hr><p class="small" style="font-family:var(--f-body)">${flags.length ? 'Ana will call you today about the items flagged above.' : 'All clear. See you next week.'}</p>`;
+    const flags = [$('input[name=addr]:checked', f).value === 'n' && tr('ADDRESS CHANGE', 'CAMBIO DE DIRECCIÓN'), $('input[name=pol]:checked', f).value === 'y' && tr('POLICE CONTACT', 'CONTACTO CON POLICÍA'), $('input[name=crt]:checked', f).value === 'n' && tr('NEEDS COURT INFO', 'NECESITA DATOS DE CORTE')].filter(Boolean);
+    $('#ci-tape').innerHTML = `<p class="c"><b>Check-in received</b><br>Demo \u00b7 nothing sent</p><hr><div class="r"><span>CASE</span><span class="dots"></span><span>${esc($('#ci-case').value.toUpperCase())}</span></div><div class="r"><span>TIME</span><span class="dots"></span><span>${new Date().toLocaleString(LOC, { dateStyle: 'short', timeStyle: 'short' })}</span></div><div class="r"><span>STATUS</span><span class="dots"></span><span>ON TIME</span></div><div class="r"><span>FLAGS</span><span class="dots"></span><span>${flags.length ? flags.join(', ') : 'NONE'}</span></div><hr><div class="r tot"><span>NEXT DUE</span><span class="dots"></span><span>${nx.toLocaleDateString(LOC, { month: 'short', day: 'numeric' })}</span></div><hr><p class="small" style="font-family:var(--f-body)">${flags.length ? 'Ana will call you today about the items flagged above.' : 'All clear. See you next week.'}</p>`;
     window.traceDemo && traceDemo.notify('checkin', { Case: $('#ci-case').value.toUpperCase(), 'Date of birth': $('#ci-dob').value, 'Same address': (f.querySelector('input[name=addr]:checked')||{}).value, 'New address': ($('#ci-newaddr input')||{}).value, 'Same employer': (f.querySelector('input[name=emp]:checked')||{}).value, 'Police contact': (f.querySelector('input[name=pol]:checked')||{}).value, 'Knows court date': (f.querySelector('input[name=crt]:checked')||{}).value, Flags: flags.join(', ') || 'None', Note: ($('#ci-note')||{}).value });
     f.reset(); $('#ci-newaddr').hidden = true; $('#ci-tape').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
   });
@@ -543,7 +551,7 @@ function route() {
   Object.entries(INIT).forEach(([s, fn]) => $$(s, page).forEach(el => { if (!el.dataset.ready) { el.dataset.ready = 1; el.dataset.uid = ++uid; fn(el); } }));
   if (key === 'apply' && qs) initApply.prefill(Object.fromEntries(new URLSearchParams(qs)));
   if (key === 'text' && pendingName) { const t = $('.js-tts', page); if (t._send) { const n = pendingName; pendingName = ''; t._send(n); } }
-  document.title = key === 'home' ? TITLES.home : `${TITLES[key]} \u00b7 Steel City Bail`;
+  document.title = key === 'home' ? T(TITLES.home) : `${T(TITLES[key])} \u00b7 Steel City Bail`;
   $$('.nav a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#/' + key));
   closeDrawer(); if (!first) scrollTo(0, 0); first = false;
   requestAnimationFrame(() => { maps.forEach(m => m.invalidateSize()); reveal(page); });

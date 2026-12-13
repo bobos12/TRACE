@@ -12,6 +12,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Herr+Von+Muellerhoff&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
 <link rel="stylesheet" href="/demos/steel-city/assets/site.css">
+<script src="/demos/steel-city/assets/i18n-es.js"></script>
+<script src="/demos/steel-city/assets/i18n.js"></script>
 </head>
 <body>
 <span aria-hidden="true" style="position:absolute;left:-9999px;top:0;font-family:'Herr Von Muellerhoff',cursive">Signature</span>
@@ -30,7 +32,7 @@
 <div class="topbar">
   <div class="wrap">
     <span class="live"><i class="sq" aria-hidden="true"></i><span>Bondsman on duty · Downtown, 2 blocks from ACJ</span></span>
-    <div class="r"><span class="hm">Allegheny · Westmoreland · Washington · Beaver · Butler</span><a href="tel:+17015189640">(701) 518-9640</a></div>
+    <div class="r"><span class="hm">Allegheny · Westmoreland · Washington · Beaver · Butler</span><a href="tel:+17015189640">(701) 518-9640</a><span class="lang-sw" role="group" aria-label="Language / Idioma" data-no-i18n><button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="true">EN</button><button type="button" data-lang="es" lang="es" aria-label="Español" aria-pressed="false">ES</button></span></div>
   </div>
 </div>
 
@@ -38,12 +40,12 @@
   <div class="wrap">
     <a class="brand" href="#/" aria-label="Steel City Bail, home"><svg aria-hidden="true"><use href="#logo"/></svg><span class="wm"><b>Steel City Bail</b><small>Bail bonds · Pittsburgh, PA</small></span></a>
     <nav class="nav" aria-label="Main">
-      <a href="#/locate">Inmate search</a>
-      <a href="#/how">How it works</a>
+      <a href="#/locate" data-i18n="nav-locate">Inmate search</a>
+      <a href="#/how" data-i18n="nav-how">How it works</a>
       <a href="#/cost">Cost</a>
-      <a href="#/cosigner">Cosigner portal</a>
+      <a href="#/cosigner" data-i18n="nav-cosigner">Cosigner portal</a>
       <a href="#/jails">Jails</a>
-      <a href="#/wanted">Skip board</a>
+      <a href="#/wanted" data-i18n="nav-wanted">Skip board</a>
       <a href="#/pay">Pay</a>
     </nav>
     <div class="hdr-cta">
@@ -76,7 +78,7 @@
     <a href="#/faq"><small>13</small>FAQ</a>
     <a href="#/offices"><small>14</small>Offices</a>
   </nav>
-  <div class="d-cta"><a class="btn y block" href="tel:+17015189640"><svg><use href="#i-phone"/></svg>Call (701) 518-9640</a><a class="btn o inv block" href="#/text"><svg><use href="#i-sms"/></svg>Text to start</a></div>
+  <div class="d-cta"><a class="btn y block" href="tel:+17015189640"><svg><use href="#i-phone"/></svg>Call (701) 518-9640</a><a class="btn o inv block" href="#/text"><svg><use href="#i-sms"/></svg>Text to start</a><span class="d-lang" data-no-i18n><a href="?lang=es" data-lang="es" lang="es">Ver en español</a><a href="?lang=en" data-lang="en" lang="en" hidden>View in English</a></span></div>
 </div>
 
 <main id="main" tabindex="-1">
@@ -329,7 +331,7 @@
         <p class="small muted">Demo: files stay in your browser and are never uploaded.</p>
       </div></div>
       <div class="wo-sec" data-s="sign"><div class="no"><b>D</b>Signature</div><div class="bd">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><h3>Sign the indemnity agreement</h3><div class="seg" role="group" aria-label="Signature method"><button type="button" data-sig="draw" aria-pressed="true">Draw</button><button type="button" data-sig="type" aria-pressed="false">Type</button></div></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><h3>Sign the indemnity agreement</h3><div class="seg" role="group" aria-label="Signature method"><button type="button" data-sig="draw" aria-pressed="true">Draw</button><button type="button" data-sig="type" data-i18n="sig-type" aria-pressed="false">Type</button></div></div>
         <div class="sigbox" id="sig-draw"><canvas id="sig-canvas" aria-label="Signature pad"></canvas><span class="x">X</span><span class="base"></span></div>
         <div id="sig-type" hidden><div class="field"><label for="sig-name">Type your full legal name</label><input class="input" id="sig-name"></div><div class="sig-typed" id="sig-preview" style="margin-top:10px">&nbsp;</div></div>
         <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><button type="button" class="lnk" id="sig-clear" style="background:none;border-top:0;border-left:0;border-right:0;cursor:pointer">Clear</button><span class="num small muted" id="sig-stamp"></span></div>
