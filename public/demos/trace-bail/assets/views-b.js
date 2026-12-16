@@ -242,7 +242,7 @@
       '<div class="inbox" id="inbox"><div class="threads"><div class="sh"><div class="inwrap">' + ic('search', 'sm') + '<input class="input sm" id="tq" placeholder="Search conversations" aria-label="Search conversations"></div></div><div id="tlist">' + threadList() + '</div></div>' +
       '<div class="convo"><div class="ch"><button class="iconbtn" data-act="backThreads" aria-label="All conversations" style="' + (innerWidth > 760 ? 'display:none' : '') + '">' + ic('chevl') + '</button>' + TB.av(t.who) + '<div class="grow" style="min-width:0"><b>' + esc(t.who) + '</b><br><small class="muted">' + esc(t.role) + ' · ' + esc(b.def.name) + '</small></div><button class="iconbtn" data-act="call" data-n="' + esc(t.who) + '" aria-label="Call">' + ic('phone') + '</button><a class="iconbtn" href="#/bonds/' + b.id + '" aria-label="Open bond">' + ic('bond') + '</a></div>' +
       '<div class="msgs" id="msgs" aria-live="polite">' + msgsHtml(t) + '</div>' +
-      '<form class="composer" id="composer"><div class="bar"><span class="lbl-s">Templates</span>' + [['court', 'Court'], ['pay', 'Payment'], ['checkin', 'Check-in'], ['release', 'Release']].map(function (x) { return '<button type="button" class="btn xs" data-act="useTpl" data-k="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '<span style="flex:1"></span><div class="seg" id="mlang">' + ['EN', 'ES'].map(function (l) { return '<button type="button" data-act="msgLang" data-l="' + l + '" class="' + (lang === l ? 'on' : '') + '" style="height:24px;font-size:12px">' + l + '</button>'; }).join('') + '</div></div><div class="row"><textarea class="input" id="mtxt" placeholder="Text ' + esc(t.who.split(' ')[0]) + '…" aria-label="Message"></textarea><button class="btn dark" aria-label="Send">' + ic('send', 'sm') + '</button></div></form></div>' +
+      '<form class="composer" id="composer"><div class="bar"><span class="lbl-s">Templates</span>' + [['court', 'Court'], ['pay', 'Payment'], ['checkin', 'Check-in'], ['release', 'Release']].map(function (x) { return '<button type="button" class="btn xs" data-act="useTpl" data-k="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '<button type="button" class="btn xs" data-act="aiDraft">' + ic('spark', 'xs') + 'Draft with AI</button><span style="flex:1"></span><div class="seg" id="mlang">' + ['EN', 'ES'].map(function (l) { return '<button type="button" data-act="msgLang" data-l="' + l + '" class="' + (lang === l ? 'on' : '') + '" style="height:24px;font-size:12px">' + l + '</button>'; }).join('') + '</div></div><div class="row"><textarea class="input" id="mtxt" placeholder="Text ' + esc(t.who.split(' ')[0]) + '…" aria-label="Message"></textarea><button class="btn dark" aria-label="Send">' + ic('send', 'sm') + '</button></div></form></div>' +
       '<aside class="ctx"><div class="eyebrow">Bond</div><h3 class="mt">' + b.id + '</h3><p class="muted" style="font-size:13px;margin:4px 0 12px">' + esc(b.charges[0].d) + '</p>' + TB.statusChip(b.status) + '<div class="divider"></div><dl class="kv" style="grid-template-columns:90px 1fr;font-size:13px"><dt>Next court</dt><dd>' + (n ? TB.d(n.date) + ' · ' + n.time : '—') + '</dd><dt>Balance</dt><dd class="mono">' + money(b.balance) + '</dd><dt>Check-in</dt><dd>' + (b.lastCheck ? TB.when(b.lastCheck) : '—') + '</dd><dt>Agent</dt><dd>' + esc(b.agent.name) + '</dd><dt>Language</dt><dd>' + (t.lang === 'ES' ? 'Spanish' : 'English') + '</dd></dl><div class="divider"></div><button class="btn sm block" data-act="pay" data-id="' + b.id + '">' + ic('card', 'xs') + 'Record payment</button><button class="btn sm block mt" data-act="sendDoc" data-id="' + b.id + '">' + ic('pen', 'xs') + 'Send for signature</button><button class="btn sm block mt" data-act="reqCheckin" data-id="' + b.id + '">' + ic('pin', 'xs') + 'Request check-in</button></aside></div>';
     return { title: 'Messages', crumbs: [[D.agency.short, '#/'], ['Messages']], html: html, mount: function () {
       var m = $('#msgs'); m.scrollTop = m.scrollHeight; TB.refreshNav();
@@ -250,17 +250,35 @@
       var ta = $('#mtxt');
       ta.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); $('#composer').requestSubmit(); } });
       $('#composer').addEventListener('submit', function (e) {
-        e.preventDefault(); var txt = ta.value.trim(); if (!txt) return; ta.value = '';
+        e.preventDefault(); var txt = ta.value.trim(); if (!txt) return; ta.value = ''; ta.style.height = '';
         t.msgs.push({ dir: 'out', text: txt, at: new Date() }); m.insertAdjacentHTML('beforeend', '<div class="msg out">' + esc(txt) + '<span class="mt">' + TB.t(new Date()) + ' · Delivered</span></div>'); m.scrollTop = m.scrollHeight; $('#tlist').innerHTML = threadList();
-        var tid = t.id;
-        setTimeout(function () { if (S.thread !== tid || !$('#msgs')) return; $('#msgs').insertAdjacentHTML('beforeend', '<div class="typing" id="typing"><i></i><i></i><i></i></div>'); $('#msgs').scrollTop = 1e6; }, 1200);
-        setTimeout(function () {
-          var reply = t.lang === 'ES' ? ['Muchas gracias, ahí estaremos.', 'Perfecto, gracias.', 'Ok, entendido.'][t.msgs.length % 3] : ['Thank you so much, we’ll be there.', 'Got it, thanks!', 'Ok sounds good. I’ll pay Friday.'][t.msgs.length % 3];
-          t.msgs.push({ dir: 'in', text: reply, at: new Date() }); var ty = $('#typing'); if (ty) ty.remove();
-          if (S.thread === tid && $('#msgs')) { $('#msgs').insertAdjacentHTML('beforeend', '<div class="msg in">' + esc(reply) + '<span class="mt">' + TB.t(new Date()) + '</span></div>'); $('#msgs').scrollTop = 1e6; $('#tlist').innerHTML = threadList(); }
-        }, 3200);
+        clientAnswers(t);
       });
     } };
+  };
+  /* The client's answer is written by the AI from this bond and this thread. */
+  function clientAnswers(t) {
+    var here = function () { return S.thread === t.id && $('#msgs'); }, n = t.asked = (t.asked || 0) + 1;
+    setTimeout(function () { if (n === t.asked && here() && !$('#typing')) { $('#msgs').insertAdjacentHTML('beforeend', '<div class="typing" id="typing"><i></i><i></i><i></i></div>'); $('#msgs').scrollTop = 1e6; } }, 900);
+    TB.clientReply(t).then(function (d) {
+      if (n !== t.asked) return; // a newer text went out: only its answer counts
+      t.asked++; var ty = $('#typing'); if (ty) ty.remove();
+      if (!d) { TB.toast('No reply yet', 'The AI playing this client is busy. Send another text in a moment.'); return; }
+      t.msgs.push({ dir: 'in', text: d.reply, at: new Date() });
+      if (here()) { $('#msgs').insertAdjacentHTML('beforeend', '<div class="msg in">' + esc(d.reply) + '<span class="mt">' + TB.t(new Date()) + '</span></div>'); $('#msgs').scrollTop = 1e6; }
+      else { t.unread++; TB.refreshNav(); TB.toast('New message', t.who + ': ' + d.reply, { href: '#/messages?t=' + t.id, cta: 'Reply' }); }
+      if ($('#tlist')) $('#tlist').innerHTML = threadList();
+    });
+  }
+  A.aiDraft = function (el) {
+    var t = D.threads.find(function (x) { return x.id === S.thread; }) || D.threads[0], ta = $('#mtxt'), was = ta.value;
+    el.disabled = true; ta.placeholder = 'Writing…';
+    TB.draftReply(t, $('#mlang .on').getAttribute('data-l')).then(function (d) {
+      el.disabled = false; ta.placeholder = 'Text ' + t.who.split(' ')[0] + '…';
+      if (S.thread !== t.id || !ta.isConnected || ta.value !== was) return;
+      if (!d) { TB.toast('Couldn’t write a draft', 'The AI is busy. Try again in a moment.'); return; }
+      ta.value = d.reply; ta.style.height = Math.min(ta.scrollHeight + 2, 140) + 'px'; ta.focus();
+    });
   };
   A.openThread = function (el) { S.thread = el.getAttribute('data-t'); S.msgLang = null; TB.render(true); $('#inbox').classList.remove('list-on'); };
   A.backThreads = function () { $('#inbox').classList.add('list-on'); };

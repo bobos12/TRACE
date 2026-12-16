@@ -885,3 +885,16 @@ A sales demo for a prospect briefed as "Bare Bones". Their public pages (Faceboo
 One static page in ABB's own look, for Lizbeth (owner), Rachell Norwood and Susan: five needs (Google Business Profile, complete Facebook/Instagram, a website that takes bonds online, TRACE Bail CRM + Sign, a 24/7 AI assistant), each with a Today / With TRACE switch that fills a 0–5 meter, then the Growth plan ($450/mo, $375/mo yearly) with the real Stripe links and Calendly. No password (owner, 2026-12-10). Step 3 embeds the live demo; step 5 is the real assistant. Competitors in the Google mock are unnamed placeholders. "Facebook and Instagram completed" is listed as included for ABB: confirm it is part of their onboarding.
 - **The agency gets its own copy:** each ABB form also emails the inboxes in `ABB_LEADS_TO` (env, comma-separated; the repo is public, so no addresses in code) a clean "New bail request — name" email with a Call button, sent at the same time as the team email. A failed client copy is logged and never blocks the team email.
 - **Faster alerts (owner, 2026-12-10):** Hostinger holds incoming mail for 1–2 min. Every ABB request now also texts the agency through Twilio (`ABB_SMS_TO`, `TWILIO_*`), and every team email also goes to `LEADS_FAST_TO` (a Gmail). Both are off until the env is set.
+
+## Live AI in every demo (2026-12-16)
+
+Every assistant in the demos answers with AI; no reply is scripted. One route, `/api/demo-assistant`, and one `GEMINI_API_KEY` serve them all.
+
+- **Knowledge:** `src/lib/demo-assistants/craft.ts` is the shared bail bondsman's expertise. Each demo adds its own agency, state law and pages: `abb-bonding`, `ellison-reyes`, `steel-city`, `ironwood`, `trace-bail`. Register a new demo in `index.ts`.
+- **Chat UI:** Steel City, Ironwood and the CRM share `public/demos/_shared/trace-chat.js`; ABB and Ellison & Reyes keep their own.
+- **Steel City:** the text-to-start phone is live and no longer a fixed four questions. The page searches the demo roster and sends only the result, because the model invented a booking when left to search itself.
+- **TRACE Bail CRM:** "Ask AI" answers from a snapshot of the sample data; in Messages the client's replies and "Draft with AI" are live.
+- **Our own pages:** the Ironwood demo on the home and bail-bonds pages takes free text, and the lead on the agent's phone is the AI's own summary.
+- **When the AI is down** the chat says so and offers a retry or a call.
+- **Models:** `gemini-3-flash-preview` first, then the lites. If one hasn't answered in 3.5 s the next starts beside it and the first good answer wins.
+- **Team emails:** Steel City and Ironwood chats and callback requests now reach the team through `/api/demo-lead`, as Ellison & Reyes's do.

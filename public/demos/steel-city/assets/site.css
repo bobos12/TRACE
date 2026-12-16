@@ -328,7 +328,9 @@ input[type=range]{width:100%;accent-color:var(--ink);height:28px}
 @keyframes bob{50%{transform:translateY(-4px)}}
 @keyframes pop{from{opacity:0;transform:translateY(6px)}}
 .quick{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 8px}
-.quick button{font-size:13.5px;border:1.5px solid var(--ink);background:#fff;padding:6px 10px;border-radius:999px}
+.quick button,.quick a{font-size:13.5px;border:1.5px solid var(--ink);background:#fff;padding:6px 10px;border-radius:999px}
+.quick a{text-decoration:none;font-weight:600;background:var(--yellow)}
+.on-text .tc-fab{display:none}
 .quick button:hover{background:var(--yellow)}
 .compose{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:8px;padding:10px 12px 16px;background:#fff;border-top:1px solid var(--line)}
 .compose input{border:1px solid var(--line);border-radius:999px;padding:0 14px;min-height:42px;font-size:15px;min-width:0}

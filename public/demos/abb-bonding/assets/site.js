@@ -477,20 +477,7 @@ $("#f-login").addEventListener("submit", async e => {
 });
 
 /* ---------- AI assistant ---------- */
-const SYS = `You are the 24/7 website assistant for ABB Bonding, a woman-owned bail bond company based in Sevierville, Tennessee.
-FACTS (only use these; never invent others):
-- Counties served: Sevier, Jefferson, Cocke, Greene, Grainger, Hancock, Hamblen, Hawkins (East Tennessee). Also arranges out-of-state bonds.
-- Open 24 hours, 365 days. Se habla español. Lizbeth (owner), Rachell Norwood and Susan handle cases personally. Email: Lizbeth@Abbbonding.com.
-- Phones (call or text): (865) 985-6758 main, (423) 379-0224, (423) 525-7470.
-- Cost: Tennessee law (T.C.A. § 40-11-316) sets the premium at 10% of the bond for Tennessee residents; non-residents 10–15%. Small state-allowed fees may apply; ABB quotes the exact total before anything is signed. Premium generally isn't refunded once the person is released.
-- Financing available: down payment + payment plan, autopay. Exact terms set by ABB.
-- Jails: Sevier County Sheriff's Office (137 Commerce St, Sevierville); Jefferson County Detention Facility (765 Justice Center Dr, Dandridge); Cocke County Sheriff's Office (111 Court Ave, Newport); Greene County Detention Center (120 E Depot St, Greeneville); Grainger County Justice Center (270 Justice Center Dr, Rutledge); Hamblen County Justice Center (510 Allison St, Morristown); Hawkins County Detention Center (117 Justice Center Dr, Rogersville); Hancock County Jail (265 New Jail St, Sneedville).
-- Website tools: Start bail online (#start), cost calculator (#cost), payments (#pay), weekly check-in (#checkin), court-date text reminders (#courts).
-- Release time depends on the jail's processing; never promise a specific time.
-STYLE: warm, calm, plain words, short (2–4 sentences). The person may be scared — acknowledge it briefly, then be useful. Reply in the visitor's language (Spanish if they write Spanish). No legal advice: for questions about charges or defenses, suggest speaking with an attorney. Never guess bond amounts.
-GOAL: help, then offer to have an agent call. When the visitor gives their name and phone number (and ideally who is in custody and which jail), call the request_callback tool once, then confirm with the reference number and tell them an agent will call within minutes, and that calling (865) 985-6758 is fastest.`;
-let history = [], sampleP = null, busy = false;
-function getSample() { if (!sampleP) sampleP = (window.claude && claude.use) ? Promise.race([claude.use("sample").catch(() => null), new Promise(r => setTimeout(() => r(null), 6000))]) : Promise.resolve(null); return sampleP; }
+let history = [], busy = false;
 function addMsg(cls, text) { const m = document.createElement("div"); m.className = "m " + cls; m.textContent = text; $("#msgs").appendChild(m); $("#msgs").scrollTop = 1e9; return m; }
 function renderQuick() {
   const q = LANG === "es" ? ["¿Cuánto cuesta?", "¿Dónde está detenido?", "¿Cuánto tarda?", "Llámenme"] : ["How much will it cost?", "Which jail are they in?", "How long does release take?", "Hablo español", "Call me back"];
@@ -500,7 +487,7 @@ $("#quick").addEventListener("click", e => { const b = e.target.closest("button"
 function openChat() {
   $("#chat").classList.add("on"); $("#fab").style.display = "none"; document.body.classList.add("chat-on");
   if (!$("#msgs").children.length) addMsg("bot", L("Hi, I'm ABB Bonding's assistant. I'm sorry you're dealing with this — you're in the right place. Who's in custody, and do you know which county?", "Hola, soy la asistente de ABB Bonding. Siento que esté pasando por esto — está en el lugar correcto. ¿Quién está detenido y sabe en qué condado?"));
-  setTimeout(() => $("#chatI").focus(), 100); getSample();
+  setTimeout(() => $("#chatI").focus(), 100);
 }
 $("#chatX").addEventListener("click", () => { $("#chat").classList.remove("on"); $("#fab").style.display = ""; document.body.classList.remove("chat-on"); });
 /* Trace ribbon: closable, stays closed for the visit */
@@ -512,34 +499,19 @@ async function ask(text) {
   if (busy) return; busy = true; $("#quick").innerHTML = "";
   addMsg("me", text); history.push({ role: "user", content: text });
   const bot = addMsg("bot", ""); bot.innerHTML = '<span class="typing"><i></i><i></i><i></i></span>';
-  let reply = "";
-  const sample = await getSample();
-  if (sample) {
-    try {
-      const msgs = history.map((m, i) => i === 0 ? { role: "user", content: SYS + "\n\n---\nVisitor: " + m.content } : m);
-      const out = await sample(msgs, {
-        cache: false,
-        onText: ({ text }) => { if (text && !/^Thinking/.test(text)) { bot.textContent = text; $("#msgs").scrollTop = 1e9; } },
-        tools: [{
-          name: "request_callback",
-          description: "Send the visitor's callback request to the ABB Bonding agent on call. Use once the visitor has given a name and a phone number.",
-          inputSchema: { type: "object", properties: { name: { type: "string" }, phone: { type: "string" }, inmate_name: { type: "string" }, jail: { type: "string" }, bond_amount: { type: "string" }, language: { type: "string" }, notes: { type: "string" } }, required: ["name", "phone"] },
-          execute: async input => { const r = await submit("Chat lead", input); if (r.ok) addMsg("sys", L("✓ Sent to the agent on call · ", "✓ Enviado a la agente · ") + r.ref); return r.ok ? { sent: true, reference: r.ref } : { sent: false, reason: "offline — ask them to call (865) 985-6758" }; }
-        }]
-      });
-      reply = out.text;
-    } catch (err) { console.warn("sample", err); reply = ""; }
-  }
   let extra = null;
-  if (!reply && CONFIG.CHAT_ENDPOINT) {
-    try {
-      const r = await fetch(CONFIG.CHAT_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ site: "abb-bonding", page: pageKey().replace(/[^\w-]/g, "").slice(0, 40), lang: LANG, messages: history.slice(-24).map(m => ({ role: m.role, text: String(m.content).slice(0, 2000) })) }) });
-      if (r.ok) { extra = await r.json(); reply = extra.reply || ""; }
-    } catch (e) {}
+  try {
+    const r = await fetch(CONFIG.CHAT_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ site: "abb-bonding", page: pageKey().replace(/[^\w-]/g, "").slice(0, 40), lang: LANG, messages: history.slice(-24).map(m => ({ role: m.role, text: String(m.content).slice(0, 2000) })) }) });
+    if (r.ok) extra = await r.json();
+  } catch (e) {}
+  if (!extra?.reply) { // the AI is unreachable: say so and hand over to a person
+    busy = false; history.pop();
+    bot.textContent = L("I can't answer right now. Please call or text (865) 985-6758, or have an agent call you.", "No puedo responder en este momento. Llame o escriba al (865) 985-6758, o pida que una agente le llame.");
+    renderActs(["call", "callback"], false); renderChips([text.slice(0, 60)]); $("#msgs").scrollTop = 1e9; return;
   }
-  if (!reply) { extra = null; await new Promise(r => setTimeout(r, 700)); reply = await localBot(text); }
+  const reply = extra.reply;
   bot.textContent = reply; history.push({ role: "assistant", content: reply }); busy = false;
-  if (extra) { renderActs(extra.actions || [], extra.urgent); renderChips(extra.chips || []); }
+  renderActs(extra.actions || [], extra.urgent); renderChips(extra.chips || []);
   $("#msgs").scrollTop = 1e9;
 }
 /* The assistant's next steps, rendered as buttons under its reply */
@@ -581,32 +553,6 @@ function callbackForm() {
   });
   $("#msgs").appendChild(f); $("#msgs").scrollTop = 1e9; setTimeout(() => $("input", f).focus(), 50);
 }
-/* Offline fallback: rule-based, same facts */
-const lead = {};
-async function localBot(t) {
-  const s = t.toLowerCase(); const es = LANG === "es" || /[¿ñ]|hola|cu[aá]nto|fianza|c[aá]rcel|espa[ñn]ol|ll[aá]m/.test(s);
-  const R = (en, sp) => es ? sp : en;
-  const ph = t.match(/(\+?1[\s.-]?)?\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}/);
-  const nm = t.match(/(?:my name is|i'm|i am|me llamo|soy)\s+([a-záéíóúñ]+(?:\s[a-záéíóúñ]+)?)/i);
-  if (nm) lead.name = nm[1].replace(/\b\w/g, c => c.toUpperCase());
-  const jail = JAILS.find(j => s.includes(j.c.toLowerCase())); if (jail) lead.jail = jail.c + " County";
-  if (ph) {
-    lead.phone = ph[0]; const r = await submit("Chat lead", { name: lead.name || "Chat visitor", phone: lead.phone, jail: lead.jail || "", language: es ? "Español" : "English", notes: history.filter(h => h.role === "user").map(h => h.content).join(" | ").slice(0, 600) });
-    if (r.ok) { addMsg("sys", "✓ " + r.ref); return R(`Got it — I've sent your number to the agent on call (reference ${r.ref}). Expect a call within minutes. If it's urgent, calling (865) 985-6758 is fastest.`, `Listo — envié su número a la agente de guardia (referencia ${r.ref}). Le llamarán en minutos. Si es urgente, llame al (865) 985-6758.`); }
-    return R("I couldn't send that from here. Please call or text (865) 985-6758 — someone is answering right now.", "No pude enviarlo desde aquí. Llame o escriba al (865) 985-6758 — están contestando ahora.");
-  }
-  if (/espa[ñn]ol|spanish/.test(s)) return "¡Claro! Atendemos en español las 24 horas. ¿Quién está detenido y en qué condado? También puede llamar al (865) 985-6758.";
-  if (/cost|much|price|fee|premium|cu[aá]nto|costo|precio/.test(s)) { const n = +(t.match(/\$?\s?([\d,]{3,})/)?.[1] || "").replace(/,/g, ""); return n ? R(`For a ${money(n)} bond, the premium is ${money(n * .1)} (10%, set by Tennessee law for residents; 10–15% if they live out of state). Financing is available. Want an agent to call you with the exact total?`, `Para una fianza de ${money(n)}, la prima es ${money(n * .1)} (10%, fijado por ley para residentes; 10–15% si vive fuera). Hay financiamiento. ¿Quiere que una agente le llame?`) : R("In Tennessee the premium is 10% of the bond for residents — a $5,000 bond costs $500. Out-of-state: 10–15%. We also offer financing. Do you know the bond amount?", "En Tennessee la prima es 10% para residentes — una fianza de $5,000 cuesta $500. Fuera del estado: 10–15%. Ofrecemos financiamiento. ¿Sabe el monto?"); }
-  if (jail) return R(`${jail.n} — ${jail.a}. We post bonds there regularly. What's their full name, and what's the best number to reach you?`, `${jail.n} — ${jail.a}. Trabajamos allí seguido. ¿Cuál es su nombre completo y a qué número le llamamos?`);
-  if (/jail|where|held|c[aá]rcel|d[oó]nde/.test(s)) return R("If you know the county, tell me and I'll give you the jail address. If not, an agent can look them up across all eight counties — share your name and number and we'll call you.", "Si sabe el condado, dígamelo y le doy la dirección. Si no, una agente lo busca en los ocho condados — deje su nombre y número.");
-  if (/long|how soon|time|release|tarda|cu[aá]ndo/.test(s)) return R("Once we post the bond, the jail processes the release — timing depends on the jail and how busy booking is. We'll keep you updated the whole way.", "Después de pagar la fianza, la cárcel procesa la salida — depende de la cárcel. Le mantenemos informado.");
-  if (/call|callback|ll[aá]m|phone|number/.test(s)) return R("Happy to. What's your name and the best phone number to reach you?", "Con gusto. ¿Su nombre y el mejor número para llamarle?");
-  if (/pay|payment|plan|financ|pago/.test(s)) return R("Yes — financing is available: a down payment today and a plan for the rest, with autopay. Existing clients can pay at #pay on this site.", "Sí — hay financiamiento: un pago inicial y un plan, con pago automático. Clientes actuales pueden pagar en la sección Pagar.");
-  if (/court|missed|corte|falt/.test(s)) return R("If a court date was missed, call us right now at (865) 985-6758 — acting fast is the best way to keep the bond in place. You can also sign up for text reminders on our Court dates page.", "Si faltó a la corte, llámenos ya al (865) 985-6758 — actuar rápido es lo mejor. También puede activar recordatorios en Fechas de corte.");
-  if (/lawyer|attorney|charge|guilty|abogado/.test(s)) return R("I can't give legal advice — an attorney is the right person for questions about the charges. We can get them home while you sort that out.", "No puedo dar asesoría legal — un abogado es la persona indicada. Nosotras podemos sacarlo mientras tanto.");
-  return R("I can help with cost, jails, payments and court dates — or have an agent call you. What's your name and number, and who's in custody?", "Puedo ayudar con costos, cárceles, pagos y fechas de corte — o pedir que una agente le llame. ¿Su nombre, número y quién está detenido?");
-}
-
 /* ---------- Init ---------- */
 applyLang(); route();
 }

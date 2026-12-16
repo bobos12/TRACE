@@ -510,31 +510,17 @@
     "status": "Replies instantly · 24/7",
     "greeting": "Hi — I can help with bail costs, payment plans and the jails we serve. What happened?",
     "inputLabel": "Ask a question",
-    "inputPlaceholder": "Pick a question below",
+    "inputPlaceholder": "Ask anything, in English or Spanish",
     "reset": "Start over",
     "you": "You",
     "waiting": "Waiting for a lead",
+    "send": "Send",
+    "retry": "Try again",
+    "offline": "The live assistant is busy right now. Give it a moment and try again.",
     "questions": [
-      {
-        "q": "Are you open right now?",
-        "a": "Yes — an agent is on call tonight, 24/7. Want me to have them call you in the next few minutes?",
-        "action": "Request a call"
-      },
-      {
-        "q": "How much does a bond cost?",
-        "a": "In Texas it's usually 10–15% of the bail amount, and we offer payment plans. An agent can confirm the exact figure in a few minutes.",
-        "action": "Get a quote"
-      },
-      {
-        "q": "My son is at Harris County.",
-        "a": "We post bonds at the Joint Processing Center every night. Can I take his full name and booking number so the agent can start?",
-        "action": "Send details"
-      },
-      {
-        "q": "¿Hablan español?",
-        "a": "Sí. Puedo ayudarle en español, y un agente que habla español le llamará en minutos.",
-        "action": "Llamar ahora"
-      }
+      "How much does a bond cost?",
+      "My son is at Harris County.",
+      "¿Hablan español?"
     ],
     "phoneTitle": "The agent on call",
     "lockTime": "2:14",
@@ -542,8 +528,6 @@
     "notification": {
       "app": "Ironwood · New lead",
       "when": "now",
-      "title": "Maria G. — son at Harris County JPC",
-      "body": "Booking # 2026-041833 · wants a call back · (713) 555-0188 · English",
       "actions": [
         "Call back",
         "Open lead"

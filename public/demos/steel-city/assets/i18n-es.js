@@ -193,10 +193,11 @@ dict: {
 
   /* ---------- text to start ---------- */
   "Text START to": "Envíe START al",
-  "Every text goes to a licensed bondsman, not a bot farm. Try the demo below: it walks through the same questions we'd ask by text.": "Cada mensaje llega a un agente de fianzas con licencia, no a un bot. Pruebe la demostración de abajo: hace las mismas preguntas que le haríamos por texto.",
+  "Our AI assistant answers in seconds, then a licensed bondsman takes it from there. Text it below: it's live, so ask it anything.": "Nuestro asistente de IA responde en segundos y luego un agente con licencia sigue el caso. Escríbale abajo: está en vivo, pregunte lo que quiera.",
   "Text START": "Envíe START",
   "To (701) 518-9640, from any phone. Standard message rates.": "Al (701) 518-9640, desde cualquier teléfono. Se aplican tarifas normales de mensajes.",
-  "Answer four questions": "Responda cuatro preguntas",
+  "Ask, and answer a few": "Pregunte y responda unas pocas",
+  "Our AI assistant replies in seconds: who, which county, how much, and whether you need us at all.": "Nuestro asistente de IA responde en segundos: quién, qué condado, cuánto y si de verdad nos necesita.",
   "Who, which county, the bail amount if you know it, and who you are.": "Quién, en qué condado, el monto de la fianza si lo sabe y quién es usted.",
   "A bondsman calls": "Un agente le llama",
   "Usually within ten minutes, from (701) 518-9640. Real person, every time.": "Normalmente en diez minutos, desde el (701) 518-9640. Una persona real, siempre.",

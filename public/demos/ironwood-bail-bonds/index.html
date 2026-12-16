@@ -187,9 +187,6 @@ footer .logo{color:#fff;margin-bottom:18px}
 .legal{border-top:1px solid rgba(255,255,255,.08);margin-top:48px;padding-top:24px;display:flex;justify-content:space-between;gap:24px;font-size:12.5px;line-height:1.6}
 
 /* chat + mobile bar */
-.chat{position:fixed;right:24px;bottom:24px;z-index:40;display:flex;align-items:center;gap:10px;background:var(--navy);color:#fff;border-radius:999px;padding:12px 20px 12px 14px;box-shadow:0 14px 30px -10px rgba(0,0,0,.5);font-weight:600;font-size:15px}
-.chat .dot{width:34px;height:34px;border-radius:50%;background:var(--brass);color:var(--navy);display:grid;place-items:center}
-.chat .live{width:8px;height:8px;border-radius:50%;background:#3ddc84;box-shadow:0 0 0 3px rgba(61,220,132,.25)}
 .mbar{display:none}
 
 /* ── mobile ── */
@@ -236,8 +233,6 @@ footer .logo{color:#fff;margin-bottom:18px}
   .fgrid>div:first-child{grid-column:1/-1}
   .legal{flex-direction:column}
   footer .wrap{padding-bottom:110px}
-  .chat{bottom:88px;right:16px;padding:10px;border-radius:50%}
-  .chat .txt,.chat .live{display:none}
   .mbar{display:grid;grid-template-columns:1fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:40;box-shadow:0 -8px 24px -8px rgba(0,0,0,.35)}
   .mbar a{height:68px;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:700;font-size:16px}
   .mbar .c{background:var(--red);color:#fff}
@@ -445,8 +440,27 @@ footer .logo{color:#fff;margin-bottom:18px}
   </div>
 </footer>
 
-<a class="chat" href="#"><span class="dot"><svg class="i"><use href="#chat"/></svg></span><span class="txt">Need help now? Chat 24/7</span><span class="live"></span></a>
 <div class="mbar"><a class="c" href="tel:+17135550147"><svg class="i"><use href="#phone"/></svg>Call Now</a><a class="o" href="#start">Start Bail</a></div>
+
+<script src="/demos/_shared/trace-chat.js"></script>
+<script>
+traceChat.mount({
+  site: 'ironwood', label: 'Ironwood Bail Bonds', fab: 'Need help now? Chat 24/7',
+  name: 'Ironwood Assistant', status: 'AI assistant · English & Español · 24/7', note: 'AI assistant for a fictional agency. Not legal advice.',
+  greeting: 'Hi, I’m Ironwood’s assistant. I can help with bail costs, payment plans and the jails we serve. What happened?',
+  chips: ['My son is in Harris County jail', 'How much is a $5,000 bond?', '¿Hablan español?'],
+  actions: {
+    call: { href: 'tel:+17135550147', en: 'Call (713) 555-0147', es: 'Llamar (713) 555-0147', main: true },
+    callback: { en: 'Have an agent call me', es: 'Que me llame un agente' },
+    how: { href: '#how', en: 'How bail works', es: 'Cómo funciona' },
+    jails: { href: '#jails', en: 'Jails we serve', es: 'Cárceles que atendemos' },
+    plans: { href: '#pay', en: 'Payment plans', es: 'Planes de pago' },
+    reviews: { href: '#reviews', en: 'Reviews', es: 'Reseñas' },
+    faq: { href: '#faq', en: 'Common questions', es: 'Preguntas frecuentes' },
+  },
+  theme: { bg: 'var(--paper)', ink: 'var(--ink)', head: 'var(--navy)', accent: 'var(--brass)', 'accent-ink': 'var(--navy-deep)', soft: 'var(--ivory)', line: 'var(--line)', edge: 'var(--muted)', font: 'var(--sans)' },
+});
+</script>
 
 </body>
 </html>

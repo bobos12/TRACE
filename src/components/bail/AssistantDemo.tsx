@@ -7,15 +7,19 @@ import { cn } from '@/lib/cn';
 import { Phone, StatusBar } from './Frames';
 
 type Assistant = BailBonds['assistant'];
-type Message = { from: 'bot' | 'user'; text: string; action?: string };
+type Message = { role: 'user' | 'assistant'; text: string };
+type Lead = { title: string; body: string };
+
+const chip =
+  'rounded-full border border-line-strong bg-surface px-3.5 py-2 text-[13px] font-medium text-ink transition-colors duration-[160ms] ease-mark hover:border-ink';
 
 /**
- * The assistant, working: pick a question, it types, it answers — and the
- * first time it does, the lead lands on the on-call agent's phone beside it.
+ * The assistant, working: ask it anything and the AI answers as Ironwood, a
+ * fictional agency (src/lib/demo-assistants/ironwood.ts). Once the visitor has
+ * said something an agent could act on, the lead lands on the on-call agent's
+ * phone beside it, in the assistant's own summary.
  *
- * Replies are scripted from content (it is a demo with a fictional agency and
- * says so). The log is a polite live region. Under reduced motion there is no
- * typing pause and nothing slides.
+ * The log is a polite live region.
  */
 export function AssistantDemo({
   copy,
@@ -27,46 +31,69 @@ export function AssistantDemo({
   /** Leave the agent's phone off small screens, where it doubles the height. */
   compact?: boolean;
 }) {
-  const [messages, setMessages] = useState<Message[]>([{ from: 'bot', text: copy.greeting }]);
-  const [asked, setAsked] = useState<string[]>([]);
+  const [messages, setMessages] = useState<Message[]>([]);
+  const [chips, setChips] = useState(copy.questions);
   const [typing, setTyping] = useState(false);
-  const [lead, setLead] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const [lead, setLead] = useState<Lead | null>(null);
+  const [draft, setDraft] = useState('');
   const logRef = useRef<HTMLDivElement>(null);
-  const timer = useRef<number | undefined>(undefined);
+  const request = useRef<AbortController | null>(null);
 
-  useEffect(() => () => window.clearTimeout(timer.current), []);
+  useEffect(() => () => request.current?.abort(), []);
 
   // Keep the newest message in view — scroll the log, never the page.
   useEffect(() => {
     const log = logRef.current;
     if (log) log.scrollTo({ top: log.scrollHeight, behavior: 'smooth' });
-  }, [messages, typing]);
+  }, [messages, typing, failed]);
 
-  const ask = (q: Assistant['questions'][number]) => {
-    if (typing) return;
-    setAsked((a) => [...a, q.q]);
-    setMessages((m) => [...m, { from: 'user', text: q.q }]);
+  const answer = async (history: Message[]) => {
+    const controller = new AbortController();
+    request.current = controller;
     setTyping(true);
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    timer.current = window.setTimeout(
-      () => {
-        setTyping(false);
-        setMessages((m) => [...m, { from: 'bot', text: q.a, action: q.action }]);
-        setLead(true);
-      },
-      reduce ? 0 : 1100,
-    );
+    setFailed(false);
+    setChips([]);
+    try {
+      const res = await fetch('/api/demo-assistant', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        signal: controller.signal,
+        body: JSON.stringify({ site: 'ironwood', messages: history.slice(-24) }),
+      });
+      if (!res.ok) throw new Error(String(res.status));
+      const data = (await res.json()) as { reply: string; chips: string[]; lead?: Lead };
+      setMessages([...history, { role: 'assistant', text: data.reply }]);
+      setChips(data.chips);
+      if (data.lead?.title) setLead(data.lead);
+    } catch {
+      if (controller.signal.aborted) return;
+      setFailed(true);
+    }
+    setTyping(false);
+  };
+
+  const ask = (value: string) => {
+    const text = value.trim();
+    if (!text || typing) return;
+    // A question that never got its answer is replaced, not stacked.
+    const history: Message[] = [...(failed ? messages.slice(0, -1) : messages), { role: 'user', text }];
+    setMessages(history);
+    setDraft('');
+    void answer(history);
   };
 
   const reset = () => {
-    window.clearTimeout(timer.current);
-    setMessages([{ from: 'bot', text: copy.greeting }]);
-    setAsked([]);
+    request.current?.abort();
+    setMessages([]);
+    setChips(copy.questions);
     setTyping(false);
-    setLead(false);
+    setFailed(false);
+    setLead(null);
   };
 
-  const remaining = copy.questions.filter((q) => !asked.includes(q.q));
+  const log: Message[] = [{ role: 'assistant', text: copy.greeting }, ...messages];
+  if (failed) log.push({ role: 'assistant', text: copy.offline });
 
   return (
     <div className="grid grid-cols-1 items-end gap-8 sm:grid-cols-[1fr_minmax(0,220px)] md:gap-10">
@@ -92,27 +119,22 @@ export function AssistantDemo({
           aria-label={copy.name}
           className="flex flex-1 flex-col gap-3 overflow-y-auto px-4 py-5"
         >
-          {messages.map((m, i) => (
+          {log.map((m, i) => (
             <div
               key={i}
-              className={cn('bb-arrive flex max-w-[85%] flex-col gap-2', m.from === 'user' ? 'items-end self-end' : 'items-start')}
+              className={cn('bb-arrive flex max-w-[85%] flex-col gap-2', m.role === 'user' ? 'items-end self-end' : 'items-start')}
             >
-              <span className="sr-only">{m.from === 'user' ? copy.you : copy.name}: </span>
+              <span className="sr-only">{m.role === 'user' ? copy.you : copy.name}: </span>
               <p
                 className={cn(
                   'px-3.5 py-2.5 text-[14px] leading-[1.5]',
-                  m.from === 'user'
+                  m.role === 'user'
                     ? 'rounded-md rounded-ee-none bg-ink text-surface'
                     : 'rounded-md rounded-es-none bg-surface-sunken text-ink',
                 )}
               >
                 {m.text}
               </p>
-              {m.action ? (
-                <span className="at-cut inline-flex items-center gap-1.5 bg-nuqta px-3 py-1.5 text-[12px] font-semibold text-on-nuqta" style={{ '--cut': '7px' } as CSSProperties}>
-                  <Icon name="phone" size={13} /> {m.action}
-                </span>
-              ) : null}
             </div>
           ))}
           {typing ? (
@@ -126,32 +148,43 @@ export function AssistantDemo({
 
         <div className="flex flex-col gap-3 border-t border-line px-4 py-4">
           <div className="flex flex-wrap gap-2">
-            {remaining.length ? (
-              remaining.map((q) => (
-                <button
-                  key={q.q}
-                  type="button"
-                  onClick={() => ask(q)}
-                  disabled={typing}
-                  className="rounded-full border border-line-strong bg-surface px-3.5 py-2 text-[13px] font-medium text-ink transition-colors duration-[160ms] ease-mark hover:border-ink disabled:opacity-50"
-                >
-                  {q.q}
+            {failed ? (
+              <button type="button" onClick={() => void answer(messages)} className={chip}>
+                {copy.retry}
+              </button>
+            ) : (
+              chips.map((q) => (
+                <button key={q} type="button" onClick={() => ask(q)} className={chip}>
+                  {q}
                 </button>
               ))
-            ) : (
-              <button
-                type="button"
-                onClick={reset}
-                className="inline-flex items-center gap-1.5 rounded-full border border-line-strong px-3.5 py-2 text-[13px] font-medium hover:border-ink"
-              >
+            )}
+            {messages.length > 1 ? (
+              <button type="button" onClick={reset} className={cn(chip, 'inline-flex items-center gap-1.5 text-ink-muted')}>
                 <Icon name="arrow-right" size={14} className="rotate-180" /> {copy.reset}
               </button>
-            )}
+            ) : null}
           </div>
-          <div className="flex h-10 items-center justify-between rounded-md border border-line bg-surface px-3.5 text-[13px] text-ink-faint" aria-hidden="true">
-            {copy.inputPlaceholder}
-            <Icon name="arrow-right" size={16} />
-          </div>
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              ask(draft);
+            }}
+            className="flex h-11 items-center rounded-md border border-line-strong bg-surface ps-3.5 focus-within:border-ink"
+          >
+            <input
+              value={draft}
+              onChange={(e) => setDraft(e.target.value)}
+              maxLength={1500}
+              autoComplete="off"
+              aria-label={copy.inputLabel}
+              placeholder={copy.inputPlaceholder}
+              className="h-full min-w-0 flex-1 bg-transparent text-[16px] text-ink outline-none focus-visible:shadow-none! focus-visible:outline-none! placeholder:text-ink-muted sm:text-[14px]"
+            />
+            <button type="submit" aria-label={copy.send} className="grid size-11 flex-none place-items-center text-ink">
+              <Icon name="arrow-right" size={18} />
+            </button>
+          </form>
         </div>
       </div>
 
@@ -174,8 +207,8 @@ export function AssistantDemo({
                     {copy.notification.app}
                     <span className="ms-auto">{copy.notification.when}</span>
                   </span>
-                  <span className="text-[14px] font-semibold leading-snug">{copy.notification.title}</span>
-                  <span className="text-[12.5px] leading-[1.45] text-ink-muted">{copy.notification.body}</span>
+                  <span className="text-[14px] font-semibold leading-snug">{lead.title}</span>
+                  <span className="text-[12.5px] leading-[1.45] text-ink-muted">{lead.body}</span>
                   <span className="mt-1 grid grid-cols-2 gap-2">
                     {copy.notification.actions.map((a, i) => (
                       <span

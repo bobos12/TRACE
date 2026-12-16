@@ -260,51 +260,61 @@ function initCost(el) {
    TEXT TO START
    ====================================================================== */
 let pendingName = '';
+const LANG = tr('en', 'es');
+/* Searches the demo roster for every last name in the conversation; the AI gets the result. */
+const rosterText = (history) => {
+  const said = history.filter(m => m.role === 'user').map(m => m.text).join(' ').toLowerCase().split(/[^a-z\u00c0-\u024f]+/);
+  const found = ROSTER.filter(r => said.includes(r.last.toLowerCase()));
+  if (!found.length) return 'ROSTER SEARCH: no record matches any name in this conversation.';
+  return 'ROSTER SEARCH, records found (last, first | age | facility | booked | charges | bail)\n' + found.map(r => { const s = statusOf(r); return `${r.last}, ${r.first} | ${r.age} | ${FAC[r.fac]} | ${ago(r.mins)} | ${r.charges.map(c => c[0]).join('; ')} | ${s[1]}: ${s[3]} ${s[2]}`; }).join('\n');
+};
+const CHAT_ACTS = {
+  call: { href: TEL, en: `Call ${PHONE}`, es: `Llamar ${PHONE}`, main: true }, callback: { en: 'Have someone call me', es: 'Que me llamen' },
+  apply: { href: '#/apply', en: 'Start online', es: 'Empezar en l\u00ednea' }, search: { href: '#/locate', en: 'Inmate search', es: 'Buscar detenido' },
+  cost: { href: '#/cost', en: 'Cost calculator', es: 'Calculadora de costo' }, how: { href: '#/how', en: 'How it works', es: 'C\u00f3mo funciona' },
+  portal: { href: '#/cosigner', en: 'Cosigner portal', es: 'Portal del fiador' }, checkin: { href: '#/checkin', en: 'Weekly check-in', es: 'Registro semanal' },
+  pay: { href: '#/pay', en: 'Make a payment', es: 'Hacer un pago' }, jails: { href: '#/jails', en: 'Jails & courts', es: 'C\u00e1rceles y cortes' },
+  skip: { href: '#/wanted', en: 'Skip board', es: 'Pr\u00f3fugos' }, offices: { href: '#/offices', en: 'Offices', es: 'Oficinas' }, faq: { href: '#/faq', en: 'FAQ', es: 'Preguntas' }
+};
 function initTTS(el) {
   el.innerHTML = `<div class="tts">
     <ol class="steps">
       <li><b>1</b><div><h4>Text START</h4><p>To (701) 518-9640, from any phone. Standard message rates.</p></div></li>
-      <li><b>2</b><div><h4>Answer four questions</h4><p>Who, which county, the bail amount if you know it, and who you are.</p></div></li>
+      <li><b>2</b><div><h4>Ask, and answer a few</h4><p>Our AI assistant replies in seconds: who, which county, how much, and whether you need us at all.</p></div></li>
       <li><b>3</b><div><h4>A bondsman calls</h4><p>Usually within ten minutes, from (701) 518-9640. Real person, every time.</p></div></li>
       <li><b>4</b><div><h4>Sign and pay by link</h4><p>We text you a secure link to e-sign and pay. No office visit needed for most bonds.</p></div></li>
     </ol>
     <div class="phone" aria-label="Text conversation demo"><div class="scr">
-      <div class="ph-top"><div class="av">SC</div><b>Steel City Bail</b><span>(701) 518-9640 \u00b7 demo</span></div>
+      <div class="ph-top"><div class="av">SC</div><b>Steel City Bail</b><span>(701) 518-9640 \u00b7 live AI demo</span></div>
       <div class="thread" aria-live="polite"></div>
       <div class="quick"></div>
       <form class="compose" autocomplete="off"><input placeholder="Text message" aria-label="Message"><button aria-label="Send"><svg><use href="#i-send"/></svg></button></form>
     </div></div>
   </div>`;
   const th = $('.thread', el), qk = $('.quick', el), form = $('.compose', el), inp = $('input', form);
-  const ctx = {}; let step = 0, busy = false;
-  const add = (cls, text) => { const m = h(`<div class="msg ${cls}"></div>`); m.textContent = text; th.append(m); th.scrollTop = th.scrollHeight; return m; };
-  const say = (text, quick = [], wait = 900) => new Promise(res => {
-    busy = true; qk.innerHTML = ''; const t = h('<div class="msg them typing"><i></i><i></i><i></i></div>'); th.append(t); th.scrollTop = th.scrollHeight;
-    setTimeout(() => { t.remove(); add('them', text); qk.innerHTML = quick.map(q => `<button type="button">${esc(q)}</button>`).join(''); busy = false; res(); }, reduce ? 50 : wait);
-  });
-  const flow = [
-    async () => say('Steel City Bail here, 24/7. Who\u2019s in custody? Their full name is fine.'),
-    async (v) => { ctx.name = v; return say(tr(`Got it: ${v.split(' ')[0]}. Which county were they arrested in?`, `Entendido: ${v.split(' ')[0]}. ¿En qué condado lo arrestaron?`),['Allegheny', 'Westmoreland', 'Washington', 'Beaver', 'Butler', 'Not sure']); },
-    async (v) => { ctx.county = v; return say('Do you know the bail amount yet?', ['Not yet', '$1,000', '$2,500', '$5,000', '$10,000+']); },
-    async (v) => {
-      const n = +v.replace(/\D/g, '');
-      if (!n) await say('No problem. Bail is set at the preliminary arraignment, often within hours. We\u2019ll watch the docket for you.', [], 1100);
-      else await say(tr(`On ${money(n)} our premium would be ${money(premiumOf(n))}. If the judge allowed a 10% deposit, posting it yourself is ${money(Math.ceil(n * .1))} and mostly comes back. We\u2019ll check which applies.`, `Con ${money(n)}, nuestra prima ser\u00eda de ${money(premiumOf(n))}. Si el juez permiti\u00f3 un dep\u00f3sito del 10%, pagarlo usted mismo cuesta ${money(Math.ceil(n * .1))} y casi todo se devuelve. Revisaremos cu\u00e1l aplica.`), [], 1300);
-      return say('Last thing: your name, and how are you related?', ['I\u2019m their mom', 'Partner', 'Friend']);
-    },
-    async (v) => { ctx.me = v; window.traceDemo && traceDemo.notify('text', { 'In custody': ctx.name, County: ctx.county, From: ctx.me }); await say(tr(`Thanks. Tony is on duty and will call you from ${PHONE} within about 10 minutes. Reply STOP to opt out.`, `Gracias. Tony está de turno y le llamará desde el ${PHONE} en unos 10 minutos. Responda STOP para no recibir más mensajes.`), [], 1100); add('sys', 'Demo conversation \u00b7 no texts are sent'); qk.innerHTML = '<button type="button" data-r="1">Restart demo</button>'; }
-  ];
-  const send = async (v) => {
-    v = v.trim(); if (!v) return;
-    if (busy) { setTimeout(() => send(v), 400); return; }
-    if (v === 'Restart demo') { th.innerHTML = ''; step = 0; add('me', 'START'); await flow[0](); step = 1; return; }
-    if (step >= flow.length) return;
-    add('me', v); inp.value = ''; await flow[step](v); step++;
+  const history = []; let busy = false;
+  const report = traceChat.reporter('text', 'Steel City Bail', traceDemo.page);
+  const bottom = () => { th.scrollTop = th.scrollHeight; };
+  const add = (cls, text) => { const m = h(`<div class="msg ${cls}"></div>`); m.textContent = text; th.append(m); bottom(); return m; };
+  const answer = async () => {
+    busy = true; qk.innerHTML = ''; const t = h('<div class="msg them typing"><i></i><i></i><i></i></div>'); th.append(t); bottom();
+    const d = await traceChat.ask({ site: 'steel-city', page: 'text', lang: LANG, messages: history, context: rosterText(history) });
+    t.remove(); busy = false;
+    if (!d) { add('sys', tr('Not delivered. The assistant is busy.', 'No se entregó. El asistente está ocupado.')); qk.innerHTML = '<button type="button" data-retry>' + tr('Try again', 'Intentar de nuevo') + '</button>'; return; }
+    history.push({ role: 'assistant', text: d.reply }); add('them', d.reply); report(history);
+    const acts = (d.urgent && !d.actions.includes('call') ? ['call', ...d.actions] : d.actions).map(k => CHAT_ACTS[k]).filter(a => a && a.href).slice(0, 2);
+    qk.innerHTML = acts.map(a => `<a href="${a.href}">${esc(d.lang === 'es' ? a.es : a.en)}</a>`).join('') + d.chips.map(q => `<button type="button">${esc(q)}</button>`).join(''); bottom();
+  };
+  const send = (v) => {
+    v = v.trim(); if (!v || busy) return;
+    inp.value = ''; add('me', v); history.push({ role: 'user', text: v }); answer();
   };
   form.addEventListener('submit', e => { e.preventDefault(); send(inp.value); });
-  qk.addEventListener('click', e => { const b = e.target.closest('button'); if (b) send(b.dataset.r ? 'Restart demo' : b.textContent); });
-  add('sys', tr('Today ', 'Hoy ') + clock()); add('me', 'START');
-  flow[0]().then(() => { step = 1; if (pendingName) { const n = pendingName; pendingName = ''; send(n); } });
+  qk.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if ('retry' in b.dataset) answer(); else send(b.textContent); });
+  const hello = tr('Steel City Bail here, 24/7. Who\u2019s in custody? Their full name is fine.', 'Steel City Bail, 24/7. ¿Quién está detenido? Con el nombre completo basta.');
+  add('sys', tr('Today ', 'Hoy ') + clock()); add('me', 'START'); add('them', hello);
+  history.push({ role: 'user', text: 'START' }, { role: 'assistant', text: hello });
+  if (pendingName) { const n = pendingName; pendingName = ''; send(n); }
   el._send = send;
 }
 
@@ -551,11 +561,19 @@ function route() {
   Object.entries(INIT).forEach(([s, fn]) => $$(s, page).forEach(el => { if (!el.dataset.ready) { el.dataset.ready = 1; el.dataset.uid = ++uid; fn(el); } }));
   if (key === 'apply' && qs) initApply.prefill(Object.fromEntries(new URLSearchParams(qs)));
   if (key === 'text' && pendingName) { const t = $('.js-tts', page); if (t._send) { const n = pendingName; pendingName = ''; t._send(n); } }
+  document.body.classList.toggle('on-text', key === 'text'); // the text demo is the chat there
   document.title = key === 'home' ? T(TITLES.home) : `${T(TITLES[key])} \u00b7 Steel City Bail`;
   $$('.nav a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#/' + key));
   closeDrawer(); if (!first) scrollTo(0, 0); first = false;
   requestAnimationFrame(() => { maps.forEach(m => m.invalidateSize()); reveal(page); });
 }
+traceChat.mount({
+  site: 'steel-city', label: 'Steel City Bail', lang: () => LANG, fab: { en: 'Ask us', es: 'Pregúntenos' }, name: 'Steel City Bail', status: { en: 'AI assistant \u00b7 24/7', es: 'Asistente de IA \u00b7 24/7' },
+  note: { en: 'AI assistant for a concept agency. Not legal advice.', es: 'Asistente de IA de una agencia ficticia. No es asesoría legal.' }, page: traceDemo.page, context: rosterText, actions: CHAT_ACTS,
+  greeting: { en: 'Steel City Bail, 24/7. Tell me who got picked up and where, and I\u2019ll tell you straight whether you even need us.', es: 'Steel City Bail, 24/7. Dígame a quién arrestaron y dónde, y le diré con franqueza si de verdad nos necesita.' },
+  chips: { en: ['My brother got arrested', 'What does $5,000 bail cost?', 'Can you look up a name?'], es: ['Arrestaron a mi hermano', '¿Cuánto cuesta una fianza de $5,000?', '¿Puede buscar un nombre?'] },
+  theme: { bg: '#fff', ink: 'var(--ink)', head: 'var(--ink)', accent: 'var(--yellow)', 'accent-ink': 'var(--ink)', soft: 'var(--concrete)', line: 'var(--ink)', edge: 'var(--steel-2)', font: 'var(--f-body)', r: '3px', round: '3px', lift: '76px' }
+});
 addEventListener('hashchange', route);
 const drawer = $('#drawer'), mb = $('.menu-btn');
 function closeDrawer() { drawer.classList.remove('open'); drawer.setAttribute('aria-hidden', 'true'); mb.setAttribute('aria-expanded', 'false'); document.body.style.overflow = ''; }

@@ -263,6 +263,7 @@
       '<div class="foot">Built by <svg viewBox="0 0 240 240" width="14" height="14" aria-hidden="true"><path fill="var(--vermilion)" d="M120 42.05L167.9 89.95L120 137.85L72.1 89.95Z"/><path fill="var(--ink)" d="M59.9 102.15L107.81 150.05L59.9 197.95L12 150.05Z"/><path fill="var(--ink)" d="M180.1 102.15L228 150.05L180.1 197.95L132.19 150.05Z"/></svg><b style="color:var(--ink);letter-spacing:.08em">TRACE</b></div></aside>' +
       '<div class="main"><header class="top"><button class="iconbtn menu-btn" data-act="menu" aria-label="Open menu">' + ic('menu') + '</button><nav class="crumbs" id="crumbs" aria-label="Breadcrumb"></nav><span class="sp"></span>' +
       '<button class="search" data-act="palette" aria-label="Search">' + ic('search', 'sm') + '<span>Search bonds, people, pages…</span><kbd>⌘K</kbd></button>' +
+      '<button class="btn" data-act="copilot" aria-label="Ask the AI copilot">' + ic('spark', 'sm') + '<span class="lbl">Ask AI</span></button>' +
       '<button class="iconbtn" data-act="theme" aria-label="Toggle dark mode" id="themeBtn">' + ic('moon') + '</button>' +
       '<button class="iconbtn" data-act="notifs" aria-label="Notifications">' + ic('bell') + '<span class="dot" id="bellDot"></span></button>' +
       '<button class="me" data-act="profile" aria-label="Your profile">' + TB.av(me.name, 'sm') + '<span class="nm" style="font-weight:500">' + esc(me.first) + '</span></button>' +
