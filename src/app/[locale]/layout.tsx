@@ -75,7 +75,7 @@ export default async function LocaleLayout({
   return (
     // The font variables go on <html>: the stacks in globals.css are built on
     // :root, and a var() there can only see what is set on the root itself.
-    <html lang={locale} dir="ltr" className={fontVariables} suppressHydrationWarning>
+    <html lang={locale} dir="ltr" className={fontVariables} data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         <ThemeScript />
       </head>
