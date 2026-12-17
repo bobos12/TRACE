@@ -37,7 +37,7 @@
       "agencies."
     ],
     "subtitle": "Websites and software that get you the call.",
-    "lead": "Bail started and paid online, court reminders sent for you, an assistant that answers when you can’t — built by a senior team. Fixed price per phase, and the code is yours.",
+    "lead": "Bail started and paid online, court reminders sent for you, an assistant that answers when you can’t — built by a senior team. Fixed price per phase, under a written agreement.",
     "primaryCta": "Book a free call",
     "secondaryCta": "See it in action",
     "reassurance": "Free 30-minute call · We review your current site · No obligation",
@@ -52,7 +52,7 @@
     "title": "What every agency gets, in writing",
     "promises": [
       "A written scope and a fixed price",
-      "You own the domain, site and Google profile",
+      "You own your domain, content and Google profile",
       "Your phone number and rankings protected",
       "Your leads stay yours — never shared or resold",
       "Support after launch, on a simple monthly plan",
@@ -172,8 +172,8 @@
         "text": "A written scope and a fixed price for each phase. Stop after any phase and keep everything we built."
       },
       {
-        "title": "You own everything",
-        "text": "Domain, website, Google profile and code are in your name from day one."
+        "title": "You own your brand and data",
+        "text": "Domain, content, Google profile and customer data are in your name from day one."
       },
       {
         "title": "Your number and rankings protected",
@@ -579,7 +579,7 @@
     "about": {
       "seo": {
         "title": "About the Studio",
-        "description": "Trace Studio is a digital studio that designs and builds websites, software products and business systems for US companies, with its engineering team in Cairo. Fixed price per phase, and the code is yours."
+        "description": "Trace Studio is a digital studio that designs and builds websites, software products and business systems for US companies, with its engineering team in Cairo. Fixed price per phase, under a written agreement."
       },
       "eyebrow": "About ◆ The name",
       "title": "A trace is the mark that remains.",
@@ -623,7 +623,7 @@
         },
         {
           "title": "Measured, then handed over",
-          "text": "Source code, designs, documentation and accounts are yours."
+          "text": "On a custom project, code, designs and documentation are handed over on full payment."
         }
       ],
       "teamTitle": "The people behind TRACE",
@@ -667,7 +667,7 @@
         },
         {
           "q": "Do we own the code?",
-          "a": "Yes. Source code, designs, documentation and accounts are handed over to you — most clients have the repository in their own GitHub from day one."
+          "a": "On a custom development project, yes: the code, designs and documentation are handed over on full payment, as your agreement states. Subscription websites and TRACE software are licensed to you while you subscribe; a buyout can be agreed separately."
         },
         {
           "q": "Do you support it after launch?",
@@ -707,27 +707,123 @@
       },
       "terms": {
         "title": "Terms",
-        "updated": "Last updated: December 2026",
+        "updated": "Last updated: December 2026 · Version 2026-12",
         "sections": [
           {
             "heading": "About this site",
-            "body": "This site describes the services Trace Studio offers. Nothing on it is a binding quote or a contract."
+            "body": "This site describes the services Trace Studio Tech LLC (“Trace”) offers. Nothing on it is a binding quote. An order becomes binding when you accept it at checkout or sign an agreement. These Terms apply to website subscriptions, hosting and maintenance, custom development, TRACE Bail (CRM), TRACE Sign (e-signatures), AI chat features, online bail bond applications, dashboards and integrations (the “Services”). They are written for businesses; mandatory consumer laws still apply if you buy for personal use."
+          },
+          {
+            "heading": "Order of precedence",
+            "body": "If documents conflict, this order controls: (1) an agreement signed by both parties, including a custom development agreement; (2) your order and the plan terms shown at checkout; (3) a signed service level agreement; (4) a signed data processing agreement; (5) these Terms; (6) the Privacy Policy. Existing obligations continue unless amended in writing."
           },
           {
             "heading": "Project work",
-            "body": "Every project runs under a written agreement signed by both sides, covering scope, price, timing, ownership, confidentiality and support."
+            "body": "Custom development runs under a written agreement signed by both sides covering scope, price, timing, ownership, confidentiality and support. Work starts when we receive your order, first payment and the materials we ask for. Timelines are estimates and move with customer delays, scope changes, technical needs, third-party dependencies and events beyond our control. Work outside the agreed scope needs a written quote and your approval. Deliverables are accepted when you approve or launch them, or do not report a material defect within 7 business days."
           },
           {
-            "heading": "Subscription plans",
-            "body": "Launch, Growth, and Scale plans are billed monthly in advance and have a 4-month minimum term. After the first 4 months, you may cancel anytime, effective at the end of the current billing period. Yearly plans are billed annually in advance. Software-only plans (TRACE Sign, TRACE Bail, TRACE Bail + Sign) have no minimum term and may be canceled anytime, effective at the end of the current billing period. Payments are non-refundable except where required by law. If you cancel a website plan before the 4-month minimum, the remaining months of the minimum term are due."
+            "heading": "Monthly website plans",
+            "body": "Launch, Growth and Scale are billed monthly in advance with a 4-month minimum commitment, starting on the date of your first payment. If you cancel before completing four months you remain responsible for the remaining payments of the minimum commitment, to the extent the law allows. After four months the plan renews monthly; cancel before your next billing date to stop future renewals. Service continues to the end of the paid month. There is no prorated refund for voluntary cancellation during a paid period."
+          },
+          {
+            "heading": "Annual website plans",
+            "body": "Annual plans are a fixed 12-month commitment: you are buying twelve months of service, not prepaid monthly credits. Payments are non-refundable and non-proratable on voluntary early cancellation or deactivation. You may cancel the next renewal before the renewal date and service continues to the end of the paid year. If an annual plan is paid in installments, early cancellation does not remove the remaining installments, to the extent the law allows. These plan terms do not limit refunds or remedies required by law, rights in a separately signed agreement, or your remedies if Trace materially breaches these Terms and does not cure within 30 days of notice."
+          },
+          {
+            "heading": "Automatic renewal and billing",
+            "body": "You authorize Trace to charge your payment method on each renewal until you cancel; this authorization is given separately at checkout and is not created by these Terms alone. Cancelling stops future renewals; it does not end a minimum commitment or remove balances already owed. Cancel from your dashboard or by emailing info@trace-studio.tech. We email a reminder about 30 days before annual renewals. Price changes need at least 30 days’ written notice, apply only to later renewals, and never change a prepaid fixed term. Keep your payment and contact details current."
+          },
+          {
+            "heading": "Failed payments",
+            "body": "A failed payment does not cancel your plan. Day 1: we notify you. Day 3: reminder. Day 7: after notice we may suspend the affected Services. Day 30: after notice we may terminate the subscription. Suspension and termination do not remove amounts owed, Services can be restored once balances are paid, and we may pursue lawful collection. We charge no late, collection or reactivation fees. All steps follow applicable law and any notice your order requires."
           },
           {
             "heading": "Billing disputes and chargebacks",
-            "body": "If a charge looks wrong, contact us first at info@trace-studio.tech. We reply within one business day and correct any billing error promptly. Filing a chargeback or payment dispute with your bank does not cancel your plan or the 4-month minimum term on website plans. While a dispute is open, we may pause your website and software. If the dispute is decided in our favor, the disputed amount remains due, together with any dispute fee our payment processor charges us. Charges you authorized at checkout are not grounds for a chargeback; to stop future charges, cancel your plan as described above."
+            "body": "If a charge looks wrong, contact us first at info@trace-studio.tech. We reply within one business day and correct any billing error promptly. You keep every right you have with your card issuer and under card-network rules, and we do not penalize you for using them. A dispute does not by itself cancel your plan, and a legitimately owed balance can remain due. Where contractually and legally permitted, we may pause affected Services while a dispute is open, and we may give our payment processor the contract, payment authorization, service records and communications needed to answer it."
           },
           {
-            "heading": "Ownership",
-            "body": "On full payment for a phase, the source code, designs and documentation produced in that phase are yours."
+            "heading": "Refunds",
+            "body": "This section does not limit refunds or remedies required by law. Monthly and annual website plans: see above. Software plans: cancellation takes effect at the end of the paid period with no partial-period refund; billing errors and duplicate charges are refunded. Custom development: completed milestones and work performed are non-refundable; unearned prepayments for work not started are refunded as the signed agreement states. Third-party expenses paid on your behalf (domains, licenses, messaging) are non-refundable. Delays caused by you do not entitle you to a refund."
+          },
+          {
+            "heading": "Website ownership and license",
+            "body": "Subscription websites remain the intellectual property of Trace, to the extent Trace owns the rights. Paying subscription fees does not transfer ownership. You receive a limited, non-exclusive, non-transferable license to use the website during your active subscription, and it ends when the subscription ends. Trace keeps its source code, architecture, designs, templates, custom functionality, components, software, frameworks, integrations, database architecture, admin systems, infrastructure, tools and reusable intellectual property. Unless a written buyout or custom development agreement says otherwise, you are not entitled to source code, migration, independent hosting, transfer of proprietary systems, resale, redistribution or reproduction of them. A buyout may be requested; it is at Trace’s discretion, subject to third-party licenses and separately agreed pricing."
+          },
+          {
+            "heading": "What stays yours",
+            "body": "You keep your logos, trademarks, photographs, content, business information, Customer Data and domains registered in your name. Customer Data is yours and is separate from Trace’s database architecture and code. In a custom development agreement, ownership of bespoke deliverables passes as that agreement states, typically on full payment, excluding Trace’s reusable materials and third-party and open-source components, which stay under their own licenses."
+          },
+          {
+            "heading": "TRACE Bail and TRACE Sign",
+            "body": "TRACE Bail and TRACE Sign are licensed, not sold; Trace and its licensors own the software. Software-only plans have no minimum commitment unless your order says so, and cancellation takes effect at the end of the paid period. Your authorized users may use the software for your internal business; keep credentials private and remove former staff promptly. You grant Trace only the rights needed to provide, secure and support the Services. Features may be updated, and integrations may change. TRACE Sign provides an electronic signing workflow and an audit trail. You decide whether an electronic signature is appropriate for a transaction, you are responsible for obtaining signer consent where the federal ESIGN Act or a state UETA requires it, and for document content and signer identity checks beyond our tools. Trace does not guarantee that every electronic signature is valid or enforceable for every document or transaction."
+          },
+          {
+            "heading": "Bail bond industry",
+            "body": "Trace is a technology and software provider. It is not a bail bond agency, surety, law firm, legal adviser, court, government agency or underwriter, and nothing we provide is legal advice. You are responsible for bail licensing and regulatory compliance, eligibility and underwriting decisions, bail agreements, premium calculations, collateral, defendant and indemnitor information, required disclosures, and lawful collection of personal information. Rules differ by state. Trace does not guarantee the legal sufficiency of documents, forms or agreements you create or configure. These terms do not remove any legal obligation Trace has independently under law."
+          },
+          {
+            "heading": "AI features",
+            "body": "AI chat and automated replies may be inaccurate or incomplete and are not legal advice. You must review and supervise AI output. AI does not make binding bail, underwriting or legal decisions unless a lawful workflow you have expressly agreed to provides for it. Sensitive information is handled under the privacy and security terms below."
+          },
+          {
+            "heading": "Maintenance, support and availability",
+            "body": "Routine maintenance, depending on plan, covers security updates, bug fixes, hosting maintenance, minor text and image changes and technical support. Redesigns, new features, major structural changes, extra integrations, custom software and out-of-scope work are billable and need a separate written quote. Unlimited revisions are not included unless your plan says so. We use commercially reasonable efforts to keep Services available but do not guarantee uninterrupted or error-free operation or any uptime percentage. We are not responsible for interruptions from hosting providers, internet disruption, cyber incidents, third-party API failure, DNS or registrar issues or other causes beyond our reasonable control."
+          },
+          {
+            "heading": "No guarantee of results",
+            "body": "Trace does not guarantee search rankings, SEO performance, leads, conversions, sales, revenue, profit, bail bond applications or customer acquisition. We commit to professional services as described in your order, not to business outcomes. Except as stated in these Terms, the Services are provided as is and as available, and implied warranties are disclaimed to the extent the law allows."
+          },
+          {
+            "heading": "Your responsibilities",
+            "body": "You are responsible for accurate business information; content you are legally authorized to use; business and bail licenses; reviewing and approving website content; account security; lawful use; the consents needed from your customers, defendants and indemnitors; compliance with laws that apply to you; and current contact and billing details. Trace is not responsible for inaccurate information you supply or approve, subject to applicable law and our own obligations."
+          },
+          {
+            "heading": "Third-party services",
+            "body": "The Services depend on third parties such as hosting, domain registrars, payment processors, email and SMS carriers, AI providers, APIs and analytics. They have their own terms, prices, limits and availability, which can change. Trace remains responsible for its own obligations to you. Domains are registered in your name."
+          },
+          {
+            "heading": "Acceptable use",
+            "body": "You will not commit fraud; access systems without authorization; distribute malware; send spam; collect personal information unlawfully; infringe intellectual property; resell the Services without our written consent; interfere with security; reverse engineer the Services except where law permits; abuse our infrastructure; or violate telecommunications, privacy or consumer-protection laws. We may suspend or restrict the affected Services in proportion to the violation, and terminate for serious or repeated violations."
+          },
+          {
+            "heading": "Data, privacy and security",
+            "body": "Customer Data is yours; Trace processes it on your behalf to provide the Services and does not treat it as company property. You are responsible for having the right to provide it and for your own notices and consents. We use reasonable administrative, technical and physical safeguards, access controls and backups, and will notify you of a security incident affecting your Customer Data without undue delay as the law requires. We make no claim of SOC 2, HIPAA, PCI DSS, GDPR, CCPA or similar certification. Card data is handled by our payment processor. We use third-party subprocessors and our engineering team operates from outside the United States, so data may be accessed from there. See our Privacy Policy."
+          },
+          {
+            "heading": "Data export and retention",
+            "body": "You may export your Customer Data before termination. After a subscription ends we keep it for 30 days so you can retrieve it, tell you before permanent deletion, then securely delete it, with backups cycling out within 90 days. We may keep data longer where the law requires or for legal holds and active disputes. Source code is not Customer Data."
+          },
+          {
+            "heading": "Confidentiality",
+            "body": "Each party will protect the other’s non-public information, including Trace’s source code, processes, technical documentation and trade secrets and your Customer Data, use it only to perform the agreement, and share it only with those who need it. This excludes information that is public through no fault of the recipient, already known, independently developed or lawfully received from others. Disclosure required by law is allowed, with notice where lawful. These obligations last 3 years after termination, and for trade secrets and Customer Data as long as they stay protected."
+          },
+          {
+            "heading": "Limitation of liability",
+            "body": "Neither party is liable for indirect, incidental, consequential, special or punitive damages, or for lost profits, revenue, business opportunities, missed leads or missed bail applications, business interruption, or data loss caused by third parties, even if told of the risk. Trace’s total liability for all claims relating to a service is limited to the fees you paid for that service in the 12 months before the event giving rise to the claim. Nothing limits liability that cannot lawfully be limited, including fraud, willful misconduct, death or personal injury, or your payment obligations."
+          },
+          {
+            "heading": "Indemnification",
+            "body": "You will defend and indemnify Trace against third-party claims arising from your unlawful activities, infringing content you provide, your regulatory violations, unauthorized use of the Services through your account, your misuse of personal information, or your breach of these Terms. Trace will notify you promptly, you control the defense with reasonable cooperation, and you may not settle in a way that imposes liability on Trace without its consent. You do not indemnify Trace for its own misconduct or liabilities that cannot lawfully be shifted."
+          },
+          {
+            "heading": "Suspension and termination",
+            "body": "Besides the failed-payment steps above, we may suspend or terminate for an uncured material breach (30 days’ notice, or less for unlawful or harmful use), conduct that threatens security or other customers, or where the law requires. On termination licenses end and unpaid fees stay due. Sections that by nature should survive do."
+          },
+          {
+            "heading": "Governing law and disputes",
+            "body": "These Terms are governed by Wyoming law, subject to mandatory law where you are located. Before filing a claim, send written notice to info@trace-studio.tech and try in good faith to resolve it for 30 days. Unresolved disputes go to the state or federal courts located in Wyoming. Either party may seek urgent injunctive relief to protect intellectual property or confidential information."
+          },
+          {
+            "heading": "Force majeure",
+            "body": "Neither party is in breach for delay or failure caused by events beyond its reasonable control, including natural disasters, government action, major internet or infrastructure outages and widespread service-provider failures. The affected party will give prompt notice and reduce the effect where reasonable. This does not excuse amounts already due."
+          },
+          {
+            "heading": "Changes to these Terms",
+            "body": "We may update these Terms and will post the new version with its date, and email you at least 30 days before material changes take effect. Changes apply to new orders and later renewals and do not retroactively change a signed agreement or a prepaid fixed term. Where the law requires your agreement, we will ask for it."
+          },
+          {
+            "heading": "General",
+            "body": "If a provision is unenforceable the rest stays in force. These Terms and your order are the entire agreement. Not enforcing a right does not waive it. You may not assign without our consent; we may assign in a merger or sale of assets. The parties are independent contractors. You agree to receive notices by email and in your account and to sign electronically. Notices to Trace go to info@trace-studio.tech."
           },
           {
             "heading": "Our work shown here",
@@ -1294,7 +1390,7 @@
         },
         {
           "q": "Who owns the website and the data?",
-          "a": "You do. Your domain, website, Google profile and every record in TRACE Bail and TRACE Sign are in your name from day one, and yours to export."
+          "a": "You own your domain, content, Google profile and every record in TRACE Bail and TRACE Sign, and can export them. Subscription websites and TRACE software themselves are licensed to you, not sold."
         },
         {
           "q": "Can I change plans later?",
