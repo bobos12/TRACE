@@ -63,22 +63,23 @@ export function Footer({ locale }: { locale: Locale }) {
         {/* Link columns. */}
         <div className="grid grid-cols-2 gap-x-8 gap-y-10 border-t border-line pt-10 md:grid-cols-4">
           <Column title={ui.footerServices ?? 'Services'}>
-            {services.map((s) => (
+            {services.slice(0, 3).map((s) => (
               <FooterLink key={s.slug} href={`/services/${s.slug}`}>
                 {s.title}
               </FooterLink>
             ))}
+            <FooterLink href="/bail-bonds">{ui.bailBonds}</FooterLink>
           </Column>
 
           <Column title={ui.footerWork ?? 'Work'}>
             <FooterLink href="/work">{site.work.cta}</FooterLink>
             <FooterLink href="/services">{site.services.cta}</FooterLink>
-            <FooterLink href="/bail-bonds">{ui.bailBonds}</FooterLink>
           </Column>
 
           <Column title={ui.footerCompany ?? 'Company'}>
             <FooterLink href="/about">{ui.about}</FooterLink>
             <FooterLink href="/contact">{ui.contact}</FooterLink>
+            <FooterLink href="/terms">{site.footer.terms}</FooterLink>
           </Column>
 
           <div className="flex flex-col gap-3">
