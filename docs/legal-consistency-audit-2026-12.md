@@ -197,3 +197,31 @@ pricing; footer, Privacy and Terms are updated; the ABB proposal no longer opens
   feed the chat automatically.
 * `d:\Development\Projects\TRACE-main` is an older snapshot without the v2026-12 Terms; this work is in the git clone
   `d:\Development\Projects\TRACE` (fast-forwarded to `origin/main` e4fe804 first).
+
+---
+
+## 4. Third pass (2026-12-17, owner's decisions)
+
+* **1 — "$0 until your site is live": removed.** Deleted `pricing.zero` (not rendered on the site; only fed the
+  chat assistant), "no upfront payment" from the pricing lead, and "first month billed at go-live" from the note.
+* **2 — Stripe consent settings:** the owner is handling these in Stripe.
+* **3 — operations not yet in place: promises removed.**
+  * Terms §5: no dashboard; cancel by email, confirmed in writing. The 30-day annual renewal reminder is removed
+    (also from both checkout dialogs).
+  * Terms §6: the day 1/3/7/30 failed-payment steps are now "notify, then after notice suspend and later
+    terminate".
+  * Terms §20 and Privacy: the 30-day retrieval window and 90-day backup cycle are replaced by "a copy of your
+    Customer Data on request before the subscription ends; deleted within a reasonable time after".
+  * "Hosting, security and daily backups" → "Hosting and security" (pricing, compare table, ABB proposal).
+    "Encrypted, and yours to export" (TRACE Sign) → "Every signed document kept in one place". The TRACE Bail
+    demo's "Daily backups" and "Data export" settings rows are removed. FAQs say "ask us for a copy of your data".
+  * Terms text changed after publication but kept version 2026-12: there are no customers yet (owner), so no one
+    has accepted the earlier wording.
+* **4 — existing customers:** none yet (owner). No notice needed.
+* **5 — company details:** "Trace Studio Tech LLC, a Wyoming limited liability company, 30 N Gould St, Ste N,
+  Sheridan, WY 82801" is now in the Terms (§0, and §28 for mailed notices), the Privacy Policy and the footer. The
+  Ontario, CA office address in `content/contact.json` is unchanged.
+
+**Still needs figures from the owner** (not changed, so nothing is guessed): support response times (1 business
+day / same business day / 4 business hours), "Up to 10 hours of custom work every month", the launch time
+(14 days vs 2–3 weeks vs 4–6 weeks vs 6 weeks), the analytics retention period, and the Gemini API tier.

@@ -113,7 +113,6 @@ export function Footer({ locale }: { locale: Locale }) {
                   </a>
                 </li>
               ))}
-              {/* TODO: add the US company registration (state + entity) once formed — US buyers look for it. */}
             </ul>
             {socials.length ? (
               <ul className="-ms-2.5 mt-2 flex gap-1">
@@ -139,6 +138,7 @@ export function Footer({ locale }: { locale: Locale }) {
         <div className="flex flex-col gap-4 border-t border-line pt-8 md:flex-row md:items-center md:justify-between">
           <p className="body-sm text-ink-faint">
             {contact.cities[locale].join(' · ')} — {site.footer.rights}
+            <span className="block">{site.footer.legal}</span>
           </p>
           <div className="flex flex-wrap items-center gap-4">
             <Link href="/privacy" className="body-sm text-ink-muted hover:text-ink">

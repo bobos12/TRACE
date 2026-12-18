@@ -318,13 +318,6 @@ const siteSchema = z.object({
       )
       .length(3),
     promises: z.array(z.object({ icon: z.string().min(1), text: z.string().min(1) })).min(1),
-    /** The headline promise — no setup fee, nothing upfront — shown large above the cards. */
-    zero: z.object({
-      label: z.string().min(1),
-      title: z.string().min(1),
-      text: z.string().min(1),
-      items: z.array(z.object({ amount: z.string().min(1), label: z.string().min(1) })).min(1),
-    }),
     disclosure: z.object({
       title: z.string().min(1),
       text: z.string().min(1),
@@ -509,6 +502,8 @@ const siteSchema = z.object({
   footer: z.object({
     tagline: z.string().min(1),
     rights: z.string().min(1),
+    /** The company behind the site: legal name, state and registered address. */
+    legal: z.string().min(1),
     privacy: z.string().min(1),
     terms: z.string().min(1),
     /** Directories that list TRACE, linked from the footer on every page. */

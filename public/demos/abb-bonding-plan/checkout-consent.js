@@ -36,7 +36,7 @@
       label: 'Yearly',
       price: function (p) { return usd(p * YEARLY_MONTHS) + ' a year, billed annually in advance'; },
       commitment: function () { return 'A fixed 12-month commitment. You are buying twelve months of service, not prepaid monthly credit.'; },
-      refund: 'Annual payments are non-refundable and not prorated if you cancel early. Turn off renewal any time before the renewal date and service continues to the end of the paid year. We email you about 30 days before each renewal.',
+      refund: 'Annual payments are non-refundable and not prorated if you cancel early. Turn off renewal any time before the renewal date and service continues to the end of the paid year.',
       authorize: function (p) {
         return 'I authorize Trace Studio Tech LLC to charge my payment method ' + usd(p * YEARLY_MONTHS) +
           ' for each 12-month term until I cancel, and I understand annual payments are non-refundable if I cancel early.';

@@ -269,7 +269,8 @@
         "label": "Listed on BailWatcher",
         "href": "https://bailwatcher.com/directory/tools/trace-studio"
       }
-    ]
+    ],
+    "legal": "Trace Studio Tech LLC, a Wyoming limited liability company · 30 N Gould St, Ste N, Sheridan, WY 82801"
   },
   "floating": {
     "book": "Book a call",
@@ -685,7 +686,7 @@
         "sections": [
           {
             "heading": "Who we are",
-            "body": "This Privacy Policy explains how Trace Studio Tech LLC (“Trace”, “we”) handles personal information on trace-studio.tech, on the demo and proposal pages we host, and in our services: website subscriptions, TRACE Bail, TRACE Sign and our AI assistants. Questions and requests go to info@trace-studio.tech. Our Terms of Service explain how we handle the data our customers put into our services."
+            "body": "This Privacy Policy explains how Trace Studio Tech LLC, a Wyoming limited liability company (“Trace”, “we”) handles personal information on trace-studio.tech, on the demo and proposal pages we host, and in our services: website subscriptions, TRACE Bail, TRACE Sign and our AI assistants. Questions and requests go to info@trace-studio.tech, or by mail to Trace Studio Tech LLC, 30 N Gould St, Ste N, Sheridan, WY 82801. Our Terms of Service explain how we handle the data our customers put into our services."
           },
           {
             "heading": "What you send us",
@@ -717,7 +718,7 @@
           },
           {
             "heading": "How long we keep it",
-            "body": "Enquiries, leads and emails: for as long as we are in conversation, and afterwards while they may still be relevant to our business, until you ask us to delete them. Site analytics: we do not yet delete these automatically on a fixed schedule; we delete them on request. Billing and payment records: as long as tax and accounting law requires. Checkout acceptance records: while you are a customer and for as long afterwards as we may need them to answer a billing dispute or legal claim; they are kept apart from site analytics and are not deleted with them. Data our customers store in our services: as their agreement with us and our Terms of Service set out — after a subscription ends we keep it for 30 days so the customer can retrieve it, then delete it, with backups cycling out within 90 days, unless the law requires us to keep it longer."
+            "body": "Enquiries, leads and emails: for as long as we are in conversation, and afterwards while they may still be relevant to our business, until you ask us to delete them. Site analytics: we do not yet delete these automatically on a fixed schedule; we delete them on request. Billing and payment records: as long as tax and accounting law requires. Checkout acceptance records: while you are a customer and for as long afterwards as we may need them to answer a billing dispute or legal claim; they are kept apart from site analytics and are not deleted with them. Data our customers store in our services: as their agreement with us and our Terms of Service set out — after a subscription ends we delete it within a reasonable time, unless the law requires us to keep it longer."
           },
           {
             "heading": "Security",
@@ -725,7 +726,7 @@
           },
           {
             "heading": "Your choices and rights",
-            "body": "You can ask us to tell you what personal information we hold about you, correct it, delete it, or stop contacting you, by emailing info@trace-studio.tech. We will confirm in writing and respond within the time the law requires. Depending on where you live, you may have further rights under your state’s privacy law, and we will honor them where they apply. We will not treat you differently for using them."
+            "body": "You can ask us to tell you what personal information we hold about you, correct it, delete it, or stop contacting you, by emailing info@trace-studio.tech or writing to us at 30 N Gould St, Ste N, Sheridan, WY 82801. We will confirm in writing and respond within the time the law requires. Depending on where you live, you may have further rights under your state’s privacy law, and we will honor them where they apply. We will not treat you differently for using them."
           },
           {
             "heading": "Children",
@@ -743,7 +744,7 @@
         "sections": [
           {
             "heading": "About this site",
-            "body": "This site describes the services Trace Studio Tech LLC (“Trace”) offers. Nothing on it is a binding quote. An order becomes binding when you accept it at checkout or sign an agreement. These Terms apply to website subscriptions, hosting and maintenance, custom development, TRACE Bail (CRM), TRACE Sign (e-signatures), AI chat features, online bail bond applications, dashboards and integrations (the “Services”). They are written for businesses; mandatory consumer laws still apply if you buy for personal use."
+            "body": "This site describes the services Trace Studio Tech LLC, a Wyoming limited liability company, 30 N Gould St, Ste N, Sheridan, WY 82801 (“Trace”) offers. Nothing on it is a binding quote. An order becomes binding when you accept it at checkout or sign an agreement. These Terms apply to website subscriptions, hosting and maintenance, custom development, TRACE Bail (CRM), TRACE Sign (e-signatures), AI chat features, online bail bond applications, dashboards and integrations (the “Services”). They are written for businesses; mandatory consumer laws still apply if you buy for personal use."
           },
           {
             "heading": "Order of precedence",
@@ -763,11 +764,11 @@
           },
           {
             "heading": "Automatic renewal and billing",
-            "body": "You authorize Trace to charge your payment method on each renewal until you cancel; this authorization is given separately at checkout and is not created by these Terms alone. Cancelling stops future renewals; it does not end a minimum commitment or remove balances already owed. Cancel from your dashboard or by emailing info@trace-studio.tech. We email a reminder about 30 days before annual renewals. Price changes need at least 30 days’ written notice, apply only to later renewals, and never change a prepaid fixed term. Keep your payment and contact details current."
+            "body": "You authorize Trace to charge your payment method on each renewal until you cancel; this authorization is given separately at checkout and is not created by these Terms alone. Cancelling stops future renewals; it does not end a minimum commitment or remove balances already owed. Cancel by emailing info@trace-studio.tech; we confirm the cancellation, and the date service ends, in writing. Price changes need at least 30 days’ written notice, apply only to later renewals, and never change a prepaid fixed term. Keep your payment and contact details current."
           },
           {
             "heading": "Failed payments",
-            "body": "A failed payment does not cancel your plan. Day 1: we notify you. Day 3: reminder. Day 7: after notice we may suspend the affected Services. Day 30: after notice we may terminate the subscription. Suspension and termination do not remove amounts owed, Services can be restored once balances are paid, and we may pursue lawful collection. We charge no late, collection or reactivation fees. All steps follow applicable law and any notice your order requires."
+            "body": "A failed payment does not cancel your plan. We will notify you, and if the balance stays unpaid, after notice we may suspend the affected Services and later terminate the subscription. Suspension and termination do not remove amounts owed, Services can be restored once balances are paid, and we may pursue lawful collection. We charge no late, collection or reactivation fees. All steps follow applicable law and any notice your order requires."
           },
           {
             "heading": "Billing disputes and chargebacks",
@@ -823,7 +824,7 @@
           },
           {
             "heading": "Data export and retention",
-            "body": "You may export your Customer Data before termination. After a subscription ends we keep it for 30 days so you can retrieve it, tell you before permanent deletion, then securely delete it, with backups cycling out within 90 days. We may keep data longer where the law requires or for legal holds and active disputes. Source code is not Customer Data."
+            "body": "Before your subscription ends you may ask us for a copy of your Customer Data. After it ends we delete Customer Data within a reasonable time, unless the law requires us to keep it longer or it is subject to a legal hold or an active dispute. Source code is not Customer Data."
           },
           {
             "heading": "Confidentiality",
@@ -855,7 +856,7 @@
           },
           {
             "heading": "General",
-            "body": "If a provision is unenforceable the rest stays in force. These Terms and your order are the entire agreement. Not enforcing a right does not waive it. You may not assign without our consent; we may assign in a merger or sale of assets. The parties are independent contractors. You agree to receive notices by email and in your account and to sign electronically. Notices to Trace go to info@trace-studio.tech."
+            "body": "If a provision is unenforceable the rest stays in force. These Terms and your order are the entire agreement. Not enforcing a right does not waive it. You may not assign without our consent; we may assign in a merger or sale of assets. The parties are independent contractors. You agree to receive notices by email and in your account and to sign electronically. Notices to Trace go to info@trace-studio.tech and by mail to Trace Studio Tech LLC, 30 N Gould St, Ste N, Sheridan, WY 82801."
           },
           {
             "heading": "Our work shown here",
@@ -1037,7 +1038,7 @@
           {
             "icon": "lock",
             "title": "Secure storage",
-            "text": "Encrypted, and yours to export."
+            "text": "Every signed document kept in one place."
           }
         ],
         "order": "Start for $1",
@@ -1064,10 +1065,10 @@
     "detailsHide": "Hide details"
   },
   "pricing": {
-    "_note": "Prices set by the owner (2026-11-22). Website plans: Launch $299/mo, Growth $450/mo (AI agent permanently included), Scale $799/mo; 4-month minimum, no setup fee, first month billed at go-live, yearly = 2 months free. Software only: TRACE Sign $25/mo, TRACE Bail $49/mo (2 users, extra users $15/mo, 500 texts/mo then $0.03), bundle $65/mo; first month $1, no minimum. Founding offer: the first 20 agencies lock today's price for life (no counter shown). PLACEHOLDERS to confirm: the AI agent's $150/mo price after the offer, \"live in 14 days\", 10 custom-work hours on Scale, support response times, office limits.",
+    "_note": "Prices set by the owner (2026-11-22). Website plans: Launch $299/mo, Growth $450/mo (AI agent permanently included), Scale $799/mo; 4-month minimum, no setup fee, yearly = 2 months free. Software only: TRACE Sign $25/mo, TRACE Bail $49/mo (2 users, extra users $15/mo, 500 texts/mo then $0.03), bundle $65/mo; first month $1, no minimum. Founding offer: the first 20 agencies lock today's price for life (no counter shown). PLACEHOLDERS to confirm: the AI agent's $150/mo price after the offer, \"live in 14 days\", 10 custom-work hours on Scale, support response times, office limits.",
     "eyebrow": "Pricing",
     "title": "One monthly price. Everything handled.",
-    "lead": "Your website, your software and the people who build it — on one simple plan. No setup fee, no upfront payment, no hidden fees.",
+    "lead": "Your website, your software and the people who build it — on one simple plan. No setup fee, no hidden fees.",
     "offer": {
       "label": "Year-end offer",
       "text": "Start Launch before December 31 and the TRACE AI agent is free for the rest of the year.",
@@ -1121,7 +1122,7 @@
         "features": [
           "A custom website designed for your agency",
           "English and Spanish pages",
-          "Hosting, security and daily backups",
+          "Hosting and security",
           "Google Business Profile and local SEO",
           "Click-to-call and lead forms to your phone",
           "Minor text and photo updates on request",
@@ -1246,7 +1247,7 @@
               ]
             },
             {
-              "label": "Hosting, security and daily backups",
+              "label": "Hosting and security",
               "values": [
                 true,
                 true,
@@ -1431,7 +1432,7 @@
         },
         {
           "q": "Who owns the website and the data?",
-          "a": "You keep your domain, logo and branding, content, Google Business Profile and every record in TRACE Bail and TRACE Sign, and you can export your data. The website itself — its code, design and the systems behind it — belongs to Trace Studio Tech LLC and is licensed to you while you subscribe, so it is not transferred if you leave. A buyout can be discussed separately."
+          "a": "You keep your domain, logo and branding, content, Google Business Profile and every record in TRACE Bail and TRACE Sign, and you can ask us for a copy of your data. The website itself — its code, design and the systems behind it — belongs to Trace Studio Tech LLC and is licensed to you while you subscribe, so it is not transferred if you leave. A buyout can be discussed separately."
         },
         {
           "q": "Can I change plans later?",
@@ -1451,25 +1452,6 @@
         }
       ],
       "title": "Plans & pricing."
-    },
-    "zero": {
-      "label": "$0 to start",
-      "title": "Nothing to pay until your site is live.",
-      "text": "Your first month is billed the day your site goes live — not a dollar before.",
-      "items": [
-        {
-          "amount": "$0",
-          "label": "Setup fee"
-        },
-        {
-          "amount": "$0",
-          "label": "Upfront"
-        },
-        {
-          "amount": "$0",
-          "label": "Hidden fees"
-        }
-      ]
     },
     "founding": {
       "label": "Founding agencies",
@@ -1578,7 +1560,7 @@
       "yearly": {
         "price": "{total} a year, billed annually in advance",
         "commitment": "A fixed 12-month commitment. You are buying twelve months of service, not prepaid monthly credit.",
-        "refund": "Annual payments are non-refundable and not prorated if you cancel early. Turn off renewal any time before the renewal date and service continues to the end of the paid year. We email you about 30 days before each renewal.",
+        "refund": "Annual payments are non-refundable and not prorated if you cancel early. Turn off renewal any time before the renewal date and service continues to the end of the paid year.",
         "authorize": "I authorize Trace Studio Tech LLC to charge my payment method {total} for each 12-month term until I cancel, and I understand annual payments are non-refundable if I cancel early."
       },
       "software": {
