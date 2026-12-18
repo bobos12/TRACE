@@ -580,7 +580,7 @@
     "about": {
       "seo": {
         "title": "About the Studio",
-        "description": "Trace Studio is a digital studio that designs and builds websites, software products and business systems for US companies, with its engineering team in Cairo. Fixed price per phase, under a written agreement."
+        "description": "Trace Studio is a digital studio that designs and builds websites, software products and business systems for US companies. Fixed price per phase, under a written agreement."
       },
       "eyebrow": "About ◆ The name",
       "title": "A trace is the mark that remains.",
@@ -588,7 +588,7 @@
       "story": [
         "Most businesses need similar skeletons — accounts, orders, approvals, dashboards. What makes a system theirs is how it is shaped around their people, their tools and their workflow. That shaping is the mark it leaves.",
         "Trace Studio builds the skeleton properly, then places the mark. We started because too many companies were paying for templates with their logo on top, or for developer hours with nobody accountable for the result.",
-        "We are a US-facing studio with our engineering team in Cairo. Our mark is three nuqtas — the Arabic word for the dots that turn one letter into another — a nod to where we build. You get senior engineers who overlap your working day, a fixed price per phase, and your domain, brand and data always in your name."
+        "We are a US-facing studio. Our mark is three nuqtas — the Arabic word for the dots that turn one letter into another. You get senior engineers who overlap your working day, a fixed price per phase, and your domain, brand and data always in your name."
       ],
       "meaningsTitle": "Three readings, three commitments",
       "meanings": [
@@ -628,7 +628,7 @@
         }
       ],
       "teamTitle": "The people behind TRACE",
-      "teamLocation": "Travis is based in Ontario, California, where he operates from his virtual office. Our Lead Engineer, Ahmed, is based in Cairo and Dubai.",
+      "teamLocation": "Travis is based in Ontario, California, where he operates from his virtual office. Our Lead Engineer, Ahmed, is based in Dubai.",
       "team": [
         {
           "name": "Travis Lopez",
@@ -660,7 +660,7 @@
         },
         {
           "q": "Where is your team?",
-          "a": "Our engineering team is in Cairo, Egypt. You get one point of contact from the first call to launch."
+          "a": "Travis, our founder, is in Ontario, California, and our lead engineer is in Dubai. You get one point of contact from the first call to launch."
         },
         {
           "q": "Will you sign an NDA?",
@@ -714,7 +714,7 @@
           },
           {
             "heading": "Where it is processed",
-            "body": "We are a US company, and most of our providers store data in the United States. Our engineering team works from outside the United States, including Egypt and the United Arab Emirates, and may access our systems and data from there to build, support and secure the services. Some providers may also process data in other countries. Wherever it is accessed, we protect it as this policy describes."
+            "body": "We are a US company, and most of our providers store data in the United States. Our engineering team works from outside the United States and may access our systems and data from there to build, support and secure the services. Some providers may also process data in other countries. Wherever it is accessed, we protect it as this policy describes."
           },
           {
             "heading": "How long we keep it",

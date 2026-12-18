@@ -11,7 +11,7 @@ before you paste.
 
 **Tagline** (120 characters max)
 
-> Websites, apps and business systems for US businesses. Senior engineers. Fixed price, and you own the code.
+> Websites, apps and business systems for US businesses. Senior engineers. Fixed price, and your domain and data stay yours.
 
 **About**
 
@@ -28,9 +28,8 @@ before you paste.
 > • A fixed price per phase
 > • Working software every two weeks
 > • One point of contact, start to finish
-> • The freedom to stop after any phase and keep everything
 >
-> USA · Cairo
+> USA
 >
 > Book a free 30-minute call: trace.studio
 
@@ -43,26 +42,26 @@ before you paste.
 
 > Software studio for US businesses ◆
 > Websites · Apps · Business systems
-> Fixed price. You own the code.
-> USA · Cairo ↓ Book a free call
+> Fixed price. Your domain and data stay yours.
+> USA ↓ Book a free call
 
 Name field: **TRACE · Software Studio** (the name field is searchable — the
 words "Software Studio" help people find you).
 
 ## X (160 characters)
 
-> Software studio for US businesses. Websites, apps and business systems — senior engineers, fixed price per phase, and the code is yours.
+> Software studio for US businesses. Websites, apps and business systems — senior engineers, fixed price per phase, your domain and data always yours.
 
-Location: **USA · Cairo**
+Location: **USA**
 
 ## Facebook page
 
 **Intro**
 
-> Software studio for US businesses. Websites, apps and business systems, built around how you work. Fixed price per phase — and you own the code.
+> Software studio for US businesses. Websites, apps and business systems, built around how you work. Fixed price per phase — and your domain and data stay yours.
 
 ## Email signature
 
 > **Your Name** · Role, TRACE
-> Websites · Apps · Business systems — USA · Cairo
+> Websites · Apps · Business systems — USA
 > trace.studio · Book a free 30-minute call

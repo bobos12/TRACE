@@ -19,7 +19,7 @@ Do these in order. Every file named here is in this kit.
 - [ ] Tagline and About: copy from `bios.md` → LinkedIn.
 - [ ] Website: the site URL. Industry: *Software Development*.
       Company size: your real headcount. Type: *Privately held*.
-- [ ] Locations: add the US address (when the US entity exists) and Cairo.
+- [ ] Locations: add the US address only.
 - [ ] Custom button: **Visit website** → the booking link.
 - [ ] Every founder and team member: set TRACE as their current employer so
       they show on the page, and use `linkedin-personal-banner-1584x396.png`

@@ -17,7 +17,7 @@ them on X.
 > business actually works, not around a template.
 >
 > You talk directly to the senior engineers who write your code, on your
-> hours. Fixed price per phase. The code is yours from day one.
+> hours. Fixed price per phase. Your domain and data stay yours.
 >
 > Book a free 30-minute call — link in bio / in the comments.
 
@@ -49,7 +49,7 @@ them on X.
 > → Fixed price per phase
 > → Working software every two weeks
 > → One point of contact, start to finish
-> → Stop after any phase and keep everything
+> → Your domain, content and data go with you if you leave
 >
 > Hold us to it.
 

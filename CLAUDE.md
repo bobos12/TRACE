@@ -1,6 +1,6 @@
 # CLAUDE.md — TRACE website
 
-You are building the marketing website for **TRACE**, a software studio serving **US businesses**, with its engineering team in Cairo ("USA · Cairo").
+You are building the marketing website for **TRACE**, a software studio serving **US businesses** ("USA"). Don't mention Cairo or Egypt anywhere on the site (owner, 2026-12-17).
 
 **Job of the site:** convince US companies to trust TRACE, then get them to contact us — **book a call first, email second**. Phone is secondary. There is no WhatsApp (owner's decision, 2026-10-08).
 

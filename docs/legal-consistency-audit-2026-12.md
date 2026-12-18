@@ -74,7 +74,7 @@ your name". Both were inaccurate. The new policy, from what the code actually do
 * Who it's shared with: Vercel, Neon, Microsoft Clarity, Google, Stripe, Calendly, Resend, Twilio, CRM/email tools;
   demo-site requests also go to that agency.
 * TRACE Bail / TRACE Sign / customer sites: Trace is the agency's service provider; TRACE Sign audit-trail data.
-* International: engineering team outside the US (Egypt, UAE).
+* International: engineering team outside the US (countries not named, owner 2026-12-17).
 * Retention, stated as it really is: enquiries until no longer relevant or deleted on request; **analytics have no
   automatic deletion yet**; billing records per tax law; customer data 30 days after the subscription ends, then
   deleted, backups out within 90 days (ToS §20).

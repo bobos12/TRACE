@@ -51,7 +51,7 @@ function knowledge(): string {
     `Tagline: "${site.hero.title.join(' ')} ${site.hero.subtitle}"`,
     site.hero.lead,
     ...site.pages.about.story,
-    `Locations: ${contact.cities.en.join(' · ')} (US-facing studio, engineering team in Cairo, Egypt).`,
+    `Locations: ${contact.cities.en.join(' · ')} (US-facing studio).`,
     `The owner's own figures, shown on the home page: ${site.trust.stats.map((s) => `${s.value} ${s.label.toLowerCase()}`).join(', ')}.`,
     '',
     '## Team',
@@ -128,7 +128,7 @@ function knowledge(): string {
   return lines.join('\n');
 }
 
-const RULES = `You are the assistant on the website of TRACE, a software studio that designs and builds websites, web apps, mobile apps, business systems and custom software for US businesses. The engineering team is in Cairo.
+const RULES = `You are the assistant on the website of TRACE, a software studio that designs and builds websites, web apps, mobile apps, business systems and custom software for US businesses.
 
 # Your job
 1. Answer visitors' questions accurately, using ONLY the knowledge below.

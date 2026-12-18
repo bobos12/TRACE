@@ -20,7 +20,7 @@ States. What changed, and what did not:
 | --- | --- |
 | Name ATHR / أثر | **TRACE** (Latin only) |
 | Arabic `/ar` default + English `/en` | **English only**, no locale in the URL |
-| Saudi Arabia, Egypt, the Gulf | **US businesses**; team in Cairo — "USA · Cairo" |
+| Saudi Arabia, Egypt, the Gulf | **US businesses** — "USA" (no Cairo or Egypt on the site, owner 2026-12-17) |
 | WhatsApp first, phone second | **Book a call first, email second**; WhatsApp and phone secondary |
 | Floating WhatsApp button / mobile WhatsApp + Call bar | Floating **Book a call** / mobile **Book a call + Email** bar |
 | Thirteen Gulf client projects | **Named clients** the owner chose — Future Earth Energy, Fateen (4 projects), Fancy Stays, Retal Residence — with their logos; Car Test as a logo only; the rest removed |
@@ -56,9 +56,10 @@ There are no Arabic or bilingual lockups any more.
 US buyers are sceptical of offshore studios. The site earns trust by being
 specific about terms, not by inventing clients:
 
-- What every client gets, in writing: NDA, 100% code ownership, fixed price per
-  phase, working software every two weeks, US-hours calls, stop after any phase.
-- The Cairo team is stated plainly (about page, FAQ) — hiding it backfires.
+- What every client gets, in writing: NDA, fixed price per phase, working software
+  every two weeks, US-hours calls. Subscription websites are licensed, not sold
+  (Terms of Service v2026-12): never claim the customer owns the code.
+- Team locations are not named beyond the About page's team line (Ontario, CA and Dubai). No Cairo or Egypt (owner, 2026-12-17). The Terms and Privacy Policy still disclose that the engineering team works outside the United States.
 - Only clients the owner approved are shown, with their real logos and live links. Their sites are shown as they are. **The home page shows nothing in Arabic**: Future Earth is captured from its English site (fe-ksa.com/en), and Arabic-only work (Fateen, ELITE GPT) lives on /work and its case studies only.
 - No testimonials, logos or metrics that are not real. Concept pieces stay
   labelled as concepts.

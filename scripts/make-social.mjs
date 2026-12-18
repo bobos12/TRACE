@@ -123,7 +123,7 @@ const avatar = (bg, top, rest) => (s) => `<style>${base}body{width:${s}px;height
 const covers = {
   // Company page logo sits under the bottom-left; keep that corner quiet.
   'linkedin-company-cover-1128x191.png': [1128, 191, carbon(1128, 191, `
-    <div class="eb" style="position:absolute;left:300px;top:52px;font-size:12px;color:${C.muted}">Software studio ◆ USA · Cairo</div>
+    <div class="eb" style="position:absolute;left:300px;top:52px;font-size:12px;color:${C.muted}">Software studio ◆ USA</div>
     <div style="position:absolute;left:300px;top:76px;font-size:40px;font-weight:600;letter-spacing:-.03em;line-height:1">Every business leaves a mark<span class="stop"></span></div>
     <div style="position:absolute;left:300px;top:128px;font-size:17px;color:${C.muted}">Websites · Apps · Business systems · Custom software</div>
     <div class="cut" style="--cut:28px;position:absolute;right:0;top:0;width:150px;height:191px;background:${C.vermilion}"></div>
@@ -132,13 +132,13 @@ const covers = {
   // Profile photo overlaps the bottom-left; content sits right of it.
   'linkedin-personal-banner-1584x396.png': [1584, 396, carbon(1584, 396, `
     ${constellation([[470, 300], [560, 250], [650, 286], [745, 222]])}
-    <div class="eb" style="position:absolute;left:820px;top:96px;font-size:15px;color:${C.muted}">Founder, TRACE ◆ USA · Cairo</div>
+    <div class="eb" style="position:absolute;left:820px;top:96px;font-size:15px;color:${C.muted}">Founder, TRACE ◆ USA</div>
     <div style="position:absolute;left:820px;top:128px;width:640px;font-size:54px;font-weight:600;letter-spacing:-.035em;line-height:1.02">We build the software your business runs on<span class="stop"></span></div>
     <div class="eb" style="position:absolute;left:820px;top:292px;font-size:15px;letter-spacing:.06em;text-transform:none;color:${C.muted}">${DOMAIN}</div>`)],
 
   // Avatar overlaps bottom-left at roughly 0–330 × 300–500.
   'x-header-1500x500.png': [1500, 500, carbon(1500, 500, `
-    <div class="eb" style="position:absolute;left:420px;top:110px;font-size:15px;color:${C.muted}">Software studio ◆ USA · Cairo</div>
+    <div class="eb" style="position:absolute;left:420px;top:110px;font-size:15px;color:${C.muted}">Software studio ◆ USA</div>
     <div style="position:absolute;left:420px;top:142px;font-size:64px;font-weight:600;letter-spacing:-.04em;line-height:.98">Every business<br>leaves a mark<span class="stop"></span></div>
     <div style="position:absolute;left:420px;top:300px;font-size:22px;color:${C.muted}">We build the software that carries it.</div>
     <div class="shot" style="left:1010px;top:70px;width:560px;transform:rotate(-4deg)"><img src="${shots.dashboard}"></div>
@@ -146,7 +146,7 @@ const covers = {
 
   // Desktop shows 1640×624 centred; mobile crops the sides. Keep it central.
   'facebook-cover-1640x856.png': [1640, 856, carbon(1640, 856, `
-    <div class="eb" style="position:absolute;left:260px;top:300px;font-size:16px;color:${C.muted}">Software studio ◆ USA · Cairo</div>
+    <div class="eb" style="position:absolute;left:260px;top:300px;font-size:16px;color:${C.muted}">Software studio ◆ USA</div>
     <div style="position:absolute;left:260px;top:336px;font-size:76px;font-weight:600;letter-spacing:-.04em;line-height:.98">Every business<br>leaves a mark<span class="stop"></span></div>
     <div style="position:absolute;left:260px;top:520px;font-size:24px;color:${C.muted}">Websites · Apps · Business systems</div>
     <div class="shot" style="left:900px;top:250px;width:560px;transform:rotate(-3deg)"><img src="${shots.dashboard}"></div>
@@ -157,7 +157,7 @@ const covers = {
     ${constellation([[300, 1100], [520, 980], [760, 1060], [980, 940]])}
     <div class="wm" style="position:absolute;left:560px;top:560px;width:560px">${wordmark}</div>
     <div style="position:absolute;left:1220px;top:590px;width:800px;font-size:64px;font-weight:600;letter-spacing:-.035em;line-height:1.02">Every business leaves a mark<span class="stop"></span></div>
-    <div class="eb" style="position:absolute;left:1220px;top:760px;font-size:24px;color:${C.muted}">Websites · Apps · Systems ◆ USA · Cairo</div>`)],
+    <div class="eb" style="position:absolute;left:1220px;top:760px;font-size:24px;color:${C.muted}">Websites · Apps · Systems ◆ USA</div>`)],
 };
 
 /* ── 3. posts (1080 × 1350 unless noted) ────────────────────── */
@@ -203,7 +203,7 @@ const carousel = (folder, slides) => slides.forEach((html, i) => (posts[`${folde
 
 // 01 — introduction, one image
 posts['01-introducing-trace.png'] = [W, H, carbon(W, H, `
-  <div class="eb" style="position:absolute;left:80px;top:96px;font-size:20px;color:${C.muted}">Software studio ◆ USA · Cairo</div>
+  <div class="eb" style="position:absolute;left:80px;top:96px;font-size:20px;color:${C.muted}">Software studio ◆ USA</div>
   ${symbol(540, 380, 120)}
   <div style="position:absolute;left:80px;top:640px;width:920px;font-size:110px;font-weight:600;letter-spacing:-.045em;line-height:.95">Every business<br>leaves a mark<span class="stop"></span></div>
   <div style="position:absolute;left:80px;top:900px;font-size:44px;font-weight:500;letter-spacing:-.02em;color:${C.muted}">We build the software that carries it.</div>
@@ -285,12 +285,12 @@ const banner = (eyebrow, title, sub) => carbon(1200, 627, `
   <div class="wm" style="position:absolute;left:72px;bottom:52px;width:110px">${wordmark}</div>
   <div class="cut" style="--cut:36px;position:absolute;right:0;bottom:0;width:250px;height:250px;background:${C.vermilion}"></div>
   ${symbol(1075, 512, 34, C.carbon, C.carbon)}`);
-posts['linkedin/link-banner-intro-1200x627.png'] = [1200, 627, banner('Software studio ◆ USA · Cairo', 'Every business leaves a mark', 'Websites, apps, business systems and custom software — senior engineers, fixed price per phase.')];
+posts['linkedin/link-banner-intro-1200x627.png'] = [1200, 627, banner('Software studio ◆ USA', 'Every business leaves a mark', 'Websites, apps, business systems and custom software — senior engineers, fixed price per phase.')];
 posts['linkedin/link-banner-bail-bonds-1200x627.png'] = [1200, 627, banner('For bail bond agencies', 'Be the bondsman they call first', 'Bail bond websites and an assistant that answers at 2 a.m.')];
 posts['square/introducing-trace-1080x1080.png'] = [1080, 1080, carbon(1080, 1080, `
   ${symbol(540, 330, 110)}
   <div style="position:absolute;left:80px;right:80px;top:560px;text-align:center;font-size:92px;font-weight:600;letter-spacing:-.045em;line-height:.96">Every business<br>leaves a mark<span class="stop"></span></div>
-  <div class="eb" style="position:absolute;left:0;right:0;bottom:90px;text-align:center;font-size:18px;color:${C.muted}">Software studio ◆ USA · Cairo</div>`)];
+  <div class="eb" style="position:absolute;left:0;right:0;bottom:90px;text-align:center;font-size:18px;color:${C.muted}">Software studio ◆ USA</div>`)];
 
 /* ── 4. stories and highlight covers (1080 × 1920) ──────────── */
 
@@ -298,7 +298,7 @@ const SW = 1080;
 const SH = 1920;
 const stories = {
   'story-01-introducing-trace.png': carbon(SW, SH, `
-    <div class="eb" style="position:absolute;left:90px;top:240px;font-size:22px;color:${C.muted}">Software studio ◆ USA · Cairo</div>
+    <div class="eb" style="position:absolute;left:90px;top:240px;font-size:22px;color:${C.muted}">Software studio ◆ USA</div>
     ${symbol(540, 560, 130)}
     <div style="position:absolute;left:90px;top:840px;width:900px;font-size:116px;font-weight:600;letter-spacing:-.045em;line-height:.95">Every business<br>leaves a mark<span class="stop"></span></div>
     <div style="position:absolute;left:90px;top:1110px;font-size:42px;color:${C.muted}">We build the software that carries it.</div>

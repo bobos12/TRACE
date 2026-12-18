@@ -1,7 +1,6 @@
 # TRACE — website
 
-The marketing site for **TRACE**, a software studio for US businesses, with its
-engineering team in Cairo.
+The marketing site for **TRACE**, a software studio for US businesses.
 
 Its job is to make a US buyer trust the studio enough to talk:
 **book a call first, email second.** WhatsApp and phone stay available for those

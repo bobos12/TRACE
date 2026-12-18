@@ -52,7 +52,7 @@ const PAGES = {
   </style>
   <div style="position:absolute;left:72px;top:196px;width:330px">${wordmarkInk}</div>
   <p>Every business leaves a mark. We build the software that carries it.</p>
-  <div class="eb" style="position:absolute;left:72px;top:470px;color:#8E887A">Websites · Apps · Business systems · USA · Cairo</div>
+  <div class="eb" style="position:absolute;left:72px;top:470px;color:#8E887A">Websites · Apps · Business systems · USA</div>
   <div class="side"></div>
   <div class="n" style="--s:104px;--c:#E0461F;left:935px;top:232px"></div>
   <div class="n" style="--s:104px;--c:#E0461F;left:870px;top:297px"></div>

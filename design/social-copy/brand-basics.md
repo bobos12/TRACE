@@ -18,7 +18,7 @@ For anyone making a new post or graphic by hand (Canva, Figma, Keynote).
 
 - **Instrument Sans**, SemiBold (600), tight letter-spacing (−3 to −4%) for headlines.
 - **IBM Plex Mono**, Medium (500), UPPERCASE with wide spacing for small labels
-  ("SOFTWARE STUDIO ◆ USA · CAIRO").
+  ("SOFTWARE STUDIO ◆ USA").
 - Both are free on Google Fonts. The font files are also in the website project
   under `public/fonts/`.
 
