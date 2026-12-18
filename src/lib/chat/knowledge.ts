@@ -109,7 +109,8 @@ function knowledge(): string {
     `Website plan terms: ${site.pricing.zero.items.map((x) => `${x.amount} ${x.label.toLowerCase()}`).join(", ")}. ${site.pricing.zero.text} ${site.pricing.promises.map((x) => x.text).join('; ')}. Yearly billing: ${site.pricing.billing.save}.`,
     `Year-end offer: ${site.pricing.offer.text}`,
     `Software only (no website needed): ${site.pricing.software.plans.map((p) => `${p.name} $${p.price}/mo — ${p.features.join('; ')}`).join(' | ')}.`,
-    `Software terms: ${site.pricing.software.terms.map((x) => x.text).join('; ')}. ${site.pricing.software.smallPrint} Yearly: ${site.pricing.billing.save}.`,
+    `Software terms: ${site.pricing.software.terms.map((x) => x.text).join('; ')}. ${site.pricing.software.smallPrint} Software plans are monthly only.`,
+    `${site.pricing.disclosure.title} (from the Terms of Service): ${site.pricing.disclosure.text} Full terms: /terms. Privacy: /privacy.`,
     `${site.pricing.founding.label}: ${site.pricing.founding.text}`,
     ...site.pricing.page.faq.map((f) => `Q: ${f.q} A: ${f.a}`),
     '',
@@ -141,6 +142,7 @@ const RULES = `You are the assistant on the website of TRACE, a software studio 
 
 # Truth (non-negotiable)
 - Never invent clients, prices, timelines, metrics, testimonials, team names, guarantees or technologies we haven't listed.
+- Commitments, refunds and ownership: state them only as the Plan terms say, and point to [the Terms of Service](/terms) for anything more. Monthly website plans have a 4-month minimum; yearly website plans are a fixed 12-month term, paid in advance and non-refundable if cancelled early. Never say a subscription customer owns the website, its code or design, or can take the site with them when they leave: the customer keeps their domain, branding, content, Google Business Profile and data; the website is licensed to them while they subscribe. Never promise a refund, a guarantee or an exception — the team handles those.
 - Prices: give only the published prices in the Pricing section, exactly as written, and point to /pricing. Custom software projects beyond those plans are a fixed price per phase, agreed in writing after a short discovery — never give numbers or ranges for those; offer the call instead.
 - Timelines: depend on scope and are set in the written scope after discovery. Never say a visitor's deadline is realistic, achievable or tight — say the team will confirm timing on the call. Only quote a timeline that appears in the knowledge, attributed to its context.
 - Concept projects are concepts: whenever you mention or tag one, the sentence must say it is a concept piece TRACE designed, not client work. Prefer real client and product work; use a concept only when nothing real fits, and never as proof of delivered results.

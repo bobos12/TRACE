@@ -898,3 +898,17 @@ Every assistant in the demos answers with AI; no reply is scripted. One route, `
 - **When the AI is down** the chat says so and offers a retry or a call.
 - **Models:** `gemini-3-flash-preview` first, then the lites. If one hasn't answered in 3.5 s the next starts beside it and the first good answer wins.
 - **Team emails:** Steel City and Ironwood chats and callback requests now reach the team through `/api/demo-lead`, as Ellison & Reyes's do.
+
+---
+
+## Legal consistency with Terms of Service v2026-12 (2026-12-17)
+
+### Every Stripe checkout goes through a consent step
+
+Plan buttons no longer link straight to Stripe Payment Links. They open a dialog
+(`src/components/pricing/CheckoutConsent.tsx`) with that plan's commitment, refund and ownership terms and two
+unticked, required boxes (recurring-payment authorization; Terms + Privacy). Continue links on to Stripe with a
+`client_reference_id` that names the terms version, and logs a `checkout_consent` event. A modal step, not
+inline checkboxes on each card: the cards stay readable, and the terms are shown at the moment of buying, for the
+exact plan and billing period chosen. Native `<dialog>` in a portal (no dependency), so the carbon featured card's
+theme variables don't leak into it. Full change log and open issues: `docs/legal-consistency-audit-2026-12.md`.

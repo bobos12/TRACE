@@ -83,7 +83,17 @@ function ProductArt({ name }: { name: string }) {
  * it is in a line, the price block, one full-width Order button, and what the
  * order includes.
  */
-function Panel({ product, copy, software }: { product: Product; copy: Site['products']; software: Software }) {
+function Panel({
+  product,
+  copy,
+  software,
+  consent,
+}: {
+  product: Product;
+  copy: Site['products'];
+  software: Software;
+  consent: Site['pricing']['checkoutConsent'];
+}) {
   const plan = software.plans.find((p) => p.id === product.plan);
 
   return (
@@ -125,8 +135,8 @@ function Panel({ product, copy, software }: { product: Product; copy: Site['prod
         {plan ? (
           <>
             <StartLink
-              plan={plan.id}
-              href={plan.checkout}
+              plan={plan}
+              consent={consent}
               placement={`landing:product-${product.name.toLowerCase()}`}
             >
               {product.order}
@@ -184,7 +194,7 @@ export function Products({ site }: { site: Site }) {
         <ul className="-mx-6 flex snap-x snap-mandatory scroll-px-6 gap-4 overflow-x-auto px-6 pb-2 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-2 md:gap-5 md:overflow-visible md:px-0 md:pb-0 lg:gap-6 [&::-webkit-scrollbar]:hidden">
           {copy.items.map((product) => (
             <li key={product.name} className="w-[88%] flex-none snap-start md:w-auto">
-              <Panel product={product} copy={copy} software={site.pricing.software} />
+              <Panel product={product} copy={copy} software={site.pricing.software} consent={site.pricing.checkoutConsent} />
             </li>
           ))}
         </ul>

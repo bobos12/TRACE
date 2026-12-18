@@ -56,7 +56,7 @@
       "Your phone number and rankings protected",
       "Your leads stay yours — never shared or resold",
       "Support after launch, on a simple monthly plan",
-      "Stop after any phase, keep everything"
+      "Your domain, content and data go with you if you leave"
     ],
     "stats": [
       {
@@ -169,7 +169,7 @@
     "points": [
       {
         "title": "A fixed price, in writing",
-        "text": "A written scope and a fixed price for each phase. Stop after any phase and keep everything we built."
+        "text": "A written scope and a fixed price before work starts, and every plan term shown before you pay."
       },
       {
         "title": "You own your brand and data",
@@ -189,7 +189,7 @@
       },
       {
         "title": "Support after launch",
-        "text": "Updates, fixes and local SEO on a simple monthly plan — or a clean handover. Your choice."
+        "text": "Updates, fixes and local SEO on a simple monthly plan. If you ever leave, your domain, content and data go with you."
       }
     ]
   },
@@ -261,7 +261,7 @@
   },
   "footer": {
     "tagline": "Websites and software for bail bond agencies.",
-    "rights": "© 2026 Trace Studio. All rights reserved.",
+    "rights": "© 2026 Trace Studio Tech LLC. All rights reserved.",
     "privacy": "Privacy",
     "terms": "Terms",
     "listings": [
@@ -587,7 +587,7 @@
       "story": [
         "Most businesses need similar skeletons — accounts, orders, approvals, dashboards. What makes a system theirs is how it is shaped around their people, their tools and their workflow. That shaping is the mark it leaves.",
         "Trace Studio builds the skeleton properly, then places the mark. We started because too many companies were paying for templates with their logo on top, or for developer hours with nobody accountable for the result.",
-        "We are a US-facing studio with our engineering team in Cairo. Our mark is three nuqtas — the Arabic word for the dots that turn one letter into another — a nod to where we build. You get senior engineers who overlap your working day, a fixed price per phase, and everything we build handed over to you."
+        "We are a US-facing studio with our engineering team in Cairo. Our mark is three nuqtas — the Arabic word for the dots that turn one letter into another — a nod to where we build. You get senior engineers who overlap your working day, a fixed price per phase, and your domain, brand and data always in your name."
       ],
       "meaningsTitle": "Three readings, three commitments",
       "meanings": [
@@ -619,7 +619,7 @@
         },
         {
           "title": "Fixed price per phase",
-          "text": "Stop after any phase and keep everything we built up to that point."
+          "text": "On a custom project, stop after any paid phase and keep what that phase delivered, as your signed agreement states."
         },
         {
           "title": "Measured, then handed over",
@@ -677,36 +677,68 @@
       "_note": "PLACEHOLDER FAQ answers — replace before launch."
     },
     "legal": {
-      "_note": "DRAFT COPY — must be reviewed by a lawyer before launch.",
+      "_note": "Terms of Service v2026-12: reviewed (owner, 2026-12-17). Privacy Policy v2026-12: rewritten 2026-12-17 from what the code does — have counsel review it. Checkout wording in pricing.checkoutConsent follows the Terms; change both together.",
       "reviewBadge": "Draft — pending legal review",
       "privacy": {
-        "title": "Privacy",
-        "updated": "Last updated: December 2026",
+        "title": "Privacy Policy",
+        "updated": "Last updated: December 2026 · Version 2026-12",
         "sections": [
           {
-            "heading": "What we collect",
-            "body": "If you send us a message through the contact form we keep your name, company, email, phone number and what you wrote, so that we can reply. We do not collect anything else about you on this site."
+            "heading": "Who we are",
+            "body": "This Privacy Policy explains how Trace Studio Tech LLC (“Trace”, “we”) handles personal information on trace-studio.tech, on the demo and proposal pages we host, and in our services: website subscriptions, TRACE Bail, TRACE Sign and our AI assistants. Questions and requests go to info@trace-studio.tech. Our Terms of Service explain how we handle the data our customers put into our services."
           },
           {
-            "heading": "Analytics",
-            "body": "We record how visitors use this site so we can improve it: the pages you view, how far you scroll, what you click, how long you stay, where you came from, your device and browser, and your approximate location (city level, from your IP address). This is tied to a random ID kept in your browser, not to your name. If you send us your details through a form, we link them to that ID so we can follow up. We never record what you type into a field until you send the form, and never card or password fields. We also use Microsoft Clarity, which uses cookies to make session recordings and heatmaps for the same purpose; Microsoft's privacy statement covers how it handles data. We do not use advertising cookies, and we do not sell or share this data."
+            "heading": "What you send us",
+            "body": "When you use a form on this site or a demo page — the contact form, the chat’s “leave your details” form, a demo or callback request — we receive your name, company, email, phone number and what you wrote. If you leave your details in the chat, the conversation is sent to us with them. When you book a call, Calendly passes us your name, email and anything you add. When you buy a plan, Stripe processes the payment and gives us your name, email, business name, phone number, billing address, plan and payment status; we never receive or store your full card number. When you continue to checkout we record which plan and terms you were shown and accepted, the Terms version, the time, your IP address, approximate location and browser, and later the Stripe checkout and email it led to. We also keep the emails you send us."
           },
           {
-            "heading": "Calls, email and messaging",
-            "body": "Booking a call, emailing us or messaging us is also governed by your own agreement with those providers. Your message reaches us the same way any customer message would."
+            "heading": "Analytics and recordings",
+            "body": "We record how visitors use this site and our demo pages so we can improve them and follow up with people who asked us to: the pages you view, how far you scroll, what you click, how long you stay, where you came from, your device and browser, and your approximate location (city level, from your IP address). This is tied to a random ID kept in your browser’s local storage. If you send us your details through a form, or arrive from a link in an email we sent you, we link that activity to you. We never record what you type into a field, only that it was filled in, and we never read card, bank, PIN or password fields. We also use Vercel Web Analytics for page statistics and Microsoft Clarity, which uses cookies to make session recordings and heatmaps; Microsoft’s privacy statement covers how it handles that data. We do not use advertising cookies, and we do not sell your personal information or share it for cross-context advertising. You can block these tools with your browser’s privacy settings or a content blocker, or ask us to delete the analytics linked to you."
+          },
+          {
+            "heading": "AI assistants",
+            "body": "The chat on this site and the assistants on our demo pages send your messages to Google’s Gemini service to write each reply. We do not store chat conversations on our servers unless you leave your details in the chat, in which case the conversation is sent to us so we can reply. The conversation is kept in your browser tab until you close it. Please do not enter sensitive personal, legal or financial information into an AI assistant. AI replies can be wrong and are not legal advice."
+          },
+          {
+            "heading": "How we use it",
+            "body": "To reply to you, prepare proposals and demos, provide and bill for our services, send service and renewal notices, keep our systems secure, improve this site and our products, and meet legal, tax and accounting obligations."
+          },
+          {
+            "heading": "Who we share it with",
+            "body": "Only with service providers who process it for us under their own terms, and only as needed for the purposes above: Vercel (hosting and page statistics), Neon (our database), Microsoft Clarity (recordings and heatmaps), Google (AI replies), Stripe (payments), Calendly (call booking), Resend (email delivery), Twilio (text-message alerts), and the CRM and email tools we use to manage enquiries and customers. When you submit a request on a demo site we run for a bail agency, it is also sent to that agency. We may disclose information if the law requires it, to protect our rights or users’ safety, or as part of a merger or sale of our business."
+          },
+          {
+            "heading": "TRACE Bail, TRACE Sign and customer websites",
+            "body": "Our customers, such as bail bond agencies, use our websites, TRACE Bail and TRACE Sign to collect and manage information about their own clients, including defendants, indemnitors, applicants and signers. For that information we act as a service provider to the agency: the agency decides what is collected and why, and its own privacy notice applies. If you gave your information to an agency, please contact that agency first; we will help it respond. TRACE Sign records an audit trail for each signature, such as signer names, email addresses, IP addresses and the times documents were opened and signed. We use customer data only to provide, secure and support the services, never as our own property, and never sell it."
+          },
+          {
+            "heading": "Where it is processed",
+            "body": "We are a US company, and most of our providers store data in the United States. Our engineering team works from outside the United States, including Egypt and the United Arab Emirates, and may access our systems and data from there to build, support and secure the services. Some providers may also process data in other countries. Wherever it is accessed, we protect it as this policy describes."
           },
           {
             "heading": "How long we keep it",
-            "body": "We keep enquiries for as long as we are in conversation, and for a reasonable period afterwards in case you come back to us."
+            "body": "Enquiries, leads and emails: for as long as we are in conversation, and afterwards while they may still be relevant to our business, until you ask us to delete them. Site analytics: we do not yet delete these automatically on a fixed schedule; we delete them on request. Billing and payment records: as long as tax and accounting law requires. Checkout acceptance records: while you are a customer and for as long afterwards as we may need them to answer a billing dispute or legal claim; they are kept apart from site analytics and are not deleted with them. Data our customers store in our services: as their agreement with us and our Terms of Service set out — after a subscription ends we keep it for 30 days so the customer can retrieve it, then delete it, with backups cycling out within 90 days, unless the law requires us to keep it longer."
           },
           {
-            "heading": "Your choices",
-            "body": "Ask us to delete your details at any time and we will, then confirm it in writing."
+            "heading": "Security",
+            "body": "We use reasonable administrative, technical and physical safeguards, access controls and backups. No system is completely secure. We do not claim any security or privacy certification. Card details are handled by Stripe. If a security incident affects your personal information, we will notify you as the law requires."
+          },
+          {
+            "heading": "Your choices and rights",
+            "body": "You can ask us to tell you what personal information we hold about you, correct it, delete it, or stop contacting you, by emailing info@trace-studio.tech. We will confirm in writing and respond within the time the law requires. Depending on where you live, you may have further rights under your state’s privacy law, and we will honor them where they apply. We will not treat you differently for using them."
+          },
+          {
+            "heading": "Children",
+            "body": "This site and our services are for businesses. They are not directed to children under 16, and we do not knowingly collect their information."
+          },
+          {
+            "heading": "Changes",
+            "body": "We will post any change to this policy here with a new date and version, and tell customers by email before a material change takes effect."
           }
         ]
       },
       "terms": {
-        "title": "Terms",
+        "title": "Terms of Service",
         "updated": "Last updated: December 2026 · Version 2026-12",
         "sections": [
           {
@@ -1053,7 +1085,7 @@
       "yearlyMonths": 10,
       "perMonth": "/mo",
       "billedMonthly": "Billed monthly · 4-month minimum",
-      "billedYearly": "{total} billed yearly · save {save}",
+      "billedYearly": "{total} billed yearly · 12-month term · save {save}",
       "saveBadge": "Save {save}/yr",
       "nudge": "Pay yearly and get 2 months free",
       "applied": "2 months free, applied to every plan",
@@ -1092,7 +1124,7 @@
           "Hosting, security and daily backups",
           "Google Business Profile and local SEO",
           "Click-to-call and lead forms to your phone",
-          "Content updates whenever you ask",
+          "Minor text and photo updates on request",
           "Monthly calls and leads report"
         ],
         "bonus": {
@@ -1167,7 +1199,11 @@
     "promises": [
       {
         "icon": "calendar",
-        "text": "4-month minimum, then cancel anytime"
+        "text": "Monthly: 4-month minimum, then month to month"
+      },
+      {
+        "icon": "lock",
+        "text": "Yearly: a fixed 12-month term, paid in advance"
       },
       {
         "icon": "clock",
@@ -1175,8 +1211,9 @@
       }
     ],
     "disclosure": {
-      "title": "Subscription plans",
-      "text": "Launch, Growth, and Scale plans are billed monthly in advance and have a 4-month minimum term. After the first 4 months, you may cancel anytime, effective at the end of the current billing period. Yearly plans are billed annually in advance. Software-only plans (TRACE Sign, TRACE Bail, TRACE Bail + Sign) have no minimum term and may be canceled anytime, effective at the end of the current billing period. Payments are non-refundable except where required by law. If you cancel a website plan before the 4-month minimum, the remaining months of the minimum term are due."
+      "title": "Plan terms",
+      "text": "Monthly website plans (Launch, Growth and Scale) are billed monthly in advance with a 4-month minimum commitment from your first payment. Cancelling before month four does not remove the remaining payments of the minimum; after that the plan renews monthly until you cancel before your next billing date. Yearly website plans are a fixed 12-month commitment billed annually in advance: payments are non-refundable and not prorated if you cancel early, and you can turn off the next renewal any time before it. Software-only plans (TRACE Sign, TRACE Bail, TRACE Bail + Sign) have no minimum and can be cancelled anytime. Cancelling stops future renewals, and service continues to the end of the paid period with no partial-period refund. Subscription websites are licensed to you, not sold: their code and design stay with Trace Studio Tech LLC, while your domain, branding, content, Google Business Profile and customer data stay yours. None of this limits refunds required by law or rights in an agreement you have signed with us.",
+      "link": "Read the full Terms of Service"
     },
     "homeMore": "Compare every feature",
     "page": {
@@ -1378,7 +1415,11 @@
         },
         {
           "q": "Is there a contract?",
-          "a": "Software plans (TRACE Bail and TRACE Sign) have no minimum — month to month, cancel anytime. Website plans have a 4-month minimum, the time it takes to measure the effect on your calls and leads honestly; after that they are month to month too. Pay yearly and you get two months free."
+          "a": "Yes, and you see its terms before you pay. Monthly website plans have a 4-month minimum, the time it takes to measure the effect on your calls and leads honestly; after that they renew month to month until you cancel. Yearly website plans are a fixed 12-month term with two months free, paid in advance and not refunded if you cancel early. Software plans (TRACE Bail and TRACE Sign) have no minimum — month to month, cancel anytime. The full terms are in our Terms of Service."
+        },
+        {
+          "q": "Can I get a refund?",
+          "a": "Billing errors and duplicate charges are always refunded. Otherwise, monthly and software plans are not refunded for part of a paid month, and yearly plans are not refunded if you cancel early; either way, service continues to the end of the period you paid for. This does not limit any refund the law requires."
         },
         {
           "q": "Are texts unlimited?",
@@ -1390,11 +1431,11 @@
         },
         {
           "q": "Who owns the website and the data?",
-          "a": "You own your domain, content, Google profile and every record in TRACE Bail and TRACE Sign, and can export them. Subscription websites and TRACE software themselves are licensed to you, not sold."
+          "a": "You keep your domain, logo and branding, content, Google Business Profile and every record in TRACE Bail and TRACE Sign, and you can export your data. The website itself — its code, design and the systems behind it — belongs to Trace Studio Tech LLC and is licensed to you while you subscribe, so it is not transferred if you leave. A buyout can be discussed separately."
         },
         {
           "q": "Can I change plans later?",
-          "a": "Yes. Move up or down at any time; the difference is prorated on your next bill."
+          "a": "Yes. Move up at any time and the difference is prorated on your next bill. Moving down takes effect at your next renewal, and not before the end of the 4-month minimum on monthly plans or the 12-month term on yearly plans."
         },
         {
           "q": "How fast can we go live?",
@@ -1517,6 +1558,47 @@
           ]
         }
       ]
+    },
+    "checkoutConsent": {
+      "_note": "Shown before every Stripe checkout. termsVersion must match the version on /terms. Wording follows Terms of Service v2026-12 §3–§5, §9, §11 — change both together.",
+      "termsVersion": "2026-12",
+      "title": "Before you check out",
+      "lead": "Here is exactly what you are agreeing to. Stripe takes the payment on the next page.",
+      "planLabel": "Plan",
+      "priceLabel": "Price",
+      "commitmentLabel": "Commitment",
+      "refundLabel": "Cancelling and refunds",
+      "ownershipLabel": "Ownership",
+      "monthly": {
+        "price": "{price}/mo, billed monthly in advance",
+        "commitment": "4-month minimum commitment from your first payment — at least {minimum} in total. After month four the plan renews monthly until you cancel.",
+        "refund": "Cancel before your next billing date to stop future renewals; service continues to the end of the paid month. Cancelling in the first four months does not remove the remaining payments of the minimum. No refund for part of a paid month.",
+        "authorize": "I authorize Trace Studio Tech LLC to charge my payment method {price} every month until I cancel, and I understand the 4-month minimum commitment applies if I cancel early."
+      },
+      "yearly": {
+        "price": "{total} a year, billed annually in advance",
+        "commitment": "A fixed 12-month commitment. You are buying twelve months of service, not prepaid monthly credit.",
+        "refund": "Annual payments are non-refundable and not prorated if you cancel early. Turn off renewal any time before the renewal date and service continues to the end of the paid year. We email you about 30 days before each renewal.",
+        "authorize": "I authorize Trace Studio Tech LLC to charge my payment method {total} for each 12-month term until I cancel, and I understand annual payments are non-refundable if I cancel early."
+      },
+      "software": {
+        "price": "{price}/mo, billed monthly in advance — first month $1 with code {code}",
+        "commitment": "No minimum. Renews monthly until you cancel.",
+        "refund": "Cancel anytime; service continues to the end of the paid month, with no partial-month refund.",
+        "authorize": "I authorize Trace Studio Tech LLC to charge my payment method {price} every month (the first month $1 with code {code}) until I cancel."
+      },
+      "ownership": {
+        "website": "The website is owned by Trace Studio Tech LLC and licensed to you while you subscribe; its code and design are not transferred to you. Your domain, branding, content, Google Business Profile and customer data stay yours.",
+        "software": "TRACE Bail and TRACE Sign are licensed, not sold, and your records stay yours. They are tools, not legal advice: you remain responsible for your documents, signer consent and compliance."
+      },
+      "lawNote": "None of this limits refunds required by law or rights in an agreement you have signed with us.",
+      "agree": "I have read and agree to the {terms} (version {version}) and the {privacy}.",
+      "termsLabel": "Terms of Service",
+      "privacyLabel": "Privacy Policy",
+      "continue": "Continue to secure checkout",
+      "cancel": "Not now",
+      "close": "Close",
+      "required": "Tick both boxes to continue."
     }
   },
   "aiSection": {

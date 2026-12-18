@@ -151,6 +151,12 @@ export function Pricing({ site, variant = 'home' }: { site: Site; variant?: 'hom
           <div className="flex max-w-[72ch] flex-col gap-2">
             <h3 className="heading-3 m-0">{copy.disclosure.title}</h3>
             <p className="body-sm text-ink-muted">{copy.disclosure.text}</p>
+            <Link
+              href="/terms"
+              className="body-sm self-start font-medium text-ink underline decoration-line-strong underline-offset-4 hover:decoration-nuqta"
+            >
+              {copy.disclosure.link}
+            </Link>
           </div>
           {home ? (
             <Link

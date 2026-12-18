@@ -4,6 +4,7 @@ import { useState, type CSSProperties } from 'react';
 import { cn } from '@/lib/cn';
 import { Icon } from '@/components/ui/Icon';
 import { buttonClasses } from '@/components/ui/buttonStyles';
+import { CheckoutButton } from '@/components/pricing/CheckoutConsent';
 import { bookingHref, bookingLinkProps, track, trackContact } from '@/lib/contact';
 import type { Site } from '@/lib/content';
 
@@ -260,14 +261,20 @@ function PlanCard({
 
         <BonusTicket bonus={plan.bonus} copy={copy} featured={featured} />
 
-        {/* The action: Stripe checkout for the chosen billing period. Booking a
-            call is the quiet second way. */}
+        {/* The action: the plan's terms and consent, then Stripe checkout for
+            the chosen billing period. Booking a call is the quiet second way. */}
         <div className="mt-6 flex flex-col items-center gap-3">
-          <a
-            href={plan.checkout[billing]}
-            target="_blank"
-            rel="noopener"
-            onClick={() => {
+          <CheckoutButton
+            copy={copy.checkoutConsent}
+            offer={{
+              kind: billing,
+              planId: plan.id,
+              plan: `${plan.name} · ${yearly ? copy.billing.yearly : copy.billing.monthly}`,
+              price: plan.price,
+              total: plan.price * months,
+              href: plan.checkout[billing],
+            }}
+            onOpen={() => {
               trackContact('checkout', placement);
               track('plan_select', { plan: plan.id, billing });
             }}
@@ -286,7 +293,7 @@ function PlanCard({
               size={20}
               className="transition-transform duration-[160ms] ease-mark group-hover/plan:translate-x-1"
             />
-          </a>
+          </CheckoutButton>
           <a
             href={bookingHref()}
             {...bookingLinkProps}

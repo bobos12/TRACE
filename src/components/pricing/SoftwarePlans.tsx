@@ -4,6 +4,7 @@ import type { CSSProperties } from 'react';
 import { cn } from '@/lib/cn';
 import { Icon } from '@/components/ui/Icon';
 import { buttonClasses } from '@/components/ui/buttonStyles';
+import { CheckoutButton } from '@/components/pricing/CheckoutConsent';
 import { bookingHref, bookingLinkProps, track, trackContact } from '@/lib/contact';
 import type { Site } from '@/lib/content';
 
@@ -90,11 +91,17 @@ function SoftwareCard({ plan, copy }: { plan: Plan; copy: Copy }) {
       </div>
 
       <div className="mt-5 flex flex-col items-center gap-3">
-        <a
-          href={plan.checkout}
-          target="_blank"
-          rel="noopener"
-          onClick={() => {
+        <CheckoutButton
+          copy={copy.checkoutConsent}
+          offer={{
+            kind: 'software',
+            planId: plan.id,
+            plan: plan.name,
+            price: plan.price,
+            code: plan.code,
+            href: plan.checkout,
+          }}
+          onOpen={() => {
             trackContact('checkout', placement);
             track('software_select', { plan: plan.id });
           }}
@@ -113,7 +120,7 @@ function SoftwareCard({ plan, copy }: { plan: Plan; copy: Copy }) {
             size={20}
             className="transition-transform duration-[160ms] ease-mark group-hover/sw:translate-x-1"
           />
-        </a>
+        </CheckoutButton>
         {/* Stripe asks for the code at checkout, so it is shown here to copy. */}
         <p className="body-sm m-0 text-ink-muted">
           {sw.codeLine.split('{code}')[0]}

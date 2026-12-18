@@ -1,4 +1,6 @@
+import { linkCheckout } from '@/lib/consent';
 import {
+  checkoutReference,
   crmEventsFor,
   sendToCrm,
   StripeApiError,
@@ -41,6 +43,20 @@ export async function POST(request: Request) {
     if (!event?.id || !event.type || !event.data?.object?.id) throw new Error('shape');
   } catch {
     return Response.json({ error: 'invalid' }, { status: 400 });
+  }
+
+  // Tie the checkout to the terms its buyer accepted (src/lib/consent.ts). Never blocks the CRM step.
+  if (event.type === 'checkout.session.completed') {
+    try {
+      const session = await checkoutReference(event.data.object.id);
+      if (session.ref && !(await linkCheckout(session.ref, session))) {
+        console.warn('[stripe-webhook] no open acceptance for', session.ref, session.id);
+      } else if (!session.ref) {
+        console.warn('[stripe-webhook] checkout without an acceptance id', session.id);
+      }
+    } catch (error) {
+      console.error('[stripe-webhook] linking the acceptance failed', event.id, error);
+    }
   }
 
   if (!process.env.SUBSCRIPTION_WEBHOOK_URL || !process.env.SUBSCRIPTION_WEBHOOK_SECRET) {

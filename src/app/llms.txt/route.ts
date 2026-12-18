@@ -55,8 +55,8 @@ export function GET() {
     '## Company',
     '',
     link(pages.about.seo.title, '/about', pages.about.seo.description),
-    link(site.footer.privacy, '/privacy', 'How we handle personal data.'),
-    link(site.footer.terms, '/terms', 'Terms of use for this website.'),
+    link(site.footer.privacy, '/privacy', 'Privacy Policy: how Trace Studio Tech LLC handles personal data.'),
+    link(site.footer.terms, '/terms', 'Terms of Service: website subscriptions, TRACE Bail, TRACE Sign, AI features and custom development.'),
     '',
   ];
 

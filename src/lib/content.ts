@@ -23,6 +23,14 @@ import { projectCategories, projectKinds, type ProjectKind } from '@/lib/kinds';
 const localized = z.object({ en: z.string().min(1) });
 const numbered = z.object({ value: z.string().min(1), label: z.string().min(1) });
 
+/** What one kind of plan commits the buyer to, as shown before checkout. */
+const consentTerms = z.object({
+  price: z.string().min(1),
+  commitment: z.string().min(1),
+  refund: z.string().min(1),
+  authorize: z.string().min(1),
+});
+
 const legalPage = z.object({
   title: z.string().min(1),
   updated: z.string().min(1),
@@ -320,6 +328,38 @@ const siteSchema = z.object({
     disclosure: z.object({
       title: z.string().min(1),
       text: z.string().min(1),
+      /** The link to /terms under the plan terms. */
+      link: z.string().min(1),
+    }),
+    /**
+     * The step between a plan's button and Stripe: the commitment, refund and
+     * ownership terms for that plan, and two unticked boxes (recurring-payment
+     * authorization; Terms and Privacy) that must both be ticked to continue.
+     * {price}, {total}, {minimum}, {code}; agree: {terms}, {version}, {privacy}.
+     */
+    checkoutConsent: z.object({
+      _note: z.string().optional(),
+      /** Must match the version printed on /terms. */
+      termsVersion: z.string().regex(/^[\w-]+$/),
+      title: z.string().min(1),
+      lead: z.string().min(1),
+      planLabel: z.string().min(1),
+      priceLabel: z.string().min(1),
+      commitmentLabel: z.string().min(1),
+      refundLabel: z.string().min(1),
+      ownershipLabel: z.string().min(1),
+      monthly: consentTerms,
+      yearly: consentTerms,
+      software: consentTerms,
+      ownership: z.object({ website: z.string().min(1), software: z.string().min(1) }),
+      lawNote: z.string().min(1),
+      agree: z.string().includes('{terms}').includes('{privacy}'),
+      termsLabel: z.string().min(1),
+      privacyLabel: z.string().min(1),
+      continue: z.string().min(1),
+      cancel: z.string().min(1),
+      close: z.string().min(1),
+      required: z.string().min(1),
     }),
     homeMore: z.string().min(1),
     /** The founding-customer offer — shown on /pricing. No counter, no spots-left figure. */

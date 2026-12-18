@@ -14,6 +14,8 @@ export const SITE_URL = 'https://trace-studio.tech';
 
 /** The written company name. The logo stays the TRACE wordmark. */
 export const BRAND_NAME = 'Trace Studio';
+/** The company that signs the Terms, takes the payments and owns the code. Used in legal text and structured data. */
+export const LEGAL_NAME = 'Trace Studio Tech LLC';
 export const ALTERNATE_NAME = 'Trace';
 /** The home page's meta description (content/site.en.json → meta). */
 export const BRAND_DESCRIPTION = getSite(routing.defaultLocale).meta.description;

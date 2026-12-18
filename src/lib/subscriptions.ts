@@ -119,6 +119,19 @@ export type StripeEvent = {
   data: { object: { id: string; object: string } };
 };
 
+/** A completed checkout's acceptance id (client_reference_id), customer and email — for the acceptance log. */
+export async function checkoutReference(
+  sessionId: string,
+): Promise<{ ref: string | null; id: string; customer: string | null; email: string | null }> {
+  const s = await stripeGet<{
+    id: string;
+    client_reference_id: string | null;
+    customer: string | null;
+    customer_details: { email?: string | null } | null;
+  }>(`checkout/sessions/${encodeURIComponent(sessionId)}`);
+  return { ref: s.client_reference_id, id: s.id, customer: s.customer, email: s.customer_details?.email ?? null };
+}
+
 /* ─── CRM payload ───────────────────────────────────────────────────────── */
 
 type CrmType = 'subscription.created' | 'subscription.updated' | 'subscription.canceled' | 'payment.succeeded' | 'payment.failed';

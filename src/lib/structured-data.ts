@@ -3,6 +3,7 @@ import { contact } from '@/lib/contact-data';
 import { getLocalServices, getSite, type LocalService } from '@/lib/content';
 import { siteUrl } from '@/lib/seo';
 import {
+  LEGAL_NAME,
   ALTERNATE_NAME,
   BRAND_DESCRIPTION,
   BRAND_LOGO,
@@ -58,7 +59,7 @@ export function organizationNode(locale: Locale) {
       postalCode: contact.address.postalCode,
       addressCountry: contact.address.country,
     },
-    // TODO: legalName once the US entity is formed — the footer has the same TODO.
+    legalName: LEGAL_NAME,
   };
 }
 
